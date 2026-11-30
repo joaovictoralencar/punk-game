@@ -93,7 +93,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::INab.UI.ProceduralProgressBar
   enableHelpBoxes: 1
-  config: {fileID: 11400000, guid: 9a717e70b48510f4fb887946217f61d9, type: 2}
+  config: {fileID: 11400000, guid: c9b0d6dbb5b1020488a6e7a130545a5e, type: 2}
   progressBarMaterial: {fileID: 2100000, guid: 0c5004905f2b3994cb783e631f87f8ae, type: 2}
   instantiateMaterialOnStart: 1
   barRenderer: {fileID: 0}
@@ -109,7 +109,7 @@ MonoBehaviour:
   SecondBarBlendToInvisible: 0
   BarFillAmountEditor: 0.25
   BarLossAmountEditor: 0.25
-  DefaultFillTime: 0.25
+  DefaultFillTime: 0
   FillCurve:
     serializedVersion: 2
     m_Curve:
@@ -117,7 +117,7 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 0
+      outSlope: 1
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
+      inSlope: 1
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -142,7 +142,7 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 0
+      outSlope: 1
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -150,7 +150,7 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
+      inSlope: 1
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -164,22 +164,22 @@ MonoBehaviour:
   TurnOffTime: 1
   TurnOnTime: 1
   FillAmountThreshold: 0.95
-  UseSecondBarFill: 0
-  UseSecondBarLoss: 0
-  OverrideFillSecondBarColor: 0
-  FillSecondBarColor: {r: 0, g: 1, b: 0, a: 1}
-  FillUseTimeDelay: 0
+  UseSecondBarFill: 1
+  UseSecondBarLoss: 1
+  OverrideFillSecondBarColor: 1
+  FillSecondBarColor: {r: 0.25160396, g: 0.773, b: 0.25160396, a: 1}
+  FillUseTimeDelay: 1
   FillDelayTime: 0.2
-  FillCatchUpTime: 0.5
+  FillCatchUpTime: 0.8
   BlendToMainBar: 0
   BlendToMainBarCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
+      time: 0.30668584
       value: 0
       inSlope: 0
-      outSlope: 1
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -187,8 +187,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 1
-      outSlope: 0
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -196,15 +196,15 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  FillAmountCatchUp: 0
+  FillAmountCatchUp: 1
   FillAmountCatchUpCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0
-      outSlope: 1
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -212,7 +212,7 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 1
+      inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -221,12 +221,12 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  OverrideLossSecondBarColor: 0
-  LossSecondBarColor: {r: 1, g: 0, b: 0, a: 1}
-  LossUseTimeDelay: 0
+  OverrideLossSecondBarColor: 1
+  LossSecondBarColor: {r: 0.496, g: 0.056048017, b: 0.056048017, a: 1}
+  LossUseTimeDelay: 1
   LossDelayTime: 0.2
-  LossCatchUpTime: 0.5
-  BlendToInvisible: 0
+  LossCatchUpTime: 0.2
+  BlendToInvisible: 1
   BlendToInvisibleCurve:
     serializedVersion: 2
     m_Curve:
@@ -251,7 +251,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  LossAmountCatchUp: 0
+  LossAmountCatchUp: 1
   LossAmountCatchUpCurve:
     serializedVersion: 2
     m_Curve:
@@ -276,43 +276,43 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  UseFillImpulse: 1
+  UseFillImpulse: 0
   ImpulseCurveFill:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
+      time: -0.0033111572
+      value: 0.0040893555
+      inSlope: 13.209422
+      outSlope: 13.209422
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.051658217
     - serializedVersion: 3
-      time: 0.5
+      time: 0.19900513
       value: 1
-      inSlope: 0
-      outSlope: 0
+      inSlope: -0.018339884
+      outSlope: -0.018339884
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
-      outWeight: 0
+      inWeight: 0.2168067
+      outWeight: 0.33333334
     - serializedVersion: 3
-      time: 1
+      time: 0.4
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: -12.63721
+      outSlope: -12.63721
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.034913726
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  ImpulseDurationFill: 0.5
+  ImpulseDurationFill: 1
   UseCustomOutlineFill: 0
-  StrengthMinFill: 0
+  StrengthMinFill: 0.485
   StrengthMaxFill: 1
   PowerMinFill: 3
   PowerMaxFill: 2
@@ -327,7 +327,7 @@ MonoBehaviour:
   OverrideFillOverlayColor: 0
   FillOverlayColor: {r: 0, g: 1, b: 0, a: 1}
   FillOverlayBackgroundColor: {r: 0, g: 1, b: 0, a: 1}
-  UseLossImpulse: 1
+  UseLossImpulse: 0
   ImpulseCurveLoss:
     serializedVersion: 2
     m_Curve:
@@ -335,24 +335,15 @@ MonoBehaviour:
       time: 0
       value: 0
       inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.5
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      outSlope: 1
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1
-      value: 0
-      inSlope: 0
+      value: 1
+      inSlope: 1
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -372,7 +363,7 @@ MonoBehaviour:
   UseFillShadowLoss: 0
   ShadowPowerMinLoss: 0
   ShadowPowerMaxLoss: 1.5
-  UseOverlayLoss: 0
+  UseOverlayLoss: 1
   OverlayStrengthMinLoss: 0
   OverlayStrengthMaxLoss: 1
   OverrideLossOverlayColor: 0

@@ -259,7 +259,7 @@ Material:
     - _Fill_Overlay_Strength: 1
     - _Fill_Scroll_speed: 0
     - _Fill_Scroll_speed_todelete: 0
-    - _Fill_Second_Bar_Enable: 0
+    - _Fill_Second_Bar_Enable: 1
     - _Fill_Segments_Add_Alpha_To_1: 0
     - _Fill_Segments_Background_Color_Alpha_Subtract: 1
     - _Fill_Segments_Custom_Shape_Strength: 0
@@ -496,7 +496,7 @@ Material:
     - _Fill_Overlay_Noise_Guide_1_Scroll_Speed: {r: 0, g: 0.005, b: 0, a: 0}
     - _Fill_Overlay_Noise_Guide_2_Scroll_Speed: {r: 0, g: 0.02, b: 0, a: 0}
     - _Fill_Scroll_speed_XY: {r: 0, g: 0, b: 0, a: 0}
-    - _Fill_Second_Bar_Color: {r: 0.6239606, g: 0.1412633, b: 0.1412633, a: 1}
+    - _Fill_Second_Bar_Color: {r: 0.3132075, g: 0.013591989, b: 0.013591989, a: 1}
     - _Fill_Second_Bar_Color_No_Gradient: {r: 0.15438882, g: 0.40399998, b: 0.060195975, a: 0.6392157}
     - _Fill_Segments_Color: {r: 0.12, g: 0.12, b: 0.12, a: 1}
     - _Fill_Shadow_Background_Color: {r: 0, g: 0, b: 0, a: 1}

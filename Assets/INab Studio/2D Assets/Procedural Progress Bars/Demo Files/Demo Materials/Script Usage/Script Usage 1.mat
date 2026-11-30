@@ -357,6 +357,7 @@ Material:
     - _Roudness_Top_Left: 0
     - _Roudness_Top_Right: 0
     - _Roundness: 0.1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Second_Bar_Blend_To_Invisible: 0
     - _Second_Bar_Blend_To_Main_Bar: 0
     - _Second_Bar_Color_Lerp_Amount: 1
@@ -434,6 +435,7 @@ Material:
     - _Use_Texture_Overlay: 0
     - _Width: -0.024
     - _Width_1: 0
+    - _WritesColor: 1
     - _ZTest: 4
     - _ZTestDepthEqualForOpaque: 4
     - _ZTestTransparent: 4
@@ -496,7 +498,7 @@ Material:
     - _Fill_Overlay_Noise_Guide_1_Scroll_Speed: {r: 0, g: 0, b: 0, a: 0}
     - _Fill_Overlay_Noise_Guide_2_Scroll_Speed: {r: 0, g: 0, b: 0, a: 0}
     - _Fill_Scroll_speed_XY: {r: 0, g: 0, b: 0, a: 0}
-    - _Fill_Second_Bar_Color: {r: 0.25160396, g: 0.773, b: 0.25160396, a: 1}
+    - _Fill_Second_Bar_Color: {r: 0.496, g: 0.056048017, b: 0.056048017, a: 1}
     - _Fill_Second_Bar_Color_No_Gradient: {r: 0.15438882, g: 0.40399998, b: 0.060195975, a: 0.6392157}
     - _Fill_Segments_Color: {r: 0.028783772, g: 0.071, b: 0.010554052, a: 1}
     - _Fill_Shadow_Background_Color: {r: 0, g: 0, b: 0, a: 1}

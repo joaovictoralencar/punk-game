@@ -357,6 +357,7 @@ Material:
     - _Roudness_Top_Left: 0
     - _Roudness_Top_Right: 0
     - _Roundness: 0.1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Second_Bar_Blend_To_Invisible: 0
     - _Second_Bar_Blend_To_Main_Bar: 0
     - _Second_Bar_Color_Lerp_Amount: 1
@@ -434,6 +435,7 @@ Material:
     - _Use_Texture_Overlay: 0
     - _Width: -0.024
     - _Width_1: 0
+    - _WritesColor: 1
     - _ZTest: 4
     - _ZTestDepthEqualForOpaque: 4
     - _ZTestTransparent: 4
