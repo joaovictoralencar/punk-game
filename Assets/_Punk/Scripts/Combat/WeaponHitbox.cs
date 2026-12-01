@@ -47,7 +47,7 @@ namespace PunkGame.Combat
         [ShowInInspector, ReadOnly]
         public bool IsActive { get; private set; }
 
-        public event Action<IDamageable, DamageInfo, DamageResult> Hit;
+        public event Action<IDamageable, Collider, DamageInfo, DamageResult> Hit;
 
         private void Reset()
         {
@@ -141,7 +141,7 @@ namespace PunkGame.Combat
                 Debug.Log($"[WeaponHitbox] {name} hit {other.name} -> {result}.", this);
             }
 
-            Hit?.Invoke(target, info, result);
+            Hit?.Invoke(target, other, info, result);
         }
 
         private Vector3 ComputeHorizontalDirection(IDamageable target, Collider fallbackCollider)

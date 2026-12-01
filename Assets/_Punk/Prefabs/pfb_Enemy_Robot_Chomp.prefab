@@ -271,7 +271,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.VFX.AttackHitVFX
   _hitbox: {fileID: 5819623511809227568}
-  _hitVFXPrefab: {fileID: 5880797563127281583, guid: 0afb2b386b84d0e4b9b23910c21f7616, type: 3}
+  _impactPrefab: {fileID: 5880797563127281583, guid: 0afb2b386b84d0e4b9b23910c21f7616, type: 3}
+  _textPrefabs: []
+  _impactLifetime: 1
+  _textLifetime: 3
+  _textScale: 0.5
+  _spawnOffset: {x: 0, y: 0, z: 0}
+  _textSpawnOffset: {x: 0, y: 0, z: 0}
+  _randomPositionOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &5819623511809227568 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 893117092455131818, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
