@@ -895,7 +895,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PunkGame.Integrations.EnemySpawnManager
   _context: {fileID: 130923342}
   _placedEnemies: []
-  _enemyPrefab: {fileID: 8100200300400500600, guid: adcaaa094180db445a08ecdd42ee04d7, type: 3}
+  _enemyPrefab: {fileID: 8319285156977381397, guid: adcaaa094180db445a08ecdd42ee04d7, type: 3}
   _spawnRadius: 20
   _spawnCount: 5
   _navMeshSampleDistance: 5

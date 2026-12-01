@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Core.Combat;
+using PunkGame.VFX;
 
 namespace PunkGame.Development
 {
@@ -16,21 +17,6 @@ namespace PunkGame.Development
         [SerializeField, MinValue(0.1f)]
         private float _respawnDelay = 3f;
 
-        [FoldoutGroup("Configuration")]
-        [Tooltip("Duration of the hit flash in seconds.")]
-        [SerializeField, MinValue(0.01f)]
-        private float _flashDuration = 0.12f;
-
-        [FoldoutGroup("Configuration")]
-        [Tooltip("Color applied to renderers when taking damage.")]
-        [SerializeField]
-        private Color _flashColor = Color.white;
-
-        [FoldoutGroup("Configuration")]
-        [Tooltip("Brightness multiplier for the hit flash. Values above 1 make white flashes visible on textured materials.")]
-        [SerializeField, MinValue(1f)]
-        private float _flashIntensity = 3f;
-        
         [FoldoutGroup("Configuration")]
         [Tooltip("Optional child root for visuals/colliders. If empty, all renderers and colliders on this hierarchy are toggled on death.")]
         [SerializeField]
@@ -83,19 +69,14 @@ namespace PunkGame.Development
         [SerializeField]
         private bool _logEvents = true;
 
-        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
-
         private Health _health;
+        private MaterialHitFlash _hitFlash;
         private Rigidbody _rigidbody;
         private Renderer[] _renderers;
         private Collider[] _colliders;
-        private MaterialPropertyBlock _propertyBlock;
 
         private Vector3 _spawnPosition;
         private Quaternion _spawnRotation;
-        private float _flashTimer;
-        private bool _isFlashing;
 
         private bool _isKnockedBack;
         private Vector3 _knockbackDirection;
@@ -114,10 +95,10 @@ namespace PunkGame.Development
         private void Awake()
         {
             _health = GetComponent<Health>();
+            _hitFlash = GetComponent<MaterialHitFlash>();
             _rigidbody = GetComponent<Rigidbody>();
             _renderers = GetComponentsInChildren<Renderer>(true);
             _colliders = GetComponentsInChildren<Collider>(true);
-            _propertyBlock = new MaterialPropertyBlock();
 
             ConfigureKinematicRigidbody(_rigidbody);
 
@@ -136,22 +117,12 @@ namespace PunkGame.Development
         {
             _health.Damaged -= OnDamaged;
             _health.Died -= OnDied;
-            SetFlash(false);
             _isKnockedBack = false;
         }
 
         private void Update()
         {
             float dt = Time.deltaTime;
-
-            if (_isFlashing)
-            {
-                _flashTimer -= dt;
-                if (_flashTimer <= 0f)
-                {
-                    SetFlash(false);
-                }
-            }
 
             if (_respawnTimer > 0f)
             {
@@ -179,9 +150,6 @@ namespace PunkGame.Development
                 Debug.Log($"[TrainingDummy] {name} took {info.Amount} ({info.Strength}) damage (Knockback: {info.Knockback:0.##}) from {sourceName} [{info.Team}].", this);
             }
 
-            _flashTimer = _flashDuration;
-            SetFlash(true);
-
             if (_enableKnockback)
             {
                 ApplyKnockback(info.HitDirection, info.Knockback);
@@ -196,7 +164,6 @@ namespace PunkGame.Development
             }
 
             _isKnockedBack = false;
-            SetFlash(false);
             SetDummyActive(false);
             _respawnTimer = _respawnDelay;
         }
@@ -273,38 +240,6 @@ namespace PunkGame.Development
             rb.constraints = RigidbodyConstraints.FreezeRotation;
         }
 
-        private void SetFlash(bool active)
-        {
-            _isFlashing = active;
-
-            if (_renderers == null) return;
-
-            if (active)
-            {
-                Color flashColor = _flashColor * _flashIntensity;
-                _propertyBlock.SetColor(BaseColorId, flashColor);
-                _propertyBlock.SetColor(ColorId, flashColor);
-
-                for (int i = 0; i < _renderers.Length; i++)
-                {
-                    if (_renderers[i] != null)
-                    {
-                        _renderers[i].SetPropertyBlock(_propertyBlock);
-                    }
-                }
-            }
-            else
-            {
-                for (int i = 0; i < _renderers.Length; i++)
-                {
-                    if (_renderers[i] != null)
-                    {
-                        _renderers[i].SetPropertyBlock(null);
-                    }
-                }
-            }
-        }
-
         private void SetDummyActive(bool active)
         {
             if (_bodyRoot != null)
@@ -344,8 +279,7 @@ namespace PunkGame.Development
         [EnableIf("@UnityEngine.Application.isPlaying")]
         private void DebugTestFlash()
         {
-            _flashTimer = _flashDuration;
-            SetFlash(true);
+            if (_hitFlash != null) _hitFlash.PlayFlash();
         }
 
         [FoldoutGroup("Debug")]

@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Combat;
+using PunkGame.Enemies;
 
 namespace PunkGame.Characters
 {
@@ -30,6 +31,11 @@ namespace PunkGame.Characters
         [SerializeField]
         private CharacterFootsteps _footsteps;
 
+        [FoldoutGroup("References")]
+        [Tooltip("Optional Chomp-only leap component. Jump events are ignored on every other prefab.")]
+        [SerializeField]
+        private ChompLeap _chompLeap;
+
         #endregion
 
         #region Inspector - Debug
@@ -49,6 +55,7 @@ namespace PunkGame.Characters
             _attack = GetComponentInParent<CharacterAttack>();
             _movement = GetComponentInParent<CharacterMovement>();
             _footsteps = GetComponentInParent<CharacterFootsteps>();
+            _chompLeap = GetComponentInParent<ChompLeap>();
 
             if (_animator != null)
             {
@@ -62,6 +69,7 @@ namespace PunkGame.Characters
             if (_attack == null) _attack = GetComponentInParent<CharacterAttack>();
             if (_movement == null) _movement = GetComponentInParent<CharacterMovement>();
             if (_footsteps == null) _footsteps = GetComponentInParent<CharacterFootsteps>();
+            if (_chompLeap == null) _chompLeap = GetComponentInParent<ChompLeap>();
 
             if (_animator != null)
             {
@@ -135,6 +143,24 @@ namespace PunkGame.Characters
         {
             if (_footsteps == null) return;
             _footsteps.EmitFootstep();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Jump Start")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void JumpStart()
+        {
+            if (!CanForward(nameof(JumpStart))) return;
+            if (_chompLeap != null) _chompLeap.JumpStart();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Jump End")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void JumpEnd()
+        {
+            if (!CanForward(nameof(JumpEnd))) return;
+            if (_chompLeap != null) _chompLeap.JumpEnd();
         }
 
         #endregion

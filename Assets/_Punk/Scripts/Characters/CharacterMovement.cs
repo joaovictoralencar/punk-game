@@ -79,6 +79,10 @@ namespace PunkGame.Characters
         // External horizontal velocity override (used by Dodge, Knockback, Attack lunges, etc.)
         private Vector3? _overrideHorizontalVelocity;
 
+        // Per-frame vertical displacement override used by scripted motion such as a leap arc.
+        private bool _isVerticalMotionOverrideActive;
+        private float _verticalMotionOverrideDelta;
+
         // External horizontal root motion displacement (fed by AnimationEventRelay from OnAnimatorMove)
         private bool _isRootMotionActive;
         private Vector3 _pendingRootDelta;
@@ -111,6 +115,8 @@ namespace PunkGame.Characters
         [FoldoutGroup("Runtime")]
         [ShowInInspector, ReadOnly]
         public bool IsRootMotionActive => _isRootMotionActive;
+
+        public bool IsVerticalMotionOverrideActive => _isVerticalMotionOverrideActive;
 
         /// <summary>World-space velocity the character wants to walk at (before gravity). Zero while locked or driven by root motion.</summary>
         [FoldoutGroup("Runtime")]
@@ -150,6 +156,7 @@ namespace PunkGame.Characters
             _moveDirection = Vector3.zero;
             _velocity = Vector3.zero;
             _overrideHorizontalVelocity = null;
+            ClearVerticalMotionOverride();
             _moveLocks = 0;
             _rotateLocks = 0;
             _jumpLocks = 0;
@@ -209,6 +216,25 @@ namespace PunkGame.Characters
         public void ClearHorizontalVelocityOverride()
         {
             _overrideHorizontalVelocity = null;
+        }
+
+        /// <summary>
+        /// Overrides vertical movement with a world-space displacement for the next Move().
+        /// Gravity is suppressed until the override is cleared.
+        /// </summary>
+        public void SetVerticalMotionOverride(float worldDisplacement)
+        {
+            _isVerticalMotionOverrideActive = true;
+            _verticalMotionOverrideDelta = worldDisplacement;
+            _velocity.y = 0f;
+        }
+
+        /// <summary>Clears scripted vertical movement and resets vertical velocity so gravity resumes naturally.</summary>
+        public void ClearVerticalMotionOverride()
+        {
+            _isVerticalMotionOverrideActive = false;
+            _verticalMotionOverrideDelta = 0f;
+            _velocity.y = 0f;
         }
 
         /// <summary>Enables or disables external root motion displacement and clears any accumulated delta.</summary>
@@ -298,6 +324,12 @@ namespace PunkGame.Characters
                 _lastAppliedRootDelta = Vector3.zero;
             }
 
+            if (_isVerticalMotionOverrideActive)
+            {
+                displacement.y += _verticalMotionOverrideDelta;
+                _verticalMotionOverrideDelta = 0f;
+            }
+
             _characterController.Move(displacement);
         }
 
@@ -320,6 +352,12 @@ namespace PunkGame.Characters
 
         private void ApplyGravity()
         {
+            if (_isVerticalMotionOverrideActive)
+            {
+                _velocity.y = 0f;
+                return;
+            }
+
             if (_isGrounded && _velocity.y < 0f)
             {
                 _velocity.y = GroundedStickForce;

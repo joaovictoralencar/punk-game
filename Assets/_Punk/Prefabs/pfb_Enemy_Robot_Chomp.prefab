@@ -119,6 +119,8 @@ MonoBehaviour:
   _animator: {fileID: 5045081094966905957}
   _attack: {fileID: 7649969416819567663}
   _movement: {fileID: 1772899551885579329}
+  _footsteps: {fileID: 0}
+  _chompLeap: {fileID: 8123000300400500602}
   _debugLogs: 0
 --- !u!95 &5045081094966905957 stripped
 Animator:
@@ -174,6 +176,22 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6709254576111282652, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _loseRange
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6709254576111282652, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _leashRange
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6709254576111282652, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _sightRange
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6709254576111282652, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _attackRange
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7256429951509281092, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       propertyPath: _animator
       value: 
@@ -228,24 +246,57 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7067516476476068408}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8123000300400500602}
     - targetCorrespondingSourceObject: {fileID: 1253327629791651371, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5458689908068895849}
-    - targetCorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8100200300400500601}
   m_SourcePrefab: {fileID: 100100000, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+--- !u!114 &124841840326129734 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6709254576111282652, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+  m_PrefabInstance: {fileID: 6676456170170372506}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947e9dd2850055a4093289a895aa39ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Enemies.EnemyBrain
+--- !u!114 &290486355941075030 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6390478465292794316, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+  m_PrefabInstance: {fileID: 6676456170170372506}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dae171d0ce077c47b800a5126e7c783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Combat.CharacterKnockback
 --- !u!114 &1772899551885579329 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4917107519294178779, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
   m_PrefabInstance: {fileID: 6676456170170372506}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4de81d4eb4cdf1546bfbf488603f9157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Characters.CharacterMovement
+--- !u!114 &1924232287725460953 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5049580343150955587, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+  m_PrefabInstance: {fileID: 6676456170170372506}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cbe84535e714bccbb176b3064fa222b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Core::PunkGame.Core.Combat.Health
 --- !u!4 &2442658242978735787 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9025663600954783537, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
@@ -274,6 +325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.VFX.AttackHitVFX
   _hitbox: {fileID: 5819623511809227568}
+  _feedbackProfile: {fileID: 0}
   _impactPrefab: {fileID: 5880797563127281583, guid: 0afb2b386b84d0e4b9b23910c21f7616, type: 3}
   _textPrefabs: []
   _impactLifetime: 1
@@ -282,24 +334,6 @@ MonoBehaviour:
   _spawnOffset: {x: 0, y: 0, z: 0}
   _textSpawnOffset: {x: 0, y: 0, z: 0}
   _randomPositionOffset: {x: 0, y: 0, z: 0}
---- !u!1 &8100200300400500600 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
-  m_PrefabInstance: {fileID: 6676456170170372506}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8100200300400500601
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8100200300400500600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6a3c0f15e64d4c9f4a7b3c0e5d8f03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.VFX.SurfaceIdentifier
-  _surface: {fileID: 11400000, guid: e41f81526adb4291c29f20815da23e08, type: 2}
 --- !u!114 &5819623511809227568 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 893117092455131818, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
@@ -316,9 +350,92 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3930990619678850485, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
   m_PrefabInstance: {fileID: 6676456170170372506}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6cee8e8dc52ccd4ba82956ec8b6df6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Combat.CharacterAttack
+--- !u!1 &8319285156977381397 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+  m_PrefabInstance: {fileID: 6676456170170372506}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8123000300400500602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bb2b0889f454915ada9a3c86f278a89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Enemies.ChompLeap
+  _movement: {fileID: 1772899551885579329}
+  _attack: {fileID: 7649969416819567663}
+  _health: {fileID: 1924232287725460953}
+  _brain: {fileID: 124841840326129734}
+  _knockback: {fileID: 290486355941075030}
+  _lungeDistance: 2
+  _lungeDuration: 0.5
+  _lungeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _verticalHeight: 0.5
+  _verticalCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.0018920898
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.5
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -5.834265
+      outSlope: -5.834265
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.037509322
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _debugLogs: 0
