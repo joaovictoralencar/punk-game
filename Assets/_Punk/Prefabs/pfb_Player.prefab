@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 8100200300400500602}
   - component: {fileID: 4935181290722580980}
   - component: {fileID: 7892371645983021745}
+  - component: {fileID: 4921136600198871234}
   m_Layer: 3
   m_Name: pfb_Player
   m_TagString: Untagged
@@ -454,6 +455,29 @@ MonoBehaviour:
   _heavyHitStopDuration: 0.125
   _lightCameraShakeStrength: 0.25
   _heavyCameraShakeStrength: 0.5
+--- !u!114 &4921136600198871234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09d5a5efbd148bcaa57ef950f2e0518, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PunkGame.Player.PlayerMovementVFX
+  _movement: {fileID: 7737184754329570638}
+  _dodge: {fileID: 5991235508368241172}
+  _groundedTransform: {fileID: 6335947620239555830}
+  _landingSmokePrefab: {fileID: 4845094514504531330, guid: be5dcf71f1e8e6143991035817965464, type: 3}
+  _dashSmokePrefab: {fileID: 1631768220243153202, guid: 3e4f6063636f81841881da9cee7d419f, type: 3}
+  _groundOffset: {x: 0, y: 0.05, z: 0}
+  _dashTrailOffset: 0.15
+  _landingScale: 0.35
+  _dashScale: 0.3
+  _impactScalePerSpeed: 0.025
+  _effectCleanupDelay: 3
 --- !u!1 &5037228768986394650
 GameObject:
   m_ObjectHideFlags: 0
@@ -1018,6 +1042,7 @@ MonoBehaviour:
   _attack: {fileID: 8665305152561954165}
   _movement: {fileID: 7737184754329570638}
   _footsteps: {fileID: 8100200300400500602}
+  _chompLeap: {fileID: 0}
   _debugLogs: 1
 --- !u!95 &9067346247354164935 stripped
 Animator:

@@ -70,6 +70,7 @@ namespace PunkGame.Characters
         private Vector3 _moveDirection;
         private Vector3 _velocity;
         private bool _isGrounded;
+        private bool _hasInitializedGrounding;
 
         // Locks are counters so several systems (Dodge, Attack, Death) can lock without overriding each other.
         private int _moveLocks;
@@ -133,6 +134,7 @@ namespace PunkGame.Characters
 
         public event Action<Vector3> SpeedChanged;
         public event Action<bool> IsGroundedChanged;
+        public event Action<float> Landed;
         public event Action Jumped;
 
         #endregion
@@ -165,6 +167,7 @@ namespace PunkGame.Characters
             // IsGroundedChanged only fires on change. Forcing false makes it fire again on the first frame
             // after re-enable, so the Animator Grounded parameter is refreshed.
             _isGrounded = false;
+            _hasInitializedGrounding = false;
 
             SetRootMotion(false);
         }
@@ -374,14 +377,20 @@ namespace PunkGame.Characters
         {
             if (!_groundedTransform) return;
 
-            bool lastIsGrounded = _isGrounded;
-            _isGrounded = Physics.CheckSphere(
+            bool wasGrounded = _isGrounded;
+            bool isGrounded = Physics.CheckSphere(
                 _groundedTransform.position,
                 _groundedRadius,
                 _groundLayer,
                 QueryTriggerInteraction.Ignore);
 
-            if (_isGrounded != lastIsGrounded) IsGroundedChanged?.Invoke(_isGrounded);
+            float impactSpeed = Mathf.Max(0f, -_velocity.y);
+            _isGrounded = isGrounded;
+
+            if (_isGrounded != wasGrounded) IsGroundedChanged?.Invoke(_isGrounded);
+            if (_hasInitializedGrounding && !wasGrounded && _isGrounded) Landed?.Invoke(impactSpeed);
+
+            _hasInitializedGrounding = true;
         }
 
         #endregion

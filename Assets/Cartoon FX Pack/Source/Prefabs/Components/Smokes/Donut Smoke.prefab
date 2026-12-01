@@ -47,7 +47,7 @@ VisualEffect:
   m_StartSeed: 0
   m_ResetSeedOnPlay: 1
   m_AllowInstancing: 1
-  m_ResourceVersion: 1
+  m_ReleaseInstanceOnDisable: 0
   m_PropertySheet:
     m_Float:
       m_Array:
@@ -99,17 +99,17 @@ VisualEffect:
       m_Array:
       - m_Value:
           serializedVersion: 2
-          key0: {r: 1, g: 1, b: 1, a: 1}
-          key1: {r: 1, g: 0.80811393, b: 0, a: 1}
-          key2: {r: 1, g: 0.3792592, b: 0.13333333, a: 0}
+          key0: {r: 0.6226415, g: 0.6226415, b: 0.6226415, a: 1}
+          key1: {r: 0.3283019, g: 0.3283019, b: 0.3283019, a: 1}
+          key2: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 0}
           key3: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 0}
           key4: {r: 0, g: 0, b: 0, a: 0}
           key5: {r: 0, g: 0, b: 0, a: 0}
           key6: {r: 0, g: 0, b: 0, a: 0}
           key7: {r: 0, g: 0, b: 0, a: 0}
           ctime0: 0
-          ctime1: 3662
-          ctime2: 7325
+          ctime1: 17838
+          ctime2: 15420
           ctime3: 15420
           ctime4: 0
           ctime5: 0
@@ -125,7 +125,7 @@ VisualEffect:
           atime7: 0
           m_Mode: 0
           m_ColorSpace: 1
-          m_NumColorKeys: 4
+          m_NumColorKeys: 2
           m_NumAlphaKeys: 2
         m_Name: Color Over Life
         m_Overridden: 1
@@ -139,7 +139,7 @@ VisualEffect:
         m_Overridden: 0
       - m_Value: {fileID: 2800000, guid: 1ce6652238fc54345bc827d36079e24b, type: 3}
         m_Name: Overlay Texture
-        m_Overridden: 1
+        m_Overridden: 0
     m_Bool:
       m_Array: []
 --- !u!73398921 &7021422720512332401
@@ -163,6 +163,8 @@ VFXRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_StaticBatchInfo:
@@ -182,6 +184,8 @@ VFXRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0

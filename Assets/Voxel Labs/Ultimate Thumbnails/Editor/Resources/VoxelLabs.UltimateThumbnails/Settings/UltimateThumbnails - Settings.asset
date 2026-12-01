@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: VoxelLabs.UltimateThumbnails.Core.dll::VoxelLabs.UltimateThumbnails.Core.UltimateThumbnailsSettingsData
   "\u1680\u202D": 1
   iconGenerationSettings:
-    autoGenerateIcons: 1
+    autoGenerateIcons: 0
     iconSize: 2
     iconGenerationModeType: 2
     iconBackgroundSettings:

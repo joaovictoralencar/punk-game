@@ -47,7 +47,7 @@ VisualEffect:
   m_StartSeed: 0
   m_ResetSeedOnPlay: 1
   m_AllowInstancing: 1
-  m_ResourceVersion: 1
+  m_ReleaseInstanceOnDisable: 0
   m_PropertySheet:
     m_Float:
       m_Array:
@@ -100,17 +100,17 @@ VisualEffect:
       - m_Value:
           serializedVersion: 2
           key0: {r: 2.9960785, g: 2.9960785, b: 2.9960785, a: 1}
-          key1: {r: 1.4980392, g: 1.2105864, b: 0, a: 1}
-          key2: {r: 2.1185474, g: 0.8034786, b: 0.282473, a: 0}
-          key3: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 0}
+          key1: {r: 0.5283019, g: 0.5283019, b: 0.5283019, a: 1}
+          key2: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 0}
+          key3: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 0}
           key4: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 0}
           key5: {r: 0.043735042, g: 0.0074990317, b: 0.00699541, a: 0}
           key6: {r: 0, g: 0, b: 0, a: 0}
           key7: {r: 0, g: 0, b: 0, a: 0}
           ctime0: 1966
-          ctime1: 6554
-          ctime2: 11141
-          ctime3: 20432
+          ctime1: 20432
+          ctime2: 39514
+          ctime3: 39514
           ctime4: 39514
           ctime5: 65535
           ctime6: 0
@@ -125,7 +125,7 @@ VisualEffect:
           atime7: 0
           m_Mode: 0
           m_ColorSpace: 1
-          m_NumColorKeys: 5
+          m_NumColorKeys: 3
           m_NumAlphaKeys: 3
         m_Name: Color Over Life
         m_Overridden: 1
@@ -163,6 +163,8 @@ VFXRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_StaticBatchInfo:
@@ -182,6 +184,8 @@ VFXRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
