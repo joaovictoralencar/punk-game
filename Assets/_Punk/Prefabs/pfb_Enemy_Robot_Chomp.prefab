@@ -380,6 +380,7 @@ MonoBehaviour:
   _knockback: {fileID: 290486355941075030}
   _lungeDistance: 2
   _lungeDuration: 0.5
+  _maxTurnAngle: 60
   _lungeCurve:
     serializedVersion: 2
     m_Curve:

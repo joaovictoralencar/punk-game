@@ -47,6 +47,11 @@ namespace PunkGame.Enemies
         private float _lungeDuration = 0.5f;
 
         [FoldoutGroup("Leap")]
+        [Tooltip("Maximum angle, in degrees, that the leap can turn from its current forward direction.")]
+        [SerializeField, MinValue(0f)]
+        private float _maxTurnAngle = 60f;
+
+        [FoldoutGroup("Leap")]
         [SerializeField]
         private AnimationCurve _lungeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
@@ -244,18 +249,26 @@ namespace PunkGame.Enemies
 
         private Vector3 GetLungeDirection()
         {
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+            if (forward.sqrMagnitude < MinDirectionSqrMagnitude)
+            {
+                return Vector3.zero;
+            }
+
+            forward.Normalize();
             Transform target = _brain != null ? _brain.Target : null;
             if (target != null)
             {
                 Vector3 toTarget = Vector3.ProjectOnPlane(target.position - transform.position, Vector3.up);
                 if (toTarget.sqrMagnitude >= MinDirectionSqrMagnitude)
                 {
-                    return toTarget.normalized;
+                    Vector3 targetDirection = toTarget.normalized;
+                    float maxTurnRadians = Mathf.Deg2Rad * Mathf.Max(0f, _maxTurnAngle);
+                    return Vector3.RotateTowards(forward, targetDirection, maxTurnRadians, 0f).normalized;
                 }
             }
 
-            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
-            return forward.sqrMagnitude >= MinDirectionSqrMagnitude ? forward.normalized : Vector3.zero;
+            return forward;
         }
 
         private void CheckBlocked()
