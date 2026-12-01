@@ -1,13 +1,12 @@
 using INab.UI;
 using PunkGame.Core.Combat;
-using PunkGame.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace PunkGame.UI
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(ProceduralProgressBar), typeof(WorldToScreenFollower))]
+    [RequireComponent(typeof(ProceduralProgressBar), typeof(CanvasGroup))]
     public sealed class HealthBar : MonoBehaviour
     {
         [SerializeField] private Health _owner;
@@ -16,7 +15,7 @@ namespace PunkGame.UI
 
         [SerializeField] private ProceduralProgressBar _progressBar;
 
-        [SerializeField] private WorldToScreenFollower _follower;
+        [SerializeField] private CanvasGroup _canvasGroup;
 
         [SerializeField] private float _barAnimationTime = .15f;
 
@@ -53,7 +52,6 @@ namespace PunkGame.UI
         private void OnDisable()
         {
             Unsubscribe();
-            if (_follower != null) _follower.SetVisible(false);
         }
 
         public void Bind(Health owner)
@@ -66,11 +64,9 @@ namespace PunkGame.UI
                 _owner = owner;
             }
 
-            if (_follower != null) _follower.SetTarget(_owner != null ? _owner.transform : null);
-
             if (!isActiveAndEnabled)
             {
-                if (_follower != null) _follower.SetVisible(_owner != null && _owner.IsAlive);
+                SetVisible(_owner != null && _owner.IsAlive);
                 return;
             }
 
@@ -81,7 +77,7 @@ namespace PunkGame.UI
         {
             if (_owner == null)
             {
-                if (_follower != null) _follower.SetVisible(false);
+                //SetVisible(false);
                 return;
             }
 
@@ -92,7 +88,6 @@ namespace PunkGame.UI
                 _isSubscribed = true;
             }
 
-            if (_follower != null) _follower.SetTarget(_owner.transform);
             Refresh();
         }
 
@@ -115,7 +110,7 @@ namespace PunkGame.UI
 
             if (delta < 0) _progressBar.BarLoss(Mathf.Abs(delta / _owner.Max), _barAnimationTime);
             else _progressBar.BarFill(delta / _owner.Max, _barAnimationTime);
-            _follower.SetVisible(_owner.IsAlive);
+            SetVisible(_owner.IsAlive);
         }
 
         private void OnOwnerDied()
@@ -126,19 +121,28 @@ namespace PunkGame.UI
                 return;
             }
 
-            _follower.SetVisible(false);
+            SetVisible(false);
         }
 
         private void Refresh()
         {
             _progressBar.UpdateBarFillAmount(_owner.Normalized);
-            _follower.SetVisible(_owner.IsAlive);
+            SetVisible(_owner.IsAlive);
+        }
+
+        private void SetVisible(bool visible)
+        {
+            if (_canvasGroup == null) return;
+
+            _canvasGroup.alpha = visible ? 1f : 0f;
+            _canvasGroup.interactable = visible;
+            _canvasGroup.blocksRaycasts = visible;
         }
 
         private void CacheReferences()
         {
             if (_progressBar == null) _progressBar = GetComponent<ProceduralProgressBar>();
-            if (_follower == null) _follower = GetComponent<WorldToScreenFollower>();
+            if (_canvasGroup == null) _canvasGroup = GetComponent<CanvasGroup>();
         }
     }
 }

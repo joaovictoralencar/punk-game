@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AvantarMask_Player_Upperbody
+  m_Mask: 00000000010000000100000000000000000000000100000001000000010000000100000000000000000000000000000000000000u
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: G_Character_Var01
+    m_Weight: 1
+  - m_Path: root
+    m_Weight: 1
+  - m_Path: root/cc_weapon01.l
+    m_Weight: 1
+  - m_Path: root/cc_weapon01.r
+    m_Weight: 1
+  - m_Path: root/pelvis
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/c_tail_00.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/c_tail_00.x/c_tail_01.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/c_tail_00.x/c_tail_01.x/c_tail_02.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/c_tail_00.x/c_tail_01.x/c_tail_02.x/c_tail_03.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/neck.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/neck.x/head.x
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/arm_twist.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/foreArmTwist_l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_index1.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_index1.l/c_index2.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_index1.l/c_index2.l/c_index3.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_middle1.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_middle1.l/c_middle2.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_middle1.l/c_middle2.l/c_middle3.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_pinky1.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_pinky1.l/c_pinky2.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_pinky1.l/c_pinky2.l/c_pinky3.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_ring1.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_ring1.l/c_ring2.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_ring1.l/c_ring2.l/c_ring3.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_thumb1.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_thumb1.l/c_thumb2.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_l/upperArmStretch_l/foreArm_l/hand_l/c_thumb1.l/c_thumb2.l/c_thumb3.l
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/arm_twist.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/foreArmTwist_r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_index1.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_index1.r/c_index2.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_index1.r/c_index2.r/c_index3.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_middle1.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_middle1.r/c_middle2.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_middle1.r/c_middle2.r/c_middle3.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_pinky1.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_pinky1.r/c_pinky2.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_pinky1.r/c_pinky2.r/c_pinky3.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_ring1.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_ring1.r/c_ring2.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_ring1.r/c_ring2.r/c_ring3.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_thumb1.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_thumb1.r/c_thumb2.r
+    m_Weight: 1
+  - m_Path: root/pelvis/spine_01/spine_02/spine_03/shoulder_r/upperArmStretch_r/foreArm_r/hand_r/c_thumb1.r/c_thumb2.r/c_thumb3.r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l/lowerLeg_l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l/lowerLeg_l/foot_l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l/lowerLeg_l/foot_l/toes_01.l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l/lowerLeg_l/lowerLegTwist_l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_l/upperLeg_l
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r/lowerLeg_r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r/lowerLeg_r/foot_r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r/lowerLeg_r/foot_r/toes_01.r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r/lowerLeg_r/lowerLegTwist_r
+    m_Weight: 1
+  - m_Path: root/pelvis/upperLegStretch_r/upperLeg_r
+    m_Weight: 1

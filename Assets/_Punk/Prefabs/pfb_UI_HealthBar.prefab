@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5359758967970686166}
   - component: {fileID: 7158586308329261529}
   - component: {fileID: 1645380829572299517}
-  - component: {fileID: 4241848862449843091}
   - component: {fileID: 6327913348492912828}
   m_Layer: 0
   m_Name: pfb_UI_HealthBar
@@ -91,7 +90,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac63f06c79f78da48a396f13cd0cee46, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::INab.UI.ProceduralProgressBar
+  m_EditorClassIdentifier: INab.UI::INab.UI.ProceduralProgressBar
   enableHelpBoxes: 1
   config: {fileID: 11400000, guid: c9b0d6dbb5b1020488a6e7a130545a5e, type: 2}
   progressBarMaterial: {fileID: 2100000, guid: 0c5004905f2b3994cb783e631f87f8ae, type: 2}
@@ -381,22 +380,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &4241848862449843091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1143551279235538950}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9878a81b51b41b4384804c58085d859, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Presentation.WorldToScreenFollower
-  _rectTransform: {fileID: 2584917039960635986}
-  _canvas: {fileID: 0}
-  _target: {fileID: 0}
-  _worldOffset: {x: 0, y: 2, z: 0}
 --- !u!114 &6327913348492912828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,9 +391,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2124597cd76c94ebf99caf17fd0717, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PunkGame.UI.HealthBar
+  m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.HealthBar
   _owner: {fileID: 0}
   _progressBar: {fileID: 7158586308329261529}
-  _follower: {fileID: 4241848862449843091}
+  _canvasGroup: {fileID: 1645380829572299517}
   _barAnimationTime: 0.15
-  _destroyOnDeath: 1
+  _destroyOnDeath: 0

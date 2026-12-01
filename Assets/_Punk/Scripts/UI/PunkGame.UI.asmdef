@@ -3,9 +3,9 @@
     "rootNamespace": "PunkGame.UI",
     "references": [
         "GUID:621fdbdd1cdaa594bbfddb1dfd7197d3",
-        "GUID:f4f02588ec3684f458bb336bb8d69f7a",
-        "GUID:06b6d3b911137c84681225181611378a",
-        "GUID:63edbfac7f0a4fdcae875e3cfbda0a1c"
+        "GUID:63edbfac7f0a4fdcae875e3cfbda0a1c",
+        "DamageNumbersPro",
+        "Unity.Cinemachine"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

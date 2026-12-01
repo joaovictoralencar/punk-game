@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 468111862210723720, guid: c6d82089cfefe2d4299b0e01ae94e87e, type: 3}
+      propertyPath: _hitVFXPrefab
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3799353375970385768, guid: c6d82089cfefe2d4299b0e01ae94e87e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.05992385
@@ -50,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3799353375970385774, guid: c6d82089cfefe2d4299b0e01ae94e87e, type: 3}
       propertyPath: m_Name
-      value: pfb_Sword_Base Variant
+      value: pfb_Sword_Basic
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -167,9 +167,6 @@ namespace PunkGame.Integrations
                 return false;
             }
 
-            DamageNumbersManager damageNumbers = enemy.GetComponent<DamageNumbersManager>();
-            if (damageNumbers != null) damageNumbers.BindContext(_context);
-
             if (!enemy.IsAlive) return true;
 
             TrackEnemy(enemy);
@@ -202,14 +199,13 @@ namespace PunkGame.Integrations
         private bool HasRequiredContext()
         {
             if (_context != null &&
-                _context.ScreenSpaceRoot != null &&
                 _context.OutputCamera != null)
             {
                 return true;
             }
 
             Debug.LogError(
-                $"[{nameof(EnemySpawnManager)}] Assign a valid GameplayContext with a camera and screen-space root.",
+                $"[{nameof(EnemySpawnManager)}] Assign a valid GameplayContext with an output camera.",
                 this);
             return false;
         }

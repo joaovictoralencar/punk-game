@@ -4,8 +4,7 @@
     "references": [
         "PunkGame.Core",
         "Unity.Cinemachine",
-        "Unity.InputSystem",
-        "DamageNumbersPro"
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

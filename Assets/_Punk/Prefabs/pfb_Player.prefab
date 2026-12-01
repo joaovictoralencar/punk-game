@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5991235508368241172}
   - component: {fileID: 6553248669521378652}
   - component: {fileID: 8665305152561954165}
+  - component: {fileID: 7673289596657606441}
   m_Layer: 3
   m_Name: pfb_Player
   m_TagString: Untagged
@@ -367,6 +368,21 @@ MonoBehaviour:
   _allowMovementCancel: 1
   _debugLogs: 0
   _debugOverlay: 0
+--- !u!114 &7673289596657606441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43152d240d740e64398589878d0484d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.DamageNumbersManager
+  DamageNumber: {fileID: 467952554094644994, guid: 04108a8cf68f67a46a3350dd73ef9efc, type: 3}
+  spawnOffSet: {x: 0, y: 2, z: 0}
+  _health: {fileID: 6553248669521378652}
 --- !u!1 &5037228768986394650
 GameObject:
   m_ObjectHideFlags: 0
@@ -442,13 +458,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f31b01f392884f609c24bd7c63576ed2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scripts.PlayerAnimations
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Player.PlayerAnimations
   _animator: {fileID: 9067346247354164935}
   _characterMovement: {fileID: 7737184754329570638}
   _attack: {fileID: 8665305152561954165}
   _health: {fileID: 6553248669521378652}
   _attackLayerIndex: 0
   _dodge: {fileID: 5991235508368241172}
+  _hitRngRange: {x: 0, y: 5}
 --- !u!1001 &1976885219769073435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -925,7 +942,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af270325bc8a4fb3b53b5714113bcd8a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Presentation.AnimationEventRelay
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Characters.AnimationEventRelay
   _animator: {fileID: 9067346247354164935}
   _attack: {fileID: 8665305152561954165}
   _movement: {fileID: 7737184754329570638}

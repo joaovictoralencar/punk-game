@@ -24,7 +24,7 @@ MonoBehaviour:
       cameraFieldOfView: 30
       clearFlags: 2
       skyboxMaterial: {fileID: 0}
-      backgroundColor: {r: 0.827451, g: 0.99607843, b: 1, a: 1}
+      backgroundColor: {r: 0, g: 0, b: 0, a: 1}
     lightingSettings:
       isLightsEnable: 1
       additionalLights:
