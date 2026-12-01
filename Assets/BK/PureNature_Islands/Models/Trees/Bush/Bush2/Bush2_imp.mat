@@ -58,6 +58,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AlphaClip: 0
     - _AlphaCutoff: 0.5
     - _ColorVariationPower: 0
     - _Cull: 2
@@ -93,3 +94,4 @@ Material:
     - _GradientColor: {r: 0.32809454, g: 0.7924528, b: 0, a: 1}
     - _MainColor: {r: 0.2505694, g: 0.4716981, b: 0.15871596, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

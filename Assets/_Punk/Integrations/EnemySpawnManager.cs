@@ -76,7 +76,7 @@ namespace PunkGame.Integrations
             if (!HasRequiredContext())
                 throw new InvalidOperationException($"[{nameof(EnemySpawnManager)}] A valid GameplayContext is required.");
 
-            GameObject instance = Instantiate(prefab, position, rotation);
+            GameObject instance = Instantiate(prefab, position, rotation, transform);
             Health enemy = instance.GetComponent<Health>();
             if (enemy == null || enemy.Team != Team.Enemy)
             {
