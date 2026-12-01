@@ -12,7 +12,11 @@ namespace PunkGame.VFX
         [SerializeField]
         private WeaponHitbox _hitbox;
 
-        [Header("Default hit feedback")]
+        [Tooltip("Optional reusable weapon feedback profile. When assigned, its defaults and surface overrides take precedence over inline fields.")]
+        [SerializeField]
+        private HitFeedbackProfile _feedbackProfile;
+
+        [Header("Default hit feedback (fallback when no profile is assigned)")]
         [Tooltip("Optional impact effect used when the struck surface has no override.")]
         [SerializeField]
         private GameObject _impactPrefab;
@@ -62,36 +66,68 @@ namespace PunkGame.VFX
 
         private void OnHit(IDamageable target, Collider hitCollider, DamageInfo damageInfo, DamageResult result)
         {
-            HitVFXSurface surface = null;
-            if (hitCollider != null)
+            SurfaceDefinition surface = SurfaceIdentifier.Resolve(hitCollider, target as Component);
+
+            HitFeedbackProfile.SurfaceHitOverride surfaceOverride = null;
+            if (_feedbackProfile != null)
             {
-                surface = hitCollider.GetComponentInParent<HitVFXSurface>();
-            }
-            else if (target is Component targetComponent)
-            {
-                surface = targetComponent.GetComponentInParent<HitVFXSurface>();
+                _feedbackProfile.TryGetOverride(surface, out surfaceOverride);
             }
 
-            GameObject impactPrefab = surface != null && surface.ImpactPrefabOverride != null
-                ? surface.ImpactPrefabOverride
-                : _impactPrefab;
-            GameObject[] textPrefabs = surface != null && surface.TextPrefabOverrides != null && surface.TextPrefabOverrides.Length > 0
-                ? surface.TextPrefabOverrides
-                : _textPrefabs;
+            Vector3 spawnOffset = _feedbackProfile != null ? _feedbackProfile.SpawnOffset : _spawnOffset;
+            Vector3 textSpawnOffset = _feedbackProfile != null ? _feedbackProfile.TextSpawnOffset : _textSpawnOffset;
+            Vector3 randomOffsetRange = _feedbackProfile != null ? _feedbackProfile.RandomPositionOffset : _randomPositionOffset;
+            float defaultImpactLifetime = _feedbackProfile != null ? _feedbackProfile.ImpactLifetime : _impactLifetime;
+            float textLifetime = _feedbackProfile != null ? _feedbackProfile.TextLifetime : _textLifetime;
+            float textScale = _feedbackProfile != null ? _feedbackProfile.TextScale : _textScale;
 
-            Vector3 position = damageInfo.HitPoint + _spawnOffset + GetRandomPositionOffset();
+            ResolveImpact(surfaceOverride, surface, defaultImpactLifetime, out GameObject impactPrefab, out float impactLifetime);
+            GameObject textPrefab = ResolveTextPrefab(surfaceOverride);
+
+            Vector3 position = damageInfo.HitPoint + spawnOffset + GetRandomPositionOffset(randomOffsetRange);
             Quaternion impactRotation = GetImpactRotation(damageInfo.HitDirection);
 
-            Spawn(impactPrefab, position, impactRotation, _impactLifetime);
-            GameObject textInstance = Spawn(
-                ChooseTextPrefab(textPrefabs),
-                position + _textSpawnOffset,
-                Quaternion.identity,
-                _textLifetime);
-            if (textInstance != null) textInstance.transform.localScale *= _textScale;
+            Spawn(impactPrefab, position, impactRotation, impactLifetime);
+
+            GameObject textInstance = Spawn(textPrefab, position + textSpawnOffset, Quaternion.identity, textLifetime);
+            if (textInstance != null) textInstance.transform.localScale *= textScale;
         }
 
-        private GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, float lifetime)
+        private void ResolveImpact(
+            HitFeedbackProfile.SurfaceHitOverride surfaceOverride,
+            SurfaceDefinition surface,
+            float defaultLifetime,
+            out GameObject impactPrefab,
+            out float impactLifetime)
+        {
+            if (surfaceOverride != null && surfaceOverride.ImpactPrefab != null)
+            {
+                impactPrefab = surfaceOverride.ImpactPrefab;
+                impactLifetime = defaultLifetime;
+                return;
+            }
+
+            if (surface != null && surface.HitImpactPrefab != null)
+            {
+                impactPrefab = surface.HitImpactPrefab;
+                impactLifetime = surface.HitImpactLifetime;
+                return;
+            }
+
+            impactPrefab = _feedbackProfile != null ? _feedbackProfile.ImpactPrefab : _impactPrefab;
+            impactLifetime = defaultLifetime;
+        }
+
+        private GameObject ResolveTextPrefab(HitFeedbackProfile.SurfaceHitOverride surfaceOverride)
+        {
+            GameObject overrideText = surfaceOverride != null ? ChooseTextPrefab(surfaceOverride.TextPrefabs) : null;
+            if (overrideText != null) return overrideText;
+
+            GameObject[] defaults = _feedbackProfile != null ? _feedbackProfile.TextPrefabs : _textPrefabs;
+            return ChooseTextPrefab(defaults);
+        }
+
+        private static GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, float lifetime)
         {
             if (prefab == null) return null;
 
@@ -114,12 +150,12 @@ namespace PunkGame.VFX
             return null;
         }
 
-        private Vector3 GetRandomPositionOffset()
+        private static Vector3 GetRandomPositionOffset(Vector3 range)
         {
             return new Vector3(
-                Random.Range(-Mathf.Abs(_randomPositionOffset.x), Mathf.Abs(_randomPositionOffset.x)),
-                Random.Range(-Mathf.Abs(_randomPositionOffset.y), Mathf.Abs(_randomPositionOffset.y)),
-                Random.Range(-Mathf.Abs(_randomPositionOffset.z), Mathf.Abs(_randomPositionOffset.z)));
+                Random.Range(-Mathf.Abs(range.x), Mathf.Abs(range.x)),
+                Random.Range(-Mathf.Abs(range.y), Mathf.Abs(range.y)),
+                Random.Range(-Mathf.Abs(range.z), Mathf.Abs(range.z)));
         }
 
         private Quaternion GetImpactRotation(Vector3 hitDirection)
@@ -128,5 +164,4 @@ namespace PunkGame.VFX
             return Quaternion.LookRotation(-hitDirection);
         }
     }
-
 }

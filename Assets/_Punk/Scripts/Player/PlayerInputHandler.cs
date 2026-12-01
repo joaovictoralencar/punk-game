@@ -64,21 +64,25 @@ namespace PunkGame.Player
 
         #region Input Callbacks (PlayerInput - Send Messages)
 
-        public void OnMove(InputValue value) => SetMovement(value.Get<Vector2>());
+        public void OnMove(InputValue value)
+        {
+            if (!isActiveAndEnabled) return;
+            SetMovement(value.Get<Vector2>());
+        }
 
         public void OnJump(InputValue value)
         {
-            if (value.isPressed) JumpPerformed?.Invoke();
+            if (isActiveAndEnabled && value.isPressed) JumpPerformed?.Invoke();
         }
 
         public void OnDodge(InputValue value)
         {
-            if (value.isPressed) DodgePerformed?.Invoke(InputMovement);
+            if (isActiveAndEnabled && value.isPressed) DodgePerformed?.Invoke(InputMovement);
         }
 
         public void OnAttack(InputValue value)
         {
-            if (value.isPressed) AttackPerformed?.Invoke();
+            if (isActiveAndEnabled && value.isPressed) AttackPerformed?.Invoke();
         }
 
         #endregion

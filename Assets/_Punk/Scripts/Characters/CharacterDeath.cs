@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Core.Combat;
-using PunkGame.Player;
 
 namespace PunkGame.Characters
 {
@@ -47,7 +46,12 @@ namespace PunkGame.Characters
         private CharacterController _controller;
 
         [FoldoutGroup("References")]
-        [Tooltip("Scripts disabled on death and re-enabled on revive (PlayerController, PlayerInputHandler, EnemyBrain...).")]
+        [Tooltip("Optional animation controller whose Dead state is reset when the character revives.")]
+        [SerializeField]
+        private CharacterAnimations _characterAnimations;
+
+        [FoldoutGroup("References")]
+        [Tooltip("Character-specific behaviours disabled on death and re-enabled on revive.")]
         [SerializeField]
         private List<Behaviour> _behavioursToDisable = new List<Behaviour>();
 
@@ -99,27 +103,27 @@ namespace PunkGame.Characters
 
         #region Unity Lifecycle
 
-        private void Reset()
+        protected virtual void Reset()
         {
             _health = GetComponent<Health>();
             _movement = GetComponent<CharacterMovement>();
             _dodge = GetComponent<CharacterDodge>();
             _controller = GetComponent<CharacterController>();
-
-            // Player scripts are picked up automatically. Add EnemyBrain by hand on enemies.
-            AddIfPresent(GetComponent<PlayerController>());
-            AddIfPresent(GetComponent<PlayerInputHandler>());
+            _characterAnimations = GetComponentInChildren<CharacterAnimations>(true);
         }
 
-        private void Awake()
+        protected virtual void Awake()
         {
             if (_health == null) _health = GetComponent<Health>();
             if (_movement == null) _movement = GetComponent<CharacterMovement>();
             if (_dodge == null) _dodge = GetComponent<CharacterDodge>();
             if (_controller == null) _controller = GetComponent<CharacterController>();
+            if (_characterAnimations == null) _characterAnimations = GetComponentInChildren<CharacterAnimations>(true);
+
+            ConfigureDeathBehaviours();
         }
 
-        private void OnEnable()
+        protected virtual void OnEnable()
         {
             if (_health != null) _health.Died += OnDied;
 
@@ -127,7 +131,7 @@ namespace PunkGame.Characters
             if (_isDead) Revive();
         }
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             if (_health != null) _health.Died -= OnDied;
 
@@ -141,6 +145,20 @@ namespace PunkGame.Characters
         #endregion
 
         #region Death
+
+        protected virtual float CleanupLeadTime => 0f;
+
+        protected virtual void ConfigureDeathBehaviours()
+        {
+        }
+
+        protected virtual void OnBeforeCleanup()
+        {
+        }
+
+        protected virtual void OnDeathRoutineCompleted()
+        {
+        }
 
         private void OnDied()
         {
@@ -169,15 +187,23 @@ namespace PunkGame.Characters
 
         private IEnumerator DeathRoutine()
         {
-            if (_disableControllerDelay > 0f) yield return new WaitForSeconds(_disableControllerDelay);
+            float controllerDelay = Mathf.Max(0f, _disableControllerDelay);
+            if (controllerDelay > 0f) yield return new WaitForSeconds(controllerDelay);
 
             if (_controller != null) _controller.enabled = false;
 
-            float remaining = Mathf.Max(0f, _cleanupDelay - _disableControllerDelay);
-            if (remaining > 0f) yield return new WaitForSeconds(remaining);
+            float remaining = Mathf.Max(0f, _cleanupDelay - controllerDelay);
+            float leadTime = Mathf.Clamp(CleanupLeadTime, 0f, remaining);
+            float delayBeforeEffect = remaining - leadTime;
+            if (delayBeforeEffect > 0f) yield return new WaitForSeconds(delayBeforeEffect);
+
+            OnBeforeCleanup();
+
+            if (leadTime > 0f) yield return new WaitForSeconds(leadTime);
 
             _routine = null;
             RunCleanup();
+            OnDeathRoutineCompleted();
         }
 
         private void RunCleanup()
@@ -197,7 +223,7 @@ namespace PunkGame.Characters
 
         #region Revive
 
-        private void Revive()
+        protected void Revive()
         {
             _isDead = false;
 
@@ -217,9 +243,10 @@ namespace PunkGame.Characters
 
             _locksHeld = false;
 
+            if (_health != null) _health.ResetHealth();
+            if (_characterAnimations != null) _characterAnimations.ResetDeathState();
             if (_controller != null) _controller.enabled = true;
             SetBehavioursEnabled(true);
-            if (_health != null) _health.ResetHealth();
         }
 
         #endregion
@@ -228,6 +255,8 @@ namespace PunkGame.Characters
 
         private void SetBehavioursEnabled(bool value)
         {
+            if (_behavioursToDisable == null) return;
+
             for (int i = 0; i < _behavioursToDisable.Count; i++)
             {
                 Behaviour behaviour = _behavioursToDisable[i];
@@ -237,9 +266,12 @@ namespace PunkGame.Characters
             }
         }
 
-        private void AddIfPresent(Behaviour behaviour)
+        protected void AddBehaviourToDisable(Behaviour behaviour)
         {
-            if (behaviour != null && !_behavioursToDisable.Contains(behaviour))
+            if (behaviour == null) return;
+            if (_behavioursToDisable == null) _behavioursToDisable = new List<Behaviour>();
+
+            if (!_behavioursToDisable.Contains(behaviour))
             {
                 _behavioursToDisable.Add(behaviour);
             }

@@ -247,6 +247,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.UIContext
   _cameraBrain: {fileID: 330585548}
   _screenSpaceRoot: {fileID: 130923339}
+--- !u!114 &130923345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7198765432109876501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e119b7a82da14ec7a3d8a2f5c59d0c41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.CameraShakeService
+  _impulseDuration: 0.2
 --- !u!4 &280553466 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 653367039620621290, guid: dc524b9913ac5e1419afd679f6bab623, type: 3}
@@ -1168,7 +1181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PunkGame.Integrations.EnemySpawnManager
   _context: {fileID: 130923342}
   _placedEnemies: []
-  _enemyPrefab: {fileID: 8319285156977381397, guid: adcaaa094180db445a08ecdd42ee04d7, type: 3}
+  _enemyPrefab: {fileID: 8100200300400500600, guid: adcaaa094180db445a08ecdd42ee04d7, type: 3}
   _spawnRadius: 20
   _spawnCount: 5
   _navMeshSampleDistance: 5
@@ -1548,6 +1561,7 @@ GameObject:
   - component: {fileID: 7198765432109876502}
   - component: {fileID: 130923342}
   - component: {fileID: 130923344}
+  - component: {fileID: 130923345}
   m_Layer: 0
   m_Name: GameplayContext
   m_TagString: Untagged

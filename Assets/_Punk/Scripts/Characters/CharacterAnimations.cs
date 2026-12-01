@@ -54,6 +54,9 @@ namespace PunkGame.Characters
         #region Runtime State
 
         private readonly Dictionary<string, int> _stateHashCache = new Dictionary<string, int>();
+        private float _animatorSpeedBeforeFreeze;
+        private float _animatorResumeTime;
+        private bool _animatorFrozen;
 
         #endregion
 
@@ -73,6 +76,14 @@ namespace PunkGame.Characters
             if (!_characterMovement) _characterMovement = GetComponentInParent<CharacterMovement>();
             if (!_attack) _attack = GetComponentInParent<CharacterAttack>();
             if (!_health) _health = GetComponentInParent<Health>();
+        }
+
+        protected virtual void Update()
+        {
+            if (_animatorFrozen && Time.unscaledTime >= _animatorResumeTime)
+            {
+                RestoreAnimatorSpeed();
+            }
         }
 
         protected virtual void OnEnable()
@@ -98,6 +109,8 @@ namespace PunkGame.Characters
 
         protected virtual void OnDisable()
         {
+            RestoreAnimatorSpeed();
+
             if (_characterMovement != null)
             {
                 _characterMovement.SpeedChanged -= OnSpeedChanged;
@@ -186,6 +199,44 @@ namespace PunkGame.Characters
             {
                 _animator.SetBool(Dead, true);
             }
+        }
+
+        public void ResetDeathState()
+        {
+            if (!_animator) return;
+
+            if (HasParameter(HitHash, AnimatorControllerParameterType.Trigger))
+            {
+                _animator.ResetTrigger(HitHash);
+            }
+
+            if (HasParameter(Dead, AnimatorControllerParameterType.Bool))
+            {
+                _animator.SetBool(Dead, false);
+            }
+        }
+
+        public void FreezeFor(float duration)
+        {
+            if (!_animator || duration <= 0f) return;
+
+            if (!_animatorFrozen)
+            {
+                _animatorSpeedBeforeFreeze = _animator.speed;
+                _animatorFrozen = true;
+            }
+
+            _animator.speed = 0f;
+            _animatorResumeTime = Mathf.Max(_animatorResumeTime, Time.unscaledTime + duration);
+        }
+
+        private void RestoreAnimatorSpeed()
+        {
+            if (!_animatorFrozen) return;
+
+            if (_animator) _animator.speed = _animatorSpeedBeforeFreeze;
+            _animatorFrozen = false;
+            _animatorResumeTime = 0f;
         }
 
         #endregion

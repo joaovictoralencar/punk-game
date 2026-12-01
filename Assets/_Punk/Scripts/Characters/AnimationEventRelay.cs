@@ -25,6 +25,11 @@ namespace PunkGame.Characters
         [SerializeField]
         private CharacterMovement _movement;
 
+        [FoldoutGroup("References")]
+        [Tooltip("Optional CharacterFootsteps component on the character root for footstep events.")]
+        [SerializeField]
+        private CharacterFootsteps _footsteps;
+
         #endregion
 
         #region Inspector - Debug
@@ -43,6 +48,7 @@ namespace PunkGame.Characters
             _animator = GetComponent<Animator>();
             _attack = GetComponentInParent<CharacterAttack>();
             _movement = GetComponentInParent<CharacterMovement>();
+            _footsteps = GetComponentInParent<CharacterFootsteps>();
 
             if (_animator != null)
             {
@@ -55,6 +61,7 @@ namespace PunkGame.Characters
             if (_animator == null) _animator = GetComponent<Animator>();
             if (_attack == null) _attack = GetComponentInParent<CharacterAttack>();
             if (_movement == null) _movement = GetComponentInParent<CharacterMovement>();
+            if (_footsteps == null) _footsteps = GetComponentInParent<CharacterFootsteps>();
 
             if (_animator != null)
             {
@@ -119,6 +126,15 @@ namespace PunkGame.Characters
         {
             if (!CanForward(nameof(AttackEnd))) return;
             _attack.OnAttackEnd();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Footstep")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void Footstep()
+        {
+            if (_footsteps == null) return;
+            _footsteps.EmitFootstep();
         }
 
         #endregion

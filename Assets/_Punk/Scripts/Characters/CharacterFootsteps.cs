@@ -1,0 +1,108 @@
+using Sirenix.OdinInspector;
+using UnityEngine;
+using PunkGame.VFX;
+
+namespace PunkGame.Characters
+{
+    /// <summary>
+    /// Emits surface-driven footstep VFX when triggered by animation events.
+    /// Probes the ground collider only at each step event rather than every frame.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CharacterFootsteps : MonoBehaviour
+    {
+        [FoldoutGroup("References")]
+        [Tooltip("Optional CharacterMovement used to gate footsteps on grounded state and horizontal speed.")]
+        [SerializeField]
+        private CharacterMovement _movement;
+
+        [FoldoutGroup("References")]
+        [Tooltip("Optional origin transform for the downward ground probe. Defaults to this transform.")]
+        [SerializeField]
+        private Transform _groundCheckOrigin;
+
+        [FoldoutGroup("Ground Probe")]
+        [Tooltip("Layers considered walkable ground when resolving SurfaceIdentifier.")]
+        [SerializeField]
+        private LayerMask _groundLayer = ~0;
+
+        [FoldoutGroup("Ground Probe")]
+        [Tooltip("Height above the probe origin where the downward ray starts.")]
+        [SerializeField, MinValue(0f)]
+        private float _rayStartHeight = 0.25f;
+
+        [FoldoutGroup("Ground Probe")]
+        [Tooltip("Distance below the probe origin to search for a ground collider.")]
+        [SerializeField, MinValue(0.05f)]
+        private float _rayDistance = 0.6f;
+
+        [FoldoutGroup("Ground Probe")]
+        [Tooltip("Optional fallback surface used when the ground collider has no SurfaceIdentifier.")]
+        [SerializeField]
+        private SurfaceDefinition _fallbackSurface;
+
+        [FoldoutGroup("Filtering")]
+        [Tooltip("Minimum horizontal speed required to emit footsteps when CharacterMovement is assigned.")]
+        [SerializeField, MinValue(0f)]
+        private float _minMoveSpeed = 0.25f;
+
+        [FoldoutGroup("Filtering")]
+        [Tooltip("Minimum time in seconds between footsteps to prevent duplicate triggers during blend-tree transitions.")]
+        [SerializeField, MinValue(0f)]
+        private float _minStepInterval = 0.1f;
+
+        private float _lastStepTime = float.NegativeInfinity;
+
+        private void Reset()
+        {
+            _movement = GetComponent<CharacterMovement>();
+        }
+
+        private void Awake()
+        {
+            if (_movement == null) _movement = GetComponent<CharacterMovement>();
+        }
+
+        /// <summary>
+        /// Probes the ground beneath the character and spawns the resolved surface's footstep VFX.
+        /// </summary>
+        public void EmitFootstep()
+        {
+            if (!isActiveAndEnabled) return;
+
+            if (_movement != null)
+            {
+                if (!_movement.IsGrounded) return;
+
+                float minSqrSpeed = _minMoveSpeed * _minMoveSpeed;
+                float currentSqrSpeed = Mathf.Max(
+                    _movement.RealHorizontalVelocity.sqrMagnitude,
+                    _movement.DesiredMoveSpeed.sqrMagnitude);
+                if (currentSqrSpeed < minSqrSpeed) return;
+            }
+
+            if (_minStepInterval > 0f && Time.time - _lastStepTime < _minStepInterval) return;
+
+            Transform origin = _groundCheckOrigin != null ? _groundCheckOrigin : transform;
+            Vector3 rayOrigin = origin.position + Vector3.up * _rayStartHeight;
+            float maxDistance = _rayStartHeight + _rayDistance;
+
+            if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, maxDistance, _groundLayer, QueryTriggerInteraction.Ignore))
+            {
+                return;
+            }
+
+            SurfaceDefinition surface = SurfaceIdentifier.Resolve(hit.collider);
+            if (surface == null) surface = _fallbackSurface;
+            if (surface == null || surface.FootstepVfxPrefab == null) return;
+
+            _lastStepTime = Time.time;
+
+            Quaternion rotation = hit.normal.sqrMagnitude > 0.001f
+                ? Quaternion.FromToRotation(Vector3.up, hit.normal)
+                : Quaternion.identity;
+            GameObject instance = Instantiate(surface.FootstepVfxPrefab, hit.point, rotation);
+            if (surface.FootstepVfxLifetime > 0f) Destroy(instance, surface.FootstepVfxLifetime);
+        }
+    }
+}

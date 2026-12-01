@@ -19,6 +19,9 @@ GameObject:
   - component: {fileID: 6553248669521378652}
   - component: {fileID: 8665305152561954165}
   - component: {fileID: 7673289596657606441}
+  - component: {fileID: 8100200300400500602}
+  - component: {fileID: 4935181290722580980}
+  - component: {fileID: 7892371645983021745}
   m_Layer: 3
   m_Name: pfb_Player
   m_TagString: Untagged
@@ -383,6 +386,74 @@ MonoBehaviour:
   DamageNumber: {fileID: 467952554094644994, guid: 04108a8cf68f67a46a3350dd73ef9efc, type: 3}
   spawnOffSet: {x: 0, y: 2, z: 0}
   _health: {fileID: 6553248669521378652}
+--- !u!114 &8100200300400500602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b18c5e2f37a84f6e9b6c9d5e2a7f0b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Characters.CharacterFootsteps
+  _movement: {fileID: 7737184754329570638}
+  _groundCheckOrigin: {fileID: 6335947620239555830}
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _rayStartHeight: 0.25
+  _rayDistance: 0.6
+  _fallbackSurface: {fileID: 0}
+  _minMoveSpeed: 0.25
+  _minStepInterval: 0.1
+--- !u!114 &4935181290722580980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a50ebb1c928b4d7eac1cdc10ef0e8a2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Player.PlayerDeath
+  _health: {fileID: 6553248669521378652}
+  _movement: {fileID: 7737184754329570638}
+  _dodge: {fileID: 5991235508368241172}
+  _controller: {fileID: 589340913110755052}
+  _characterAnimations: {fileID: 745546644962543581}
+  _behavioursToDisable:
+  - {fileID: 2071899733374736954}
+  - {fileID: 7232629579604199785}
+  - {fileID: 5692215992949855590}
+  - {fileID: 8100200300400500602}
+  - {fileID: 7892371645983021745}
+  _cleanup: 0
+  _cleanupDelay: 2
+  _disableControllerDelay: 0.25
+  _debugLogs: 0
+  _respawnPoint: {fileID: 0}
+--- !u!114 &7892371645983021745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a41c7b62b8db4c598b629dfed361a053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Player.PlayerHitResponse
+  _hitbox: {fileID: 5104548894171702989}
+  _playerAnimations: {fileID: 745546644962543581}
+  _lightHitStopDuration: 0.075
+  _heavyHitStopDuration: 0.125
+  _lightCameraShakeStrength: 0.25
+  _heavyCameraShakeStrength: 0.5
 --- !u!1 &5037228768986394650
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,6 +1017,7 @@ MonoBehaviour:
   _animator: {fileID: 9067346247354164935}
   _attack: {fileID: 8665305152561954165}
   _movement: {fileID: 7737184754329570638}
+  _footsteps: {fileID: 8100200300400500602}
   _debugLogs: 1
 --- !u!95 &9067346247354164935 stripped
 Animator:
