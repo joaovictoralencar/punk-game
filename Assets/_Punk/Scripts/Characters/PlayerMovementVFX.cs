@@ -1,5 +1,6 @@
 using PunkGame.Characters;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.VFX;
 
 namespace PunkGame.Player
@@ -20,7 +21,8 @@ namespace PunkGame.Player
         [Header("Scale")]
         [SerializeField, Min(0.01f)] private float _landingScale = 0.35f;
         [SerializeField, Min(0.01f)] private float _dashScale = 0.3f;
-        [SerializeField, Min(0f)] private float _impactScalePerSpeed = 0.025f;
+        [FormerlySerializedAs("_impactScalePerSpeed")]
+        [SerializeField, Min(0f)] private float _impactScalePerFallHeight = 0.025f;
 
         [Header("Cleanup")]
         [SerializeField, Min(0.1f)] private float _effectCleanupDelay = 3f;
@@ -51,9 +53,11 @@ namespace PunkGame.Player
             if (_dodge) _dodge.Dodged -= OnDodged;
         }
 
-        private void OnLanded(float impactSpeed)
+        private void OnLanded(float fallHeight)
         {
-            float scale = _landingScale + Mathf.Min(impactSpeed, 10f) * _impactScalePerSpeed;
+            if (!_movement || fallHeight <= _movement.LandingEffectsFallHeightThreshold) return;
+
+            float scale = _landingScale + Mathf.Min(fallHeight, 10f) * _impactScalePerFallHeight;
             SpawnSmoke(_landingSmokePrefab, GetGroundPosition(), scale);
         }
 

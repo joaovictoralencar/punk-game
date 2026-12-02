@@ -1,0 +1,18 @@
+{
+    "name": "PunkGame.Audio",
+    "rootNamespace": "PunkGame.Audio",
+    "references": [
+        "BroAudio",
+        "PunkGame.Core",
+        "PunkGame.Gameplay"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

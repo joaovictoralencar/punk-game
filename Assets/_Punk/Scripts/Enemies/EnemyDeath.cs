@@ -1,3 +1,4 @@
+using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Characters;
@@ -8,6 +9,8 @@ namespace PunkGame.Enemies
     [RequireComponent(typeof(EnemyBrain))]
     public sealed class EnemyDeath : CharacterDeath
     {
+        public event Action<Vector3> DeathExplosionSpawned;
+
         [FoldoutGroup("Explosion")]
         [Tooltip("Optional effect spawned shortly before the enemy is deactivated or destroyed.")]
         [SerializeField]
@@ -34,10 +37,14 @@ namespace PunkGame.Enemies
 
         protected override void OnBeforeCleanup()
         {
-            if (_explosionVfxPrefab == null) return;
+            Vector3 position = transform.position;
+            if (_explosionVfxPrefab != null)
+            {
+                GameObject explosion = Instantiate(_explosionVfxPrefab, position, transform.rotation);
+                if (_explosionLifetime > 0f) Destroy(explosion, _explosionLifetime);
+            }
 
-            GameObject explosion = Instantiate(_explosionVfxPrefab, transform.position, transform.rotation);
-            if (_explosionLifetime > 0f) Destroy(explosion, _explosionLifetime);
+            DeathExplosionSpawned?.Invoke(position);
         }
     }
 }

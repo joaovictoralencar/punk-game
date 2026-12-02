@@ -249,6 +249,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8123000300400500602}
+    - targetCorrespondingSourceObject: {fileID: 3446239181153059215, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7420357792593996154}
     - targetCorrespondingSourceObject: {fileID: 1253327629791651371, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5458689908068895849}
@@ -275,6 +278,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dae171d0ce077c47b800a5126e7c783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Combat.CharacterKnockback
+--- !u!114 &747911203609334273 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6252848708691624859, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+  m_PrefabInstance: {fileID: 6676456170170372506}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f461ba032b0c43be9a86bf889f92ae29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Enemies.EnemyDeath
 --- !u!114 &1772899551885579329 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4917107519294178779, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
@@ -440,3 +454,48 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _debugLogs: 0
+--- !u!114 &7420357792593996154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8319285156977381397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353c756310b6d754b9b9a4eb1fedc2ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.CharacterAudioFeedback
+  _health: {fileID: 1924232287725460953}
+  _movement: {fileID: 1772899551885579329}
+  _dodge: {fileID: 0}
+  _attack: {fileID: 7649969416819567663}
+  _enemyDeath: {fileID: 747911203609334273}
+  _hitReaction:
+    _entity: {fileID: 11400000, guid: d0cd067ae57887e49842e2962fe0e3a1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _jump:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _dodgeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _attackSwing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _deathSpark:
+    _entity: {fileID: 11400000, guid: 5b8c1fab52c5a6947b8c446563eca226, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}
+  _deathExplosion:
+    _entity: {fileID: 11400000, guid: 3e61d2c6f20a22e46ab3bc3c8c1d8a2a, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 8319285156977381397}

@@ -56,6 +56,9 @@ namespace PunkGame.Characters
         [FoldoutGroup("Ground Check")] [Tooltip("Radius of the ground check sphere.")] [SerializeField, MinValue(0.01f)]
         private float _groundedRadius = .3f;
 
+        [FoldoutGroup("Ground Check")] [Tooltip("Minimum fall height required to emit landing effects.")] [SerializeField, MinValue(0f)]
+        private float _landingEffectsFallHeightThreshold = 0.5f;
+
         #endregion
 
         #region Inspector - Debug
@@ -71,6 +74,8 @@ namespace PunkGame.Characters
         private Vector3 _velocity;
         private bool _isGrounded;
         private bool _hasInitializedGrounding;
+        private float _airbornePeakY;
+        private bool _isTrackingAirborneHeight;
 
         // Locks are counters so several systems (Dodge, Attack, Death) can lock without overriding each other.
         private int _moveLocks;
@@ -113,6 +118,8 @@ namespace PunkGame.Characters
         [ShowInInspector, ReadOnly]
         public bool IsGrounded => _isGrounded;
 
+        public float LandingEffectsFallHeightThreshold => _landingEffectsFallHeightThreshold;
+
         [FoldoutGroup("Runtime")]
         [ShowInInspector, ReadOnly]
         public bool IsRootMotionActive => _isRootMotionActive;
@@ -134,6 +141,7 @@ namespace PunkGame.Characters
 
         public event Action<Vector3> SpeedChanged;
         public event Action<bool> IsGroundedChanged;
+        /// <summary>Raised on landing with the vertical distance from the airborne peak to the landing point.</summary>
         public event Action<float> Landed;
         public event Action Jumped;
 
@@ -168,6 +176,8 @@ namespace PunkGame.Characters
             // after re-enable, so the Animator Grounded parameter is refreshed.
             _isGrounded = false;
             _hasInitializedGrounding = false;
+            _airbornePeakY = 0f;
+            _isTrackingAirborneHeight = false;
 
             SetRootMotion(false);
         }
@@ -384,11 +394,33 @@ namespace PunkGame.Characters
                 _groundLayer,
                 QueryTriggerInteraction.Ignore);
 
-            float impactSpeed = Mathf.Max(0f, -_velocity.y);
             _isGrounded = isGrounded;
 
             if (_isGrounded != wasGrounded) IsGroundedChanged?.Invoke(_isGrounded);
-            if (_hasInitializedGrounding && !wasGrounded && _isGrounded) Landed?.Invoke(impactSpeed);
+
+            if (!isGrounded)
+            {
+                float currentY = _groundedTransform.position.y;
+                if (!_isTrackingAirborneHeight)
+                {
+                    _airbornePeakY = currentY;
+                    _isTrackingAirborneHeight = true;
+                }
+                else
+                {
+                    _airbornePeakY = Mathf.Max(_airbornePeakY, currentY);
+                }
+            }
+            else
+            {
+                if (_hasInitializedGrounding && !wasGrounded && _isTrackingAirborneHeight)
+                {
+                    float fallHeight = Mathf.Max(0f, _airbornePeakY - _groundedTransform.position.y);
+                    Landed?.Invoke(fallHeight);
+                }
+
+                _isTrackingAirborneHeight = false;
+            }
 
             _hasInitializedGrounding = true;
         }

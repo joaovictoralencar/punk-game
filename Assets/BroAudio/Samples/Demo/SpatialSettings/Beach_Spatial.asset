@@ -15,7 +15,14 @@ MonoBehaviour:
   StereoPan: 0
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 100
+  MaxDistance: 300
+  HasLowPassFilter: 0
+  LowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   SpatialBlend:
     serializedVersion: 2
     m_Curve:

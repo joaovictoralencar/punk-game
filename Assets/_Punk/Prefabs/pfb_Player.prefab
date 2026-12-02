@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 4935181290722580980}
   - component: {fileID: 7892371645983021745}
   - component: {fileID: 4921136600198871234}
+  - component: {fileID: 781533371343860709}
   m_Layer: 3
   m_Name: pfb_Player
   m_TagString: Untagged
@@ -465,7 +466,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c09d5a5efbd148bcaa57ef950f2e0518, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PunkGame.Player.PlayerMovementVFX
   _movement: {fileID: 7737184754329570638}
   _dodge: {fileID: 5991235508368241172}
@@ -478,6 +479,51 @@ MonoBehaviour:
   _dashScale: 0.3
   _impactScalePerSpeed: 0.025
   _effectCleanupDelay: 3
+--- !u!114 &781533371343860709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353c756310b6d754b9b9a4eb1fedc2ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.CharacterAudioFeedback
+  _health: {fileID: 6553248669521378652}
+  _movement: {fileID: 7737184754329570638}
+  _dodge: {fileID: 5991235508368241172}
+  _attack: {fileID: 8665305152561954165}
+  _enemyDeath: {fileID: 0}
+  _hitReaction:
+    _entity: {fileID: 11400000, guid: ecb174c1204048a45bfe231be34dd2b1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _jump:
+    _entity: {fileID: 11400000, guid: b4644299c36d8064f8b7c3541d7c6533, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _landing:
+    _entity: {fileID: 11400000, guid: 388b5a6a19607b945bba450a2e5b1328, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _dodgeSound:
+    _entity: {fileID: 11400000, guid: da9eebcccbd9dcc4ea634599bdd0f134, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _attackSwing:
+    _entity: {fileID: 11400000, guid: cc9a461caba1f0744a663a61e0b9a3ee, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _deathSpark:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
+  _deathExplosion:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
 --- !u!1 &5037228768986394650
 GameObject:
   m_ObjectHideFlags: 0
