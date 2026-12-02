@@ -12,11 +12,11 @@ The five entries in the initial batch now exist as BroAudio entities under `Asse
 |---|---|---|---|
 | [ ] | Footsteps | Animation-timed steps, resolved by the existing `SurfaceIdentifier` / `SurfaceDefinition` system. Map sounds to the surfaces actually used in levels; include variations and avoid rapid repeats. | TBD |
 | [x] | Jump takeoff | `CharacterMovement.Jumped`; transform-following one-shot. | `PlayerJump` |
-| [x] | Landing | `CharacterMovement.Landed(impactSpeed)`; one-shot at the character position. | `PlayerLand` |
+| [x] | Landing | `CharacterMovement.Landed(fallHeight)`; sound and VFX only play above the shared fall-height threshold. | `PlayerLand` |
 | [x] | Dodge | `CharacterDodge.Dodged`; transform-following one-shot. | `PlayerDodge` |
 | [x] | Hit reaction | `Health.Damaged`; impact one-shot at `DamageInfo.HitPoint` (no suitable player vocal clip was found). | `PlayerHit` |
-| [ ] | Attack voice | Short exertion vocal, with variation to avoid repetition. | TBD |
-| [x] | Sword swing | `CharacterAttack.AttackStarted`; transform-following one-shot. | `PlayerSwordSwing` |
+| [x] | Attack voice | `AnimationEventRelay.AttackVoice`, placed 80 ms before the sword whoosh; randomized transform-following one-shot. | `PlayerAttackVoice` |
+| [x] | Sword swing | `AnimationEventRelay.SwordWhoosh` raises `CharacterAttack.SwordWhooshRequested`; transform-following one-shot and shared hook for sword-trail activation. | `PlayerSwordSwing` |
 | [ ] | Sword impact | `WeaponHitbox.Hit` is available, but no suitable sword-contact clip was identified. | TBD |
 | [ ] | Death | Player death / defeat cue. | TBD |
 | [ ] | Respawn | Add if player respawn is part of the final gameplay loop. | TBD |
@@ -91,10 +91,11 @@ The following entities were authored in `Assets/_Punk/Audio/Library.asset`, assi
 |---|---|---|
 | `PlayerHit` | `Assets/Environment Sounds/Rock/Rock Impact 01.wav`–`Rock Impact 05.wav` | `Health.Damaged`; `DamageInfo.HitPoint` |
 | `PlayerJump` | `Assets/Environment Sounds/Miscellaneous/Fire Whoosh 1-1.wav`–`Fire Whoosh 1-5.wav` | `CharacterMovement.Jumped`; follows player transform |
-| `PlayerLand` | `Assets/Environment Sounds/Miscellaneous/Soil Impact 1-1.wav`–`Soil Impact 1-5.wav` | `CharacterMovement.Landed`; character position |
+| `PlayerLand` | `Assets/Environment Sounds/Miscellaneous/Soil Impact 1-1.wav`–`Soil Impact 1-5.wav` | `CharacterMovement.Landed(fallHeight)` above the shared threshold; character position |
 | `PlayerDodge` | `Assets/Sci-Fi Weapons-Bullet Hell Sound Effects Pack/AUDIO/Skill/SFX_SCIFI_SKILL_Laser_Electric_Whoosh_1.wav`–`_5.wav` | `CharacterDodge.Dodged`; follows player transform |
-| `PlayerSwordSwing` | `Assets/Sci-Fi Weapons-Bullet Hell Sound Effects Pack/AUDIO/Skill/SFX_SCIFI_ENERGY_Skill_Whoosh_Electrified_1.wav`–`_5.wav` | `CharacterAttack.AttackStarted`; follows player transform |
+| `PlayerSwordSwing` | `Assets/Sci-Fi Weapons-Bullet Hell Sound Effects Pack/AUDIO/Skill/SFX_SCIFI_ENERGY_Skill_Whoosh_Electrified_1.wav`–`_5.wav` | `AnimationEventRelay.SwordWhoosh`; follows player transform |
+| `PlayerAttackVoice` | `Assets/Voices - Essentials/Voice_Male/Voice_Male_Attack/Voice_Male_V2_Attack_Short_Mono_01.wav`–`_10.wav` | `AnimationEventRelay.AttackVoice`; follows player transform; `VoiceOver` |
 | `ChompHit` | `Assets/Sci-Fi Weapons-Bullet Hell Sound Effects Pack/AUDIO/Shoot/Electric/SFX_SCIFI_WEAPON_Electric_Shoot_Medium_Gun_1.wav`–`_5.wav` | `Health.Damaged`; `DamageInfo.HitPoint`; lethal hits use death audio instead |
 | `ChompDeathExplosion` | `Assets/Sci-Fi Weapons-Bullet Hell Sound Effects Pack/AUDIO/Shoot/Arcade/SFX_ARCADE_Retro_Explosion_Big_1.wav`–`_5.wav` | `EnemyDeath.DeathExplosionSpawned`; position of the existing explosion VFX |
 
-The chosen player hit response is a thud rather than a vocal reaction because no suitable player voice clip was present in the inspected imported packs. A dedicated Chomp spark and sword impact remain unassigned until suitable contact/spark clips are selected. All gameplay cues use direct `BroAudio.Play` calls; no `SoundSource` or `pfb_Audio_Player` is used.
+The attack voice uses the imported male V2 short-attack set. `SwordWhoosh` is shared by the whoosh audio and a future sword-trail listener; the sword prefab currently has no trail renderer assigned. A dedicated Chomp spark and sword impact remain unassigned until suitable contact/spark clips are selected. All gameplay cues use direct `BroAudio.Play` calls; no `SoundSource` or `pfb_Audio_Player` is used.

@@ -443,7 +443,7 @@ ModelImporter:
     - serializedVersion: 16
       name: 1HAttack04
       takeName: 1H@Attack04
-      internalID: 0
+      internalID: 7400000
       firstFrame: 0
       lastFrame: 35
       wrapMode: 0
@@ -465,6 +465,20 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events:
+      - time: 0.08626507
+        functionName: AttackVoice
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
+      - time: 0.1489275
+        functionName: SwordWhoosh
+        data: 
+        objectReferenceParameter: {instanceID: 0}
+        floatParameter: 0
+        intParameter: 0
+        messageOptions: 0
       - time: 0.16626507
         functionName: HitboxOn
         data: 

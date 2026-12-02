@@ -44,6 +44,12 @@ namespace PunkGame.Characters
         [FoldoutGroup("Dodge")] [Tooltip("How long a dodge lasts, in seconds. Should match the dodge animation length.")] [SerializeField, MinValue(0.05f)]
         private float _dodgeDuration = 0.4f;
 
+        [FoldoutGroup("Dodge")] [Tooltip("Time to blend from dodge velocity back to normal movement after a completed dodge.")] [SerializeField, MinValue(0f)]
+        private float _dodgeExitBlendDuration = 0.15f;
+
+        [FoldoutGroup("Dodge")] [Tooltip("Maximum time to wait for the DodgeStart animation event before canceling the pending dodge.")] [SerializeField, MinValue(0.1f)]
+        private float _dodgeStartTimeout = 1f;
+
         [FoldoutGroup("Dodge")] [Tooltip("Progress over time (X = normalized time, Y = normalized distance, 0 to 1). Controls how the distance is spent: slow start / fast middle / slow end, etc.")] [SerializeField]
         private AnimationCurve _dodgeCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
@@ -72,8 +78,11 @@ namespace PunkGame.Characters
 
         private bool _canDodge = true;
         private bool _isDodging;
+        private bool _isDodgePending;
+        private bool _dodgeLocksHeld;
         private bool _invulnerabilityApplied;
         private float _dodgeTimer;
+        private float _dodgeStartDeadline;
         private float _lastDodgeProgress;
         private float _nextDodgeTime;
         private float _dodgeBlockedTime;
@@ -91,7 +100,9 @@ namespace PunkGame.Characters
 
         [FoldoutGroup("Runtime")]
         [ShowInInspector, ReadOnly]
-        public bool IsDodging => _isDodging;
+        public bool IsDodging => _isDodging || _isDodgePending;
+
+        public bool IsDodgePending => _isDodgePending;
 
         /// <summary>True while the dodge is inside its invulnerability window.</summary>
         [FoldoutGroup("Runtime")]
@@ -104,7 +115,10 @@ namespace PunkGame.Characters
 
         #region Events
 
-        /// <summary>Raised when a dodge starts. Parameter is the world-space dodge direction.</summary>
+        /// <summary>Raised when an accepted dodge request should trigger its animation.</summary>
+        public event Action<Vector3> DodgeRequested;
+
+        /// <summary>Raised when the DodgeStart animation event begins dodge movement.</summary>
         public event Action<Vector3> Dodged;
 
         /// <summary>Raised when a dodge ends (finished, blocked by a wall, or interrupted).</summary>
@@ -129,13 +143,20 @@ namespace PunkGame.Characters
         private void OnDisable()
         {
             _hasBufferedDodge = false;
-            if (_isDodging) EndDodge();
+            if (_isDodging) EndDodge(false);
+            else if (_isDodgePending) CancelPendingDodge();
             ReleaseInvulnerability();
         }
 
         private void Update()
         {
             ConsumeBufferedDodge();
+
+            if (_isDodgePending && Time.time >= _dodgeStartDeadline)
+            {
+                Debug.LogWarning($"[{nameof(CharacterDodge)}] {name} canceled a pending dodge because its DodgeStart animation event did not arrive.", this);
+                CancelPendingDodge();
+            }
 
             if (!_isDodging) return;
 
@@ -158,7 +179,7 @@ namespace PunkGame.Characters
         /// </summary>
         public void Dodge(Vector3 worldDirection)
         {
-            if (TryStartDodge(worldDirection)) return;
+            if (TryRequestDodge(worldDirection)) return;
             if (_dodgeBufferTime <= 0f) return;
 
             _bufferedDodgeDirection = worldDirection;
@@ -169,10 +190,26 @@ namespace PunkGame.Characters
         /// <summary>Allows external systems (e.g. taking damage/stagger) to interrupt an active dodge.</summary>
         public void CancelDodge()
         {
-            if (_isDodging) EndDodge();
+            if (_isDodging) EndDodge(false);
+            else if (_isDodgePending) CancelPendingDodge();
         }
 
         public void SetCanDodge(bool value) => _canDodge = value;
+
+        public void OnDodgeStart()
+        {
+            if (!_isDodgePending) return;
+
+            _isDodgePending = false;
+            _isDodging = true;
+            _dodgeTimer = 0f;
+            _lastDodgeProgress = 0f;
+            _dodgeBlockedTime = 0f;
+            _currentIntendedSpeed = 0f;
+
+            UpdateInvulnerability(0f);
+            Dodged?.Invoke(_dodgeDirection);
+        }
 
         #endregion
 
@@ -184,11 +221,12 @@ namespace PunkGame.Characters
 
             return _canDodge
                    && !_isDodging
+                   && !_isDodgePending
                    && Time.time >= _nextDodgeTime
                    && (_movement.IsGrounded || _allowAirDodge);
         }
 
-        private bool TryStartDodge(Vector3 worldDirection)
+        private bool TryRequestDodge(Vector3 worldDirection)
         {
             if (!CanStartDodge()) return false;
 
@@ -201,22 +239,13 @@ namespace PunkGame.Characters
 
             _dodgeDirection = direction.normalized;
 
-            // Lock standard locomotion and snap facing to the dodge direction.
-            _movement.AddMoveLock();
-            _movement.AddRotateLock();
-            _movement.AddJumpLock();
-            _movement.SetRotationImmediate(_dodgeDirection);
-
-            _isDodging = true;
-            _dodgeTimer = 0f;
-            _lastDodgeProgress = 0f;
-            _dodgeBlockedTime = 0f;
-            _currentIntendedSpeed = 0f;
+            _isDodgePending = true;
+            _dodgeStartDeadline = Time.time + _dodgeStartTimeout;
             _hasBufferedDodge = false;
 
-            UpdateInvulnerability(0f);
-
-            Dodged?.Invoke(_dodgeDirection);
+            HoldDodgeLocks();
+            _movement.SetRotationImmediate(_dodgeDirection);
+            DodgeRequested?.Invoke(_dodgeDirection);
             return true;
         }
 
@@ -230,7 +259,7 @@ namespace PunkGame.Characters
                 return;
             }
 
-            TryStartDodge(_bufferedDodgeDirection);
+            TryRequestDodge(_bufferedDodgeDirection);
         }
 
         private void ApplyDodgeVelocity()
@@ -263,10 +292,10 @@ namespace PunkGame.Characters
 
             _dodgeBlockedTime = blocked ? _dodgeBlockedTime + Time.deltaTime : 0f;
 
-            if (_dodgeBlockedTime >= DodgeBlockedTimeout) EndDodge();
+            if (_dodgeBlockedTime >= DodgeBlockedTimeout) EndDodge(false);
         }
 
-        private void EndDodge()
+        private void EndDodge(bool blendToMovement = true)
         {
             if (!_isDodging) return;
 
@@ -277,13 +306,50 @@ namespace PunkGame.Characters
 
             if (_movement)
             {
-                _movement.ClearHorizontalVelocityOverride();
+                if (blendToMovement)
+                {
+                    _movement.BlendOutHorizontalVelocityOverride(_dodgeExitBlendDuration);
+                }
+                else
+                {
+                    _movement.ClearHorizontalVelocityOverride();
+                }
+            }
+
+            ReleaseDodgeLocks();
+            DodgeEnded?.Invoke();
+        }
+
+        private void CancelPendingDodge()
+        {
+            if (!_isDodgePending) return;
+
+            _isDodgePending = false;
+            ReleaseDodgeLocks();
+        }
+
+        private void HoldDodgeLocks()
+        {
+            if (_dodgeLocksHeld || !_movement) return;
+
+            _movement.AddMoveLock();
+            _movement.AddRotateLock();
+            _movement.AddJumpLock();
+            _dodgeLocksHeld = true;
+        }
+
+        private void ReleaseDodgeLocks()
+        {
+            if (!_dodgeLocksHeld) return;
+
+            if (_movement)
+            {
                 _movement.RemoveMoveLock();
                 _movement.RemoveRotateLock();
                 _movement.RemoveJumpLock();
             }
 
-            DodgeEnded?.Invoke();
+            _dodgeLocksHeld = false;
         }
 
         #endregion

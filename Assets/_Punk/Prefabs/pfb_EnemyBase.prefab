@@ -205,6 +205,8 @@ GameObject:
   - component: {fileID: 200875703385141117}
   - component: {fileID: 4113681626707788416}
   - component: {fileID: 7128046535901172461}
+  - component: {fileID: 4205765685296871648}
+  - component: {fileID: -3820362770132452761}
   m_Layer: 7
   m_Name: pfb_EnemyBase
   m_TagString: Untagged
@@ -326,6 +328,7 @@ MonoBehaviour:
     m_Bits: 0
   _groundedTransform: {fileID: 0}
   _groundedRadius: 0.3
+  _landingEffectsFallHeightThreshold: 0.5
   _debugMovement: 0
 --- !u!114 &5049580343150955587
 MonoBehaviour:
@@ -547,6 +550,97 @@ MonoBehaviour:
   _duration: 0.1
   _color: {r: 1, g: 1, b: 1, a: 0.69803923}
   _intensity: 2
+--- !u!114 &4205765685296871648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3446239181153059215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353c756310b6d754b9b9a4eb1fedc2ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.CharacterAudioFeedback
+  _health: {fileID: 5049580343150955587}
+  _movement: {fileID: 4917107519294178779}
+  _footsteps: {fileID: 0}
+  _dodge: {fileID: 0}
+  _attack: {fileID: 3930990619678850485}
+  _enemyDeath: {fileID: 6252848708691624859}
+  _enemyBrain: {fileID: 0}
+  _hitReaction:
+    _entity: {fileID: 11400000, guid: d0cd067ae57887e49842e2962fe0e3a1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _jump:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _dodgeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _attackVoice:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _attackSwing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _deathSpark:
+    _entity: {fileID: 11400000, guid: 5b8c1fab52c5a6947b8c446563eca226, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _deathExplosion:
+    _entity: {fileID: 11400000, guid: 3e61d2c6f20a22e46ab3bc3c8c1d8a2a, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+  _alertSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  _alertSoundDelay: 0.2
+  _idleSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  _idleSoundInterval: {x: 8, y: 14}
+  _enemyAttackSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  _footstepSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 3446239181153059215}
+--- !u!114 &-3820362770132452761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3446239181153059215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b18c5e2f37a84f6e9b6c9d5e2a7f0b05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Characters.CharacterFootsteps
+  _movement: {fileID: 4917107519294178779}
+  _groundCheckOrigin: {fileID: 0}
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  _rayStartHeight: 0.25
+  _rayDistance: 0.6
+  _fallbackSurface: {fileID: 11400000, guid: e41f81526adb4291c29f20815da23e08, type: 2}
+  _minMoveSpeed: 0.25
+  _minStepInterval: 0.1
 --- !u!1001 &2387976275439080372
 PrefabInstance:
   m_ObjectHideFlags: 0

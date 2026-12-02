@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: f38fb331f5da9884d97b0d0b5a4843a5
+timeCreated: 1494081389
+licenseType: Store
+AudioImporter:
+  serializedVersion: 6
+  defaultSettings:
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  preloadAudioData: 1
+  loadInBackground: 0
+  3D: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 28456
+  packageName: Untitled
+  packageVersion: draft
+  assetPath: Assets/Emotional_Themes_pack_2/Christopher_Baklid_-_Time_Field.ogg
+  uploadId: 178555

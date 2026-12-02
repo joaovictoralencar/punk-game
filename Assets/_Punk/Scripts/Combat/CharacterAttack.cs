@@ -159,6 +159,10 @@ namespace PunkGame.Combat
         /// <summary>Raised when an attack step starts: (stepData, stepIndex).</summary>
         public event Action<AttackStep, int> AttackStarted;
 
+        public event Action AttackVoiceRequested;
+        public event Action SwordWhooshRequested;
+        public event Action AttackSoundRequested;
+
         /// <summary>Raised when the combo chain window opens (at HitboxOff).</summary>
         public event Action ComboWindowOpened;
 
@@ -190,7 +194,7 @@ namespace PunkGame.Combat
 
         private void OnEnable()
         {
-            if (_dodge != null) _dodge.Dodged += OnDodged;
+            if (_dodge != null) _dodge.DodgeRequested += OnDodgeRequested;
             if (_movement != null) _movement.SpeedChanged += OnMovementSpeedChanged;
             if (_health != null)
             {
@@ -201,7 +205,7 @@ namespace PunkGame.Combat
 
         private void OnDisable()
         {
-            if (_dodge != null) _dodge.Dodged -= OnDodged;
+            if (_dodge != null) _dodge.DodgeRequested -= OnDodgeRequested;
             if (_movement != null) _movement.SpeedChanged -= OnMovementSpeedChanged;
             if (_health != null)
             {
@@ -338,6 +342,24 @@ namespace PunkGame.Combat
         #endregion
 
         #region Animation Event Handlers
+
+        public void OnAttackVoice()
+        {
+            if (!IsAttacking) return;
+            AttackVoiceRequested?.Invoke();
+        }
+
+        public void OnSwordWhoosh()
+        {
+            if (!IsAttacking) return;
+            SwordWhooshRequested?.Invoke();
+        }
+
+        public void OnAttackSound()
+        {
+            if (!IsAttacking) return;
+            AttackSoundRequested?.Invoke();
+        }
 
         public void OnHitboxOn()
         {
@@ -509,7 +531,7 @@ namespace PunkGame.Combat
             }
         }
 
-        private void OnDodged(Vector3 _) => Cancel();
+        private void OnDodgeRequested(Vector3 _) => Cancel();
         private void OnDied() => Cancel();
 
         private void OnDamaged(DamageInfo info)

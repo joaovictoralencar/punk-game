@@ -40,21 +40,13 @@ MonoBehaviour:
     FadeIn: 0
     FadeOut: 0
     Weight: 0
-  - AudioClip: {fileID: 8300000, guid: ce50509437a054147b6d27b7af60891a, type: 3}
-    Volume: 1
-    Delay: 0
-    StartPosition: 0
-    EndPosition: 0
-    FadeIn: 0
-    FadeOut: 0
-    Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: 22c50b05b2e348948b31215543c9c910, type: 2}
   <AudioType>k__BackingField: 8
-  <MasterVolume>k__BackingField: 0.45
+  <MasterVolume>k__BackingField: 1
   <Loop>k__BackingField: 0
   <SeamlessLoop>k__BackingField: 0
   <TransitionTime>k__BackingField: 0
-  <SpatialSetting>k__BackingField: {fileID: 11400000, guid: 7dda59e5b0eca224b8121253ef0d5732, type: 2}
+  <SpatialSetting>k__BackingField: {fileID: 11400000, guid: f24ae22a6b9414d41bae0f4010f8ab97, type: 2}
   <Priority>k__BackingField: 128
   <Pitch>k__BackingField: 1
   <PitchRandomRange>k__BackingField: 0

@@ -84,6 +84,10 @@ namespace PunkGame.Characters
 
         // External horizontal velocity override (used by Dodge, Knockback, Attack lunges, etc.)
         private Vector3? _overrideHorizontalVelocity;
+        private Vector3 _horizontalVelocityOverrideBlendStart;
+        private float _horizontalVelocityOverrideBlendElapsed;
+        private float _horizontalVelocityOverrideBlendDuration;
+        private bool _isHorizontalVelocityOverrideBlending;
 
         // Per-frame vertical displacement override used by scripted motion such as a leap arc.
         private bool _isVerticalMotionOverrideActive;
@@ -165,7 +169,7 @@ namespace PunkGame.Characters
             // no stale locks from death, no leftover downward velocity, no leftover override.
             _moveDirection = Vector3.zero;
             _velocity = Vector3.zero;
-            _overrideHorizontalVelocity = null;
+            ClearHorizontalVelocityOverride();
             ClearVerticalMotionOverride();
             _moveLocks = 0;
             _rotateLocks = 0;
@@ -223,12 +227,29 @@ namespace PunkGame.Characters
         public void SetHorizontalVelocityOverride(Vector3 worldVelocity)
         {
             _overrideHorizontalVelocity = new Vector3(worldVelocity.x, 0f, worldVelocity.z);
+            _isHorizontalVelocityOverrideBlending = false;
         }
 
         /// <summary>Clears any active horizontal velocity override, returning control to standard walking.</summary>
         public void ClearHorizontalVelocityOverride()
         {
             _overrideHorizontalVelocity = null;
+            _isHorizontalVelocityOverrideBlending = false;
+        }
+
+        /// <summary>Blends an active horizontal velocity override back to normal movement.</summary>
+        public void BlendOutHorizontalVelocityOverride(float duration)
+        {
+            if (!_overrideHorizontalVelocity.HasValue || duration <= 0f)
+            {
+                ClearHorizontalVelocityOverride();
+                return;
+            }
+
+            _horizontalVelocityOverrideBlendStart = _overrideHorizontalVelocity.Value;
+            _horizontalVelocityOverrideBlendElapsed = 0f;
+            _horizontalVelocityOverrideBlendDuration = duration;
+            _isHorizontalVelocityOverrideBlending = true;
         }
 
         /// <summary>
@@ -310,8 +331,24 @@ namespace PunkGame.Characters
         {
             if (_overrideHorizontalVelocity.HasValue)
             {
-                _velocity.x = _overrideHorizontalVelocity.Value.x;
-                _velocity.z = _overrideHorizontalVelocity.Value.z;
+                if (_isHorizontalVelocityOverrideBlending)
+                {
+                    _horizontalVelocityOverrideBlendElapsed += Time.deltaTime;
+                    float t = Mathf.Clamp01(_horizontalVelocityOverrideBlendElapsed / _horizontalVelocityOverrideBlendDuration);
+                    Vector3 blendedVelocity = Vector3.Lerp(
+                        _horizontalVelocityOverrideBlendStart,
+                        DesiredMoveSpeed,
+                        Mathf.SmoothStep(0f, 1f, t));
+                    _velocity.x = blendedVelocity.x;
+                    _velocity.z = blendedVelocity.z;
+
+                    if (t >= 1f) ClearHorizontalVelocityOverride();
+                }
+                else
+                {
+                    _velocity.x = _overrideHorizontalVelocity.Value.x;
+                    _velocity.z = _overrideHorizontalVelocity.Value.z;
+                }
             }
             else
             {

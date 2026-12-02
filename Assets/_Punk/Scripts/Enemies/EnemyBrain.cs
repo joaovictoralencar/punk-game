@@ -1,3 +1,4 @@
+using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Combat;
@@ -77,6 +78,10 @@ namespace PunkGame.Enemies
 
         private EnemyStateMachine _stateMachine;
         private IEnemyTargetSense _targetSense;
+        private Transform _lastObservedTarget;
+        private bool _behaviorPaused;
+
+        public event Action<Transform> TargetSpotted;
 
         private void Reset()
         {
@@ -96,16 +101,32 @@ namespace PunkGame.Enemies
 
         private void OnDisable()
         {
-            if (_stateMachine == null) return;
-            _stateMachine.Dispose();
-            _stateMachine = null;
+            if (_stateMachine != null)
+            {
+                _stateMachine.Dispose();
+                _stateMachine = null;
+            }
+
+            _lastObservedTarget = null;
+            _behaviorPaused = false;
         }
 
         private void Update()
         {
             if (_health != null && !_health.IsAlive) return;
+            if (_behaviorPaused) return;
+
             _stateMachine?.Tick();
+            Transform target = _stateMachine != null ? _stateMachine.Target : null;
+            if (target != null && target != _lastObservedTarget)
+            {
+                TargetSpotted?.Invoke(target);
+            }
+
+            _lastObservedTarget = target;
         }
+
+        public void SetBehaviorPaused(bool paused) => _behaviorPaused = paused;
 
         /// <summary>Assigns a target directly, bypassing autonomous sensing until cleared.</summary>
         public void Engage(Transform target)

@@ -104,7 +104,7 @@ namespace PunkGame.Player
 
         private void OnDodge(Vector2 input)
         {
-            if (!_movement || !_dodge || (_attack && _attack.IsAttacking)) return;
+            if (!_movement || !_dodge) return;
 
             Vector3 direction = input.sqrMagnitude >= MinDodgeInputSqrMagnitude
                 ? GetCameraRelativeDirection(input)

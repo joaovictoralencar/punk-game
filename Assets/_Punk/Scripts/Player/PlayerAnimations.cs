@@ -31,14 +31,14 @@ namespace PunkGame.Player
         protected override void OnEnable()
         {
             base.OnEnable();
-            if (_dodge != null) _dodge.Dodged += OnDodge;
+            if (_dodge != null) _dodge.DodgeRequested += OnDodge;
             if (_health != null) _health.Damaged += OnPlayerDamaged;
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
-            if (_dodge != null) _dodge.Dodged -= OnDodge;
+            if (_dodge != null) _dodge.DodgeRequested -= OnDodge;
             if (_health != null) _health.Damaged -= OnPlayerDamaged;
         }
 

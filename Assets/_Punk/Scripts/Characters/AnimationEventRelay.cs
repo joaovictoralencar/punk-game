@@ -36,6 +36,16 @@ namespace PunkGame.Characters
         [SerializeField]
         private ChompLeap _chompLeap;
 
+        [FoldoutGroup("References")]
+        [Tooltip("Optional Chomp-only alert behavior.")]
+        [SerializeField]
+        private ChompAlert _chompAlert;
+
+        [FoldoutGroup("References")]
+        [Tooltip("Optional CharacterDodge component on the character root.")]
+        [SerializeField]
+        private CharacterDodge _dodge;
+
         #endregion
 
         #region Inspector - Debug
@@ -56,6 +66,8 @@ namespace PunkGame.Characters
             _movement = GetComponentInParent<CharacterMovement>();
             _footsteps = GetComponentInParent<CharacterFootsteps>();
             _chompLeap = GetComponentInParent<ChompLeap>();
+            _chompAlert = GetComponentInParent<ChompAlert>();
+            _dodge = GetComponentInParent<CharacterDodge>();
 
             if (_animator != null)
             {
@@ -70,6 +82,8 @@ namespace PunkGame.Characters
             if (_movement == null) _movement = GetComponentInParent<CharacterMovement>();
             if (_footsteps == null) _footsteps = GetComponentInParent<CharacterFootsteps>();
             if (_chompLeap == null) _chompLeap = GetComponentInParent<ChompLeap>();
+            if (_chompAlert == null) _chompAlert = GetComponentInParent<ChompAlert>();
+            if (_dodge == null) _dodge = GetComponentInParent<CharacterDodge>();
 
             if (_animator != null)
             {
@@ -90,6 +104,56 @@ namespace PunkGame.Characters
         #endregion
 
         #region Animation Events
+
+        [FoldoutGroup("Debug")]
+        [Button("Dodge Start")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void DodgeStart()
+        {
+            if (_dodge == null || !_dodge.IsDodgePending)
+            {
+                if (_debugLogs) Debug.Log($"[AnimationEventRelay] Ignored '{nameof(DodgeStart)}' (no dodge is pending).", this);
+                return;
+            }
+
+            if (_debugLogs) Debug.Log($"[AnimationEventRelay] Forwarded '{nameof(DodgeStart)}'.", this);
+            _dodge.OnDodgeStart();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Alert End")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void AlertEnd()
+        {
+            if (_chompAlert != null) _chompAlert.OnAlertAnimationEnd();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Attack Voice")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void AttackVoice()
+        {
+            if (!CanForward(nameof(AttackVoice))) return;
+            _attack.OnAttackVoice();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Sword Whoosh")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void SwordWhoosh()
+        {
+            if (!CanForward(nameof(SwordWhoosh))) return;
+            _attack.OnSwordWhoosh();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Attack Sound")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void AttackSound()
+        {
+            if (!CanForward(nameof(AttackSound))) return;
+            _attack.OnAttackSound();
+        }
 
         [FoldoutGroup("Debug")]
         [ButtonGroup("Debug/Hitbox"), Button("Hitbox On")]

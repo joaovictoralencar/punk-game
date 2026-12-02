@@ -1,3 +1,4 @@
+using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.VFX;
@@ -11,6 +12,8 @@ namespace PunkGame.Characters
     [DisallowMultipleComponent]
     public sealed class CharacterFootsteps : MonoBehaviour
     {
+        public event Action<Vector3> FootstepEmitted;
+
         [FoldoutGroup("References")]
         [Tooltip("Optional CharacterMovement used to gate footsteps on grounded state and horizontal speed.")]
         [SerializeField]
@@ -92,11 +95,12 @@ namespace PunkGame.Characters
                 return;
             }
 
+            _lastStepTime = Time.time;
+            FootstepEmitted?.Invoke(hit.point);
+
             SurfaceDefinition surface = SurfaceIdentifier.Resolve(hit.collider);
             if (surface == null) surface = _fallbackSurface;
             if (surface == null || surface.FootstepVfxPrefab == null) return;
-
-            _lastStepTime = Time.time;
 
             Quaternion rotation = hit.normal.sqrMagnitude > 0.001f
                 ? Quaternion.FromToRotation(Vector3.up, hit.normal)
