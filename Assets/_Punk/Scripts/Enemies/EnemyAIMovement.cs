@@ -120,7 +120,7 @@ namespace PunkGame.Enemies
             _agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
             if (!_hasAssignedAvoidancePriority)
             {
-                _agent.avoidancePriority = Random.Range(30, 71);
+                _agent.avoidancePriority = Random.Range(30, 31);
                 _hasAssignedAvoidancePriority = true;
             }
         }

@@ -16,7 +16,7 @@ MonoBehaviour:
   _textPrefabs:
   - {fileID: 119183615461286708, guid: 141e1779869c79845bd243610f187f47, type: 3}
   - {fileID: 8547867254204328264, guid: cf378989e15716e40a61692dcd97e628, type: 3}
-  - {fileID: 5339739117810204693, guid: 26e1cb216e3635e4a820f58a1118d6b9, type: 3}
+  - {fileID: 8547867254204328264, guid: 8af11d5485014b64ca8f7b3e7b41fcad, type: 3}
   _impactLifetime: 1
   _textLifetime: 3
   _textScale: 0.5

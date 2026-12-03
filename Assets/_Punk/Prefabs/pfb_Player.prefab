@@ -527,21 +527,21 @@ MonoBehaviour:
   _alertSound:
     _entity: {fileID: 0}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
   _alertSoundDelay: 0.2
   _idleSound:
     _entity: {fileID: 0}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
   _idleSoundInterval: {x: 8, y: 14}
   _enemyAttackSound:
     _entity: {fileID: 0}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
   _footstepSound:
     _entity: {fileID: 0}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 4058713905609368519}
 --- !u!1 &5037228768986394650
 GameObject:
   m_ObjectHideFlags: 0

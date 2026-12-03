@@ -51,6 +51,8 @@ namespace PunkGame.Integrations
 
         private void Start()
         {
+            NavMesh.avoidancePredictionTime = 0.5f;
+
             if (!HasRequiredContext()) return;
 
             foreach (Health enemy in _placedEnemies)
