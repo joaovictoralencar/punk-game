@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Combat;
@@ -78,6 +79,7 @@ namespace PunkGame.Enemies
 
         private EnemyStateMachine _stateMachine;
         private IEnemyTargetSense _targetSense;
+        private IEnemyAttackCondition[] _attackConditions = Array.Empty<IEnemyAttackCondition>();
         private Transform _lastObservedTarget;
         private bool _behaviorPaused;
 
@@ -91,6 +93,7 @@ namespace PunkGame.Enemies
         private void Awake()
         {
             CacheReferences();
+            CacheAttackConditions();
             CreateStateMachine();
         }
 
@@ -180,6 +183,7 @@ namespace PunkGame.Enemies
                 transform,
                 _movement,
                 _attack,
+                _attackConditions,
                 _health,
                 sense,
                 _attackRange,
@@ -189,6 +193,21 @@ namespace PunkGame.Enemies
                 _attackCooldown,
                 _cooldownVariance,
                 _debugLogs);
+        }
+
+        private void CacheAttackConditions()
+        {
+            MonoBehaviour[] components = GetComponents<MonoBehaviour>();
+            List<IEnemyAttackCondition> conditions = new List<IEnemyAttackCondition>();
+            for (int i = 0; i < components.Length; i++)
+            {
+                if (components[i] is IEnemyAttackCondition condition)
+                {
+                    conditions.Add(condition);
+                }
+            }
+
+            _attackConditions = conditions.ToArray();
         }
 
         private IEnemyTargetSense CreateDefaultSense()

@@ -11,6 +11,11 @@ namespace PunkGame.Enemies
         void ReturnToPatrol();
     }
 
+    public interface IEnemyAttackCondition
+    {
+        bool CanAttack(Transform target);
+    }
+
     public enum EnemyState
     {
         Patrol,
@@ -24,6 +29,7 @@ namespace PunkGame.Enemies
         private readonly Transform _owner;
         private readonly EnemyAIMovement _movement;
         private readonly CharacterAttack _attack;
+        private readonly IEnemyAttackCondition[] _attackConditions;
         private readonly Health _health;
         private readonly float _attackRange;
         private readonly float _leashRange;
@@ -45,6 +51,7 @@ namespace PunkGame.Enemies
             Transform owner,
             EnemyAIMovement movement,
             CharacterAttack attack,
+            IEnemyAttackCondition[] attackConditions,
             Health health,
             IEnemyTargetSense sense,
             float attackRange,
@@ -58,6 +65,7 @@ namespace PunkGame.Enemies
             _owner = owner;
             _movement = movement;
             _attack = attack;
+            _attackConditions = attackConditions;
             _health = health;
             _sense = sense;
             _attackRange = Mathf.Max(0f, attackRange);
@@ -181,6 +189,7 @@ namespace PunkGame.Enemies
                 && Time.time >= _nextAttackTime
                 && !_attack.IsAttacking
                 && _movement.IsFacing(toTarget, _facingAngle)
+                && CanAttackTarget(Target)
                 && _attack.StartCombo(_maxComboSteps))
             {
                 SetState(EnemyState.Attack);
@@ -211,6 +220,21 @@ namespace PunkGame.Enemies
         {
             _nextAttackTime = Time.time + _attackCooldown + Random.Range(0f, _cooldownVariance);
             if (State == EnemyState.Attack) SetState(Target == null ? EnemyState.Patrol : EnemyState.Chase);
+        }
+
+        private bool CanAttackTarget(Transform target)
+        {
+            if (_attackConditions == null) return true;
+
+            for (int i = 0; i < _attackConditions.Length; i++)
+            {
+                IEnemyAttackCondition condition = _attackConditions[i];
+                if (condition == null) continue;
+                if (condition is Behaviour behaviour && !behaviour.isActiveAndEnabled) continue;
+                if (!condition.CanAttack(target)) return false;
+            }
+
+            return true;
         }
 
         private void SetState(EnemyState next)

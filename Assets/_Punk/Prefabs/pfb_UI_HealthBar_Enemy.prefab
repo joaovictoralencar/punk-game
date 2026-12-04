@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1143551279235538950, guid: 0fac089ebab46394f848dbc966dd02b1, type: 3}
       propertyPath: m_Name
-      value: pfb_UI_HealthBar Variant
+      value: pfb_UI_HealthBar_Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 2584917039960635986, guid: 0fac089ebab46394f848dbc966dd02b1, type: 3}
       propertyPath: m_Pivot.x
@@ -125,4 +125,4 @@ MonoBehaviour:
   _rectTransform: {fileID: 6880065511869224628}
   _canvas: {fileID: 0}
   _target: {fileID: 0}
-  _worldOffset: {x: 0, y: 2, z: 0}
+  _worldOffset: {x: 0, y: 1.75, z: 0}

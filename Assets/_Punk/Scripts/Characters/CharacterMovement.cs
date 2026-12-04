@@ -15,6 +15,7 @@ namespace PunkGame.Characters
         private const float GroundedStickForce = -2f;
         private const float MinDirectionSqrMagnitude = 0.0001f;
         private const float MinRotationSqrMagnitude = 0.01f;
+        private const float MinTopContactNormalY = 0.65f;
 
         #endregion
 
@@ -42,6 +43,12 @@ namespace PunkGame.Characters
 
         [FoldoutGroup("Jump")] [Tooltip("Multiplies Physics.gravity for this character. Higher = snappier, less floaty jumps.")] [SerializeField, MinValue(0.1f)]
         private float _gravityMultiplier = 2f;
+
+        [FoldoutGroup("Character Collision")] [Tooltip("Horizontal speed used to slide off another character when landing on its upper surface.")] [SerializeField, MinValue(0f)]
+        private float _topContactSeparationSpeed = 3f;
+
+        [FoldoutGroup("Character Collision")] [Tooltip("Slides this character off other CharacterMovement controllers when landing on top of them.")] [SerializeField]
+        private bool _preventStandingOnCharacters;
 
         #endregion
 
@@ -97,6 +104,7 @@ namespace PunkGame.Characters
         private bool _isRootMotionActive;
         private Vector3 _pendingRootDelta;
         private Vector3 _lastAppliedRootDelta;
+        private Vector3 _pendingTopContactSeparationDirection;
 
         #endregion
 
@@ -182,6 +190,7 @@ namespace PunkGame.Characters
             _hasInitializedGrounding = false;
             _airbornePeakY = 0f;
             _isTrackingAirborneHeight = false;
+            _pendingTopContactSeparationDirection = Vector3.zero;
 
             SetRootMotion(false);
         }
@@ -380,7 +389,38 @@ namespace PunkGame.Characters
                 _verticalMotionOverrideDelta = 0f;
             }
 
+            if (_pendingTopContactSeparationDirection.sqrMagnitude > MinDirectionSqrMagnitude)
+            {
+                displacement += _pendingTopContactSeparationDirection.normalized
+                                * _topContactSeparationSpeed
+                                * Time.deltaTime;
+                _pendingTopContactSeparationDirection = Vector3.zero;
+            }
+
             _characterController.Move(displacement);
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (!_preventStandingOnCharacters
+                || hit.normal.y < MinTopContactNormalY
+                || hit.moveDirection.y >= 0f) return;
+
+            CharacterMovement otherMovement = hit.collider.GetComponentInParent<CharacterMovement>();
+            if (otherMovement == null || otherMovement == this) return;
+
+            Vector3 separationDirection = Vector3.ProjectOnPlane(
+                transform.position - otherMovement.transform.position,
+                Vector3.up);
+            if (separationDirection.sqrMagnitude < MinDirectionSqrMagnitude)
+            {
+                separationDirection = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+            }
+
+            if (separationDirection.sqrMagnitude >= MinDirectionSqrMagnitude)
+            {
+                _pendingTopContactSeparationDirection = separationDirection.normalized;
+            }
         }
 
         #endregion

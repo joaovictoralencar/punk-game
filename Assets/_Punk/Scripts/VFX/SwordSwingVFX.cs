@@ -1,4 +1,4 @@
-using PunkGame.Combat;
+using PunkGame.Characters;
 using UnityEngine;
 
 namespace PunkGame.VFX
@@ -15,13 +15,13 @@ namespace PunkGame.VFX
         [SerializeField, Min(0f)]
         private float _extraDisableDelay;
 
-        private CharacterAttack _attack;
+        private AnimationEventRelay _animationEventRelay;
         private float _disableTimer;
         private bool _isPlaying;
 
         private void Awake()
         {
-            _attack = GetComponentInParent<CharacterAttack>();
+            CacheAnimationEventRelay();
 
             if (_particleSystem != null)
             {
@@ -34,13 +34,13 @@ namespace PunkGame.VFX
 
         private void OnEnable()
         {
-            if (_attack == null) _attack = GetComponentInParent<CharacterAttack>();
-            if (_attack != null) _attack.SwordWhooshRequested += OnSwordWhoosh;
+            CacheAnimationEventRelay();
+            if (_animationEventRelay != null) _animationEventRelay.SwordWhooshRequested += OnSwordWhoosh;
         }
 
         private void OnDisable()
         {
-            if (_attack != null) _attack.SwordWhooshRequested -= OnSwordWhoosh;
+            if (_animationEventRelay != null) _animationEventRelay.SwordWhooshRequested -= OnSwordWhoosh;
             StopVfx();
         }
 
@@ -80,6 +80,17 @@ namespace PunkGame.VFX
 
             _particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             _particleSystem.gameObject.SetActive(false);
+        }
+
+        private void CacheAnimationEventRelay()
+        {
+            if (_animationEventRelay != null) return;
+
+            _animationEventRelay = GetComponentInParent<AnimationEventRelay>();
+            if (_animationEventRelay == null)
+            {
+                _animationEventRelay = transform.root.GetComponentInChildren<AnimationEventRelay>(true);
+            }
         }
 
         // Returns the largest possible value of a MinMaxCurve, whatever its mode.

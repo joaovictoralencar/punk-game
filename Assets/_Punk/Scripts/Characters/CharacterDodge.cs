@@ -34,6 +34,9 @@ namespace PunkGame.Characters
         [FoldoutGroup("References")] [Tooltip("Optional Health component toggled during the dodge invulnerability window.")] [SerializeField]
         private Health _health;
 
+        [FoldoutGroup("References")] [Tooltip("Animation relay that forwards the DodgeStart animation event.")] [SerializeField]
+        private AnimationEventRelay _animationEventRelay;
+
         #endregion
 
         #region Inspector - Dodge
@@ -132,16 +135,24 @@ namespace PunkGame.Characters
         {
             _movement = GetComponent<CharacterMovement>();
             _health = GetComponent<Health>();
+            _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
         }
 
         private void Awake()
         {
             if (!_movement) _movement = GetComponent<CharacterMovement>();
             if (!_health) _health = GetComponent<Health>();
+            if (!_animationEventRelay) _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
+        }
+
+        private void OnEnable()
+        {
+            if (_animationEventRelay != null) _animationEventRelay.DodgeStartRequested += OnDodgeStart;
         }
 
         private void OnDisable()
         {
+            if (_animationEventRelay != null) _animationEventRelay.DodgeStartRequested -= OnDodgeStart;
             _hasBufferedDodge = false;
             if (_isDodging) EndDodge(false);
             else if (_isDodgePending) CancelPendingDodge();

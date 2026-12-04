@@ -159,10 +159,6 @@ namespace PunkGame.Combat
         /// <summary>Raised when an attack step starts: (stepData, stepIndex).</summary>
         public event Action<AttackStep, int> AttackStarted;
 
-        public event Action AttackVoiceRequested;
-        public event Action SwordWhooshRequested;
-        public event Action AttackSoundRequested;
-
         /// <summary>Raised when the combo chain window opens (at HitboxOff).</summary>
         public event Action ComboWindowOpened;
 
@@ -342,24 +338,6 @@ namespace PunkGame.Combat
         #endregion
 
         #region Animation Event Handlers
-
-        public void OnAttackVoice()
-        {
-            if (!IsAttacking) return;
-            AttackVoiceRequested?.Invoke();
-        }
-
-        public void OnSwordWhoosh()
-        {
-            if (!IsAttacking) return;
-            SwordWhooshRequested?.Invoke();
-        }
-
-        public void OnAttackSound()
-        {
-            if (!IsAttacking) return;
-            AttackSoundRequested?.Invoke();
-        }
 
         public void OnHitboxOn()
         {

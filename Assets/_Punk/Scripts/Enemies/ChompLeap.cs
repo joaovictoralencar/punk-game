@@ -11,12 +11,16 @@ namespace PunkGame.Enemies
     [DefaultExecutionOrder(5)]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CharacterMovement))]
-    public sealed class ChompLeap : MonoBehaviour
+    public sealed class ChompLeap : MonoBehaviour, IEnemyAttackCondition
     {
         private const float MinDirectionSqrMagnitude = 0.0001f;
         private const float BlockedMinIntendedSpeed = 1f;
         private const float BlockedSpeedRatio = 0.2f;
         private const float BlockedTimeout = 0.1f;
+        private const float LandingClearance = 0.05f;
+        private const int LandingOverlapBufferSize = 64;
+
+        private readonly Collider[] _landingOverlapBuffer = new Collider[LandingOverlapBufferSize];
 
         [FoldoutGroup("References")]
         [Required, SerializeField]
@@ -37,6 +41,14 @@ namespace PunkGame.Enemies
         [FoldoutGroup("References")]
         [SerializeField]
         private CharacterKnockback _knockback;
+
+        [FoldoutGroup("References")]
+        [SerializeField]
+        private CharacterController _characterController;
+
+        [FoldoutGroup("References")]
+        [SerializeField]
+        private AnimationEventRelay _animationEventRelay;
 
         [FoldoutGroup("Leap")]
         [SerializeField, MinValue(0f)]
@@ -97,6 +109,12 @@ namespace PunkGame.Enemies
 
         private void OnEnable()
         {
+            if (_animationEventRelay != null)
+            {
+                _animationEventRelay.JumpStartRequested += JumpStart;
+                _animationEventRelay.JumpEndRequested += JumpEnd;
+            }
+
             if (_attack != null)
             {
                 _attack.AttackEnded += OnAttackEnded;
@@ -111,6 +129,12 @@ namespace PunkGame.Enemies
 
         private void OnDisable()
         {
+            if (_animationEventRelay != null)
+            {
+                _animationEventRelay.JumpStartRequested -= JumpStart;
+                _animationEventRelay.JumpEndRequested -= JumpEnd;
+            }
+
             if (_attack != null)
             {
                 _attack.AttackEnded -= OnAttackEnded;
@@ -186,8 +210,14 @@ namespace PunkGame.Enemies
             if (_attack != null && !_attack.IsAttacking) return;
             if (IsLeaping) return;
 
-            _direction = GetLungeDirection();
-            if (_direction.sqrMagnitude < MinDirectionSqrMagnitude) return;
+            Transform target = _brain != null ? _brain.Target : null;
+            if (!CanAttack(target))
+            {
+                if (_attack != null) _attack.Cancel();
+                return;
+            }
+
+            _direction = GetLungeDirection(target);
 
             _movement.AddMoveLock();
             _movement.AddRotateLock();
@@ -228,6 +258,17 @@ namespace PunkGame.Enemies
             if (_health == null) _health = GetComponent<Health>();
             if (_brain == null) _brain = GetComponent<EnemyBrain>();
             if (_knockback == null) _knockback = GetComponent<CharacterKnockback>();
+            if (_characterController == null) _characterController = GetComponent<CharacterController>();
+            if (_animationEventRelay == null) _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
+        }
+
+        public bool CanAttack(Transform target)
+        {
+            if (!isActiveAndEnabled || _characterController == null) return false;
+
+            Vector3 direction = GetLungeDirection(target);
+            return direction.sqrMagnitude >= MinDirectionSqrMagnitude
+                   && HasClearLandingSpot(direction);
         }
 
         private static AnimationCurve CreateDefaultVerticalCurve()
@@ -247,7 +288,7 @@ namespace PunkGame.Enemies
             return normalizedHeight * _verticalHeight;
         }
 
-        private Vector3 GetLungeDirection()
+        private Vector3 GetLungeDirection(Transform target)
         {
             Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
             if (forward.sqrMagnitude < MinDirectionSqrMagnitude)
@@ -256,7 +297,6 @@ namespace PunkGame.Enemies
             }
 
             forward.Normalize();
-            Transform target = _brain != null ? _brain.Target : null;
             if (target != null)
             {
                 Vector3 toTarget = Vector3.ProjectOnPlane(target.position - transform.position, Vector3.up);
@@ -269,6 +309,42 @@ namespace PunkGame.Enemies
             }
 
             return forward;
+        }
+
+        private bool HasClearLandingSpot(Vector3 direction)
+        {
+            Transform controllerTransform = _characterController.transform;
+            Vector3 scale = controllerTransform.lossyScale;
+            float horizontalScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+            float radius = (_characterController.radius + _characterController.skinWidth) * horizontalScale
+                           + LandingClearance;
+            float height = Mathf.Max(_characterController.height * Mathf.Abs(scale.y), radius * 2f);
+            float halfSegment = Mathf.Max(0f, height * 0.5f - radius);
+            Vector3 center = controllerTransform.TransformPoint(_characterController.center)
+                             + direction * _lungeDistance;
+            Vector3 bottom = center - Vector3.up * halfSegment;
+            Vector3 top = center + Vector3.up * halfSegment;
+
+            int overlapCount = Physics.OverlapCapsuleNonAlloc(
+                bottom,
+                top,
+                radius,
+                _landingOverlapBuffer,
+                ~0,
+                QueryTriggerInteraction.Ignore);
+
+            if (overlapCount == _landingOverlapBuffer.Length) return false;
+
+            for (int i = 0; i < overlapCount; i++)
+            {
+                Collider collider = _landingOverlapBuffer[i];
+                if (collider == null) continue;
+
+                EnemyBrain otherBrain = collider.GetComponentInParent<EnemyBrain>();
+                if (otherBrain != null && otherBrain != _brain) return false;
+            }
+
+            return true;
         }
 
         private void CheckBlocked()

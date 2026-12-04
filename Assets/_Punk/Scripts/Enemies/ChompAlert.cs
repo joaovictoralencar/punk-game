@@ -27,6 +27,10 @@ namespace PunkGame.Enemies
         [SerializeField]
         private Health _health;
 
+        [FoldoutGroup("References")]
+        [SerializeField]
+        private AnimationEventRelay _animationEventRelay;
+
         [FoldoutGroup("Alert")]
         [Tooltip("Failsafe in case the AlertEnd animation event is not reached.")]
         [SerializeField, MinValue(0.1f)]
@@ -48,6 +52,7 @@ namespace PunkGame.Enemies
 
         private void OnEnable()
         {
+            if (_animationEventRelay != null) _animationEventRelay.AlertEndRequested += OnAlertAnimationEnd;
             if (_brain != null) _brain.TargetSpotted += OnTargetSpotted;
             if (_health != null)
             {
@@ -58,6 +63,7 @@ namespace PunkGame.Enemies
 
         private void OnDisable()
         {
+            if (_animationEventRelay != null) _animationEventRelay.AlertEndRequested -= OnAlertAnimationEnd;
             if (_brain != null) _brain.TargetSpotted -= OnTargetSpotted;
             if (_health != null)
             {
@@ -87,6 +93,7 @@ namespace PunkGame.Enemies
             if (_movement == null) _movement = GetComponent<CharacterMovement>();
             if (_animator == null) _animator = GetComponentInChildren<Animator>(true);
             if (_health == null) _health = GetComponent<Health>();
+            if (_animationEventRelay == null) _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
         }
 
         private void OnTargetSpotted(Transform target)

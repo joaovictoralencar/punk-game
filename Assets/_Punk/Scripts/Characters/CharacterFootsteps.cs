@@ -6,18 +6,21 @@ using PunkGame.VFX;
 namespace PunkGame.Characters
 {
     /// <summary>
-    /// Emits surface-driven footstep VFX when triggered by animation events.
-    /// Probes the ground collider only at each step event rather than every frame.
+    /// Resolves the ground surface at each animation step for audio feedback and VFX.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CharacterFootsteps : MonoBehaviour
     {
-        public event Action<Vector3> FootstepEmitted;
+        public event Action<Vector3, SurfaceDefinition> FootstepEmitted;
 
         [FoldoutGroup("References")]
         [Tooltip("Optional CharacterMovement used to gate footsteps on grounded state and horizontal speed.")]
         [SerializeField]
         private CharacterMovement _movement;
+
+        [FoldoutGroup("References")]
+        [SerializeField]
+        private AnimationEventRelay _animationEventRelay;
 
         [FoldoutGroup("References")]
         [Tooltip("Optional origin transform for the downward ground probe. Defaults to this transform.")]
@@ -59,11 +62,23 @@ namespace PunkGame.Characters
         private void Reset()
         {
             _movement = GetComponent<CharacterMovement>();
+            _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
         }
 
         private void Awake()
         {
             if (_movement == null) _movement = GetComponent<CharacterMovement>();
+            if (_animationEventRelay == null) _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
+        }
+
+        private void OnEnable()
+        {
+            if (_animationEventRelay != null) _animationEventRelay.FootstepRequested += EmitFootstep;
+        }
+
+        private void OnDisable()
+        {
+            if (_animationEventRelay != null) _animationEventRelay.FootstepRequested -= EmitFootstep;
         }
 
         /// <summary>
@@ -96,10 +111,10 @@ namespace PunkGame.Characters
             }
 
             _lastStepTime = Time.time;
-            FootstepEmitted?.Invoke(hit.point);
-
             SurfaceDefinition surface = SurfaceIdentifier.Resolve(hit.collider);
             if (surface == null) surface = _fallbackSurface;
+            FootstepEmitted?.Invoke(hit.point, surface);
+
             if (surface == null || surface.FootstepVfxPrefab == null) return;
 
             Quaternion rotation = hit.normal.sqrMagnitude > 0.001f

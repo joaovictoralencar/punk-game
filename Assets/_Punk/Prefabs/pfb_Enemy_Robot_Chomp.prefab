@@ -119,10 +119,6 @@ MonoBehaviour:
   _animator: {fileID: 5045081094966905957}
   _attack: {fileID: 7649969416819567663}
   _movement: {fileID: 1772899551885579329}
-  _footsteps: {fileID: 1611393450733267965}
-  _chompLeap: {fileID: 8123000300400500602}
-  _chompAlert: {fileID: 7342633566014066712}
-  _dodge: {fileID: 0}
   _debugLogs: 0
 --- !u!95 &5045081094966905957 stripped
 Animator:
@@ -150,6 +146,10 @@ PrefabInstance:
       propertyPath: _groundLayer.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: -3820362770132452761, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _animationEventRelay
+      value: 
+      objectReference: {fileID: 5065753216362841622}
     - target: {fileID: 1253327629791651371, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -175,13 +175,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: b09ca1f3a2a68694ea5ebfdcbfff4aab, type: 2}
     - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
-      propertyPath: _footstepSound._entity
+      propertyPath: _footstepAudioProfile
       value: 
-      objectReference: {fileID: 11400000, guid: 3653742f98c00454ab870b3c1e577b0f, type: 2}
+      objectReference: {fileID: 11400000, guid: 0681e703815831a44a1a96895fd5942b, type: 2}
     - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       propertyPath: _enemyAttackSound._entity
       value: 
       objectReference: {fileID: 11400000, guid: c146cfff1a2a21e4aad7fd1b6790cd47, type: 2}
+    - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _enemyWalkExtraSound._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 41c593b2d23a7a44299db75e6e7c049e, type: 2}
     - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       propertyPath: _idleSound.<DebugObject>k__BackingField
       value: 
@@ -191,7 +195,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8319285156977381397}
     - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _enemyWalkSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 8319285156977381397}
+    - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
       propertyPath: _enemyAttackSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 8319285156977381397}
+    - target: {fileID: 4205765685296871648, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
+      propertyPath: _enemyWalkExtraSound.<DebugObject>k__BackingField
       value: 
       objectReference: {fileID: 8319285156977381397}
     - target: {fileID: 4917107519294178779, guid: ab18b85b9ae64b64f840925ae27a2bb3, type: 3}
@@ -438,6 +450,8 @@ MonoBehaviour:
   _health: {fileID: 1924232287725460953}
   _brain: {fileID: 124841840326129734}
   _knockback: {fileID: 290486355941075030}
+  _characterController: {fileID: 0}
+  _animationEventRelay: {fileID: 0}
   _lungeDistance: 2
   _lungeDuration: 0.5
   _maxTurnAngle: 60
@@ -465,7 +479,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _verticalHeight: 0.5
+  _verticalHeight: 0.1
   _verticalCurve:
     serializedVersion: 2
     m_Curve:
@@ -516,4 +530,5 @@ MonoBehaviour:
   _movement: {fileID: 1772899551885579329}
   _animator: {fileID: 5045081094966905957}
   _health: {fileID: 1924232287725460953}
+  _animationEventRelay: {fileID: 0}
   _alertEndTimeout: 2

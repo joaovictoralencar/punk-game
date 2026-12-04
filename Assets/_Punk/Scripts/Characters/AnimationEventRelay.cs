@@ -1,7 +1,7 @@
+using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Combat;
-using PunkGame.Enemies;
 
 namespace PunkGame.Characters
 {
@@ -26,26 +26,6 @@ namespace PunkGame.Characters
         [SerializeField]
         private CharacterMovement _movement;
 
-        [FoldoutGroup("References")]
-        [Tooltip("Optional CharacterFootsteps component on the character root for footstep events.")]
-        [SerializeField]
-        private CharacterFootsteps _footsteps;
-
-        [FoldoutGroup("References")]
-        [Tooltip("Optional Chomp-only leap component. Jump events are ignored on every other prefab.")]
-        [SerializeField]
-        private ChompLeap _chompLeap;
-
-        [FoldoutGroup("References")]
-        [Tooltip("Optional Chomp-only alert behavior.")]
-        [SerializeField]
-        private ChompAlert _chompAlert;
-
-        [FoldoutGroup("References")]
-        [Tooltip("Optional CharacterDodge component on the character root.")]
-        [SerializeField]
-        private CharacterDodge _dodge;
-
         #endregion
 
         #region Inspector - Debug
@@ -57,6 +37,20 @@ namespace PunkGame.Characters
 
         #endregion
 
+        #region Events
+
+        public event Action DodgeStartRequested;
+        public event Action AlertEndRequested;
+        public event Action FootstepRequested;
+        public event Action ChompEmitted;
+        public event Action JumpStartRequested;
+        public event Action JumpEndRequested;
+        public event Action AttackVoiceRequested;
+        public event Action SwordWhooshRequested;
+        public event Action AttackSoundRequested;
+
+        #endregion
+
         #region Unity Lifecycle
 
         private void Reset()
@@ -64,10 +58,6 @@ namespace PunkGame.Characters
             _animator = GetComponent<Animator>();
             _attack = GetComponentInParent<CharacterAttack>();
             _movement = GetComponentInParent<CharacterMovement>();
-            _footsteps = GetComponentInParent<CharacterFootsteps>();
-            _chompLeap = GetComponentInParent<ChompLeap>();
-            _chompAlert = GetComponentInParent<ChompAlert>();
-            _dodge = GetComponentInParent<CharacterDodge>();
 
             if (_animator != null)
             {
@@ -80,10 +70,6 @@ namespace PunkGame.Characters
             if (_animator == null) _animator = GetComponent<Animator>();
             if (_attack == null) _attack = GetComponentInParent<CharacterAttack>();
             if (_movement == null) _movement = GetComponentInParent<CharacterMovement>();
-            if (_footsteps == null) _footsteps = GetComponentInParent<CharacterFootsteps>();
-            if (_chompLeap == null) _chompLeap = GetComponentInParent<ChompLeap>();
-            if (_chompAlert == null) _chompAlert = GetComponentInParent<ChompAlert>();
-            if (_dodge == null) _dodge = GetComponentInParent<CharacterDodge>();
 
             if (_animator != null)
             {
@@ -110,14 +96,8 @@ namespace PunkGame.Characters
         [EnableIf("@UnityEngine.Application.isPlaying")]
         public void DodgeStart()
         {
-            if (_dodge == null || !_dodge.IsDodgePending)
-            {
-                if (_debugLogs) Debug.Log($"[AnimationEventRelay] Ignored '{nameof(DodgeStart)}' (no dodge is pending).", this);
-                return;
-            }
-
             if (_debugLogs) Debug.Log($"[AnimationEventRelay] Forwarded '{nameof(DodgeStart)}'.", this);
-            _dodge.OnDodgeStart();
+            DodgeStartRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -125,7 +105,7 @@ namespace PunkGame.Characters
         [EnableIf("@UnityEngine.Application.isPlaying")]
         public void AlertEnd()
         {
-            if (_chompAlert != null) _chompAlert.OnAlertAnimationEnd();
+            AlertEndRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -134,7 +114,7 @@ namespace PunkGame.Characters
         public void AttackVoice()
         {
             if (!CanForward(nameof(AttackVoice))) return;
-            _attack.OnAttackVoice();
+            AttackVoiceRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -143,7 +123,7 @@ namespace PunkGame.Characters
         public void SwordWhoosh()
         {
             if (!CanForward(nameof(SwordWhoosh))) return;
-            _attack.OnSwordWhoosh();
+            SwordWhooshRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -152,7 +132,7 @@ namespace PunkGame.Characters
         public void AttackSound()
         {
             if (!CanForward(nameof(AttackSound))) return;
-            _attack.OnAttackSound();
+            AttackSoundRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -205,8 +185,15 @@ namespace PunkGame.Characters
         [EnableIf("@UnityEngine.Application.isPlaying")]
         public void Footstep()
         {
-            if (_footsteps == null) return;
-            _footsteps.EmitFootstep();
+            FootstepRequested?.Invoke();
+        }
+
+        [FoldoutGroup("Debug")]
+        [Button("Chomp")]
+        [EnableIf("@UnityEngine.Application.isPlaying")]
+        public void Chomp()
+        {
+            ChompEmitted?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -215,7 +202,7 @@ namespace PunkGame.Characters
         public void JumpStart()
         {
             if (!CanForward(nameof(JumpStart))) return;
-            if (_chompLeap != null) _chompLeap.JumpStart();
+            JumpStartRequested?.Invoke();
         }
 
         [FoldoutGroup("Debug")]
@@ -224,7 +211,7 @@ namespace PunkGame.Characters
         public void JumpEnd()
         {
             if (!CanForward(nameof(JumpEnd))) return;
-            if (_chompLeap != null) _chompLeap.JumpEnd();
+            JumpEndRequested?.Invoke();
         }
 
         #endregion

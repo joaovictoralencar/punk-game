@@ -1,11 +1,9 @@
-using System.Collections;
 using Ami.BroAudio;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Characters;
-using PunkGame.Combat;
 using PunkGame.Core.Combat;
-using PunkGame.Enemies;
+using PunkGame.VFX;
 
 namespace PunkGame.Audio
 {
@@ -30,15 +28,43 @@ namespace PunkGame.Audio
 
         [FoldoutGroup("References")]
         [SerializeField]
-        private CharacterAttack _attack;
+        private AnimationEventRelay _animationEventRelay;
 
-        [FoldoutGroup("References")]
-        [SerializeField]
-        private EnemyDeath _enemyDeath;
+        [FoldoutGroup("Audio Players")]
+        [SerializeField, Required]
+        private ConfigurableSoundSource _footstepPlayer;
 
-        [FoldoutGroup("References")]
+        [FoldoutGroup("Footsteps")]
+        [SerializeField, Required]
+        private FootstepAudioProfile _footstepAudioProfile;
+
+        [FoldoutGroup("Audio Players")]
         [SerializeField]
-        private EnemyBrain _enemyBrain;
+        private ConfigurableSoundSource _hitReactionPlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _jumpPlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _landingPlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _dodgePlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _attackVoicePlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _attackSwingPlayer;
+
+        [FoldoutGroup("Audio Players")]
+        [SerializeField]
+        private ConfigurableSoundSource _deathSparkPlayer;
 
         [FoldoutGroup("Sounds")]
         [SerializeField]
@@ -68,38 +94,6 @@ namespace PunkGame.Audio
         [SerializeField]
         private SoundID _deathSpark;
 
-        [FoldoutGroup("Sounds")]
-        [SerializeField]
-        private SoundID _deathExplosion;
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField]
-        private SoundID _alertSound;
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField, MinValue(0f)]
-        private float _alertSoundDelay = 0.2f;
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField]
-        private SoundID _idleSound;
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField, MinMaxSlider(0f, 60f)]
-        private Vector2 _idleSoundInterval = new Vector2(8f, 14f);
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField]
-        private SoundID _enemyAttackSound;
-
-        [FoldoutGroup("Enemy Sounds")]
-        [SerializeField]
-        private SoundID _footstepSound;
-
-        private Coroutine _alertSoundRoutine;
-        private bool _wasPatrolling;
-        private float _nextIdleSoundTime;
-
         private void Reset()
         {
             CacheReferences();
@@ -108,6 +102,8 @@ namespace PunkGame.Audio
         private void Awake()
         {
             CacheReferences();
+            ConfigureSoundPlayers();
+            ValidateFootstepAudioConfiguration();
         }
 
         private void OnEnable()
@@ -126,14 +122,11 @@ namespace PunkGame.Audio
 
             if (_footsteps != null) _footsteps.FootstepEmitted += OnFootstepEmitted;
             if (_dodge != null) _dodge.Dodged += OnDodged;
-            if (_attack != null)
+            if (_animationEventRelay != null)
             {
-                _attack.AttackVoiceRequested += OnAttackVoice;
-                _attack.SwordWhooshRequested += OnSwordWhoosh;
-                _attack.AttackSoundRequested += OnEnemyAttackSound;
+                _animationEventRelay.AttackVoiceRequested += OnAttackVoice;
+                _animationEventRelay.SwordWhooshRequested += OnSwordWhoosh;
             }
-            if (_enemyDeath != null) _enemyDeath.DeathExplosionSpawned += OnDeathExplosionSpawned;
-            if (_enemyBrain != null) _enemyBrain.TargetSpotted += OnTargetSpotted;
         }
 
         private void OnDisable()
@@ -152,22 +145,11 @@ namespace PunkGame.Audio
 
             if (_footsteps != null) _footsteps.FootstepEmitted -= OnFootstepEmitted;
             if (_dodge != null) _dodge.Dodged -= OnDodged;
-            if (_attack != null)
+            if (_animationEventRelay != null)
             {
-                _attack.AttackVoiceRequested -= OnAttackVoice;
-                _attack.SwordWhooshRequested -= OnSwordWhoosh;
-                _attack.AttackSoundRequested -= OnEnemyAttackSound;
+                _animationEventRelay.AttackVoiceRequested -= OnAttackVoice;
+                _animationEventRelay.SwordWhooshRequested -= OnSwordWhoosh;
             }
-            if (_enemyDeath != null) _enemyDeath.DeathExplosionSpawned -= OnDeathExplosionSpawned;
-            if (_enemyBrain != null) _enemyBrain.TargetSpotted -= OnTargetSpotted;
-
-            if (_alertSoundRoutine != null)
-            {
-                StopCoroutine(_alertSoundRoutine);
-                _alertSoundRoutine = null;
-            }
-
-            _wasPatrolling = false;
         }
 
         private void CacheReferences()
@@ -176,122 +158,92 @@ namespace PunkGame.Audio
             if (_movement == null) _movement = GetComponent<CharacterMovement>();
             if (_footsteps == null) _footsteps = GetComponent<CharacterFootsteps>();
             if (_dodge == null) _dodge = GetComponent<CharacterDodge>();
-            if (_attack == null) _attack = GetComponent<CharacterAttack>();
-            if (_enemyDeath == null) _enemyDeath = GetComponent<EnemyDeath>();
-            if (_enemyBrain == null) _enemyBrain = GetComponent<EnemyBrain>();
+            if (_animationEventRelay == null) _animationEventRelay = GetComponentInChildren<AnimationEventRelay>(true);
         }
 
-        private void Update()
+        private void ConfigureSoundPlayers()
         {
-            if (_enemyBrain == null || !_idleSound.IsValid()) return;
-
-            if (_enemyBrain.State != EnemyState.Patrol)
-            {
-                _wasPatrolling = false;
-                return;
-            }
-
-            if (!_wasPatrolling)
-            {
-                _wasPatrolling = true;
-                ScheduleNextIdleSound();
-                return;
-            }
-
-            if (Time.time < _nextIdleSoundTime) return;
-
-            PlayFollowingTransform(_idleSound);
-            ScheduleNextIdleSound();
+            SetSound(_hitReactionPlayer, _hitReaction);
+            SetSound(_jumpPlayer, _jump);
+            SetSound(_landingPlayer, _landing);
+            SetSound(_dodgePlayer, _dodgeSound);
+            SetSound(_attackVoicePlayer, _attackVoice);
+            SetSound(_attackSwingPlayer, _attackSwing);
+            SetSound(_deathSparkPlayer, _deathSpark);
         }
 
         private void OnDamaged(DamageInfo info)
         {
-            if (_health != null && !_health.IsAlive && _deathExplosion.IsValid()) return;
-            PlayAtPosition(_hitReaction, info.HitPoint);
+            PlayAtPosition(_hitReaction, _hitReactionPlayer, info.HitPoint);
         }
 
         private void OnDied()
         {
-            PlayAtPosition(_deathSpark, transform.position);
-        }
-
-        private void OnDeathExplosionSpawned(Vector3 position)
-        {
-            PlayAtPosition(_deathExplosion, position);
+            PlayAtPosition(_deathSpark, _deathSparkPlayer, transform.position);
         }
 
         private void OnJumped()
         {
-            PlayFollowingTransform(_jump);
+            PlayFollowingTransform(_jump, _jumpPlayer);
         }
 
         private void OnLanded(float fallHeight)
         {
             if (_movement == null || fallHeight <= _movement.LandingEffectsFallHeightThreshold) return;
 
-            PlayAtPosition(_landing, transform.position);
+            PlayAtPosition(_landing, _landingPlayer, transform.position);
         }
 
-        private void OnFootstepEmitted(Vector3 position)
+        private void OnFootstepEmitted(Vector3 position, SurfaceDefinition surface)
         {
-            PlayAtPosition(_footstepSound, position);
+            if (_footstepAudioProfile == null || _footstepPlayer == null) return;
+            if (!_footstepAudioProfile.TryGetSound(surface, out SoundID sound)) return;
+
+            _footstepPlayer.SetSound(sound);
+            _footstepPlayer.Play(position);
+        }
+
+        private void ValidateFootstepAudioConfiguration()
+        {
+            if (_footstepPlayer == null)
+            {
+                Debug.LogError($"{nameof(CharacterAudioFeedback)} requires a footstep audio source.", this);
+            }
+
+            if (_footstepAudioProfile == null)
+            {
+                Debug.LogError($"{nameof(CharacterAudioFeedback)} requires a footstep audio profile.", this);
+            }
         }
 
         private void OnDodged(Vector3 _)
         {
-            PlayFollowingTransform(_dodgeSound);
+            PlayFollowingTransform(_dodgeSound, _dodgePlayer);
         }
 
         private void OnAttackVoice()
         {
-            PlayFollowingTransform(_attackVoice);
+            PlayFollowingTransform(_attackVoice, _attackVoicePlayer);
         }
 
         private void OnSwordWhoosh()
         {
-            PlayFollowingTransform(_attackSwing);
+            PlayFollowingTransform(_attackSwing, _attackSwingPlayer);
         }
 
-        private void OnEnemyAttackSound()
+        private static void SetSound(ConfigurableSoundSource player, SoundID sound)
         {
-            PlayFollowingTransform(_enemyAttackSound);
+            if (player != null) player.SetSound(sound);
         }
 
-        private void OnTargetSpotted(Transform _)
+        private void PlayAtPosition(SoundID sound, ConfigurableSoundSource player, Vector3 position)
         {
-            if (!_alertSound.IsValid()) return;
-
-            if (_alertSoundRoutine != null) StopCoroutine(_alertSoundRoutine);
-            _alertSoundRoutine = StartCoroutine(PlayAlertSoundAfterDelay());
+            if (sound.IsValid() && player != null) player.Play(position);
         }
 
-        private IEnumerator PlayAlertSoundAfterDelay()
+        private void PlayFollowingTransform(SoundID sound, ConfigurableSoundSource player)
         {
-            if (_alertSoundDelay > 0f) yield return new WaitForSeconds(_alertSoundDelay);
-
-            if (isActiveAndEnabled && (_health == null || _health.IsAlive))
-            {
-                PlayFollowingTransform(_alertSound);
-            }
-
-            _alertSoundRoutine = null;
-        }
-
-        private void ScheduleNextIdleSound()
-        {
-            float minimum = Mathf.Max(0f, _idleSoundInterval.x);
-            float maximum = Mathf.Max(minimum, _idleSoundInterval.y);
-            _nextIdleSoundTime = Time.time + Random.Range(minimum, maximum);
-        }
-
-        private void PlayAtPosition(SoundID sound, Vector3 position)
-        {
-            if (sound.IsValid()) BroAudio.Play(sound, position);
-        }
-
-        private void PlayFollowingTransform(SoundID sound)
-        {
-            if (sound.IsValid()) BroAudio.Play(sound, transform);
+            if (sound.IsValid() && player != null) player.Play(transform);
         }
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FootstepsPlaybackGroup
   m_EditorClassIdentifier: 
   _maxPlayableCount:
-    Value: 3
+    Value: -1
     _isOverride: 0
   _combFilteringTime:
     Value: 0.04
