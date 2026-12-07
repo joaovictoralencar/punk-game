@@ -83,9 +83,14 @@ namespace PunkGame.Enemies
             ? _stateMachine.TargetDistance
             : float.PositiveInfinity;
 
+        [FoldoutGroup("Runtime")]
+        [ShowInInspector, ReadOnly]
+        public float PlayerDistance { get; private set; } = float.PositiveInfinity;
+
         private EnemyStateMachine _stateMachine;
         private IEnemyTargetSense _targetSense;
         private IEnemyAttackCondition[] _attackConditions = Array.Empty<IEnemyAttackCondition>();
+        private Transform _distanceTarget;
         private Transform _lastObservedTarget;
         private bool _behaviorPaused;
 
@@ -100,12 +105,15 @@ namespace PunkGame.Enemies
         {
             CacheReferences();
             CacheAttackConditions();
+            _distanceTarget = ResolveDefaultTarget();
             CreateStateMachine();
         }
 
         private void OnEnable()
         {
-            if (_stateMachine == null) CreateStateMachine();
+            if (_stateMachine != null) return;
+            if (_distanceTarget == null) _distanceTarget = ResolveDefaultTarget();
+            CreateStateMachine();
         }
 
         private void OnDisable()
@@ -122,10 +130,17 @@ namespace PunkGame.Enemies
 
         private void Update()
         {
-            if (_health != null && !_health.IsAlive) return;
+            if (_health != null && !_health.IsAlive)
+            {
+                PlayerDistance = float.PositiveInfinity;
+                return;
+            }
+
+            if (!_behaviorPaused) _stateMachine?.Tick();
+            UpdatePlayerDistance();
+
             if (_behaviorPaused) return;
 
-            _stateMachine?.Tick();
             Transform target = _stateMachine != null ? _stateMachine.Target : null;
             if (target != null && target != _lastObservedTarget)
             {
@@ -218,6 +233,12 @@ namespace PunkGame.Enemies
 
         private IEnemyTargetSense CreateDefaultSense()
         {
+            if (_distanceTarget == null) _distanceTarget = ResolveDefaultTarget();
+            return new EnemyVisionSense(transform, _distanceTarget, _sightRange, _loseRange);
+        }
+
+        private Transform ResolveDefaultTarget()
+        {
             Health target = _initialTarget;
             if (target == null)
             {
@@ -225,8 +246,24 @@ namespace PunkGame.Enemies
                 if (player != null) target = player.GetComponent<Health>();
             }
 
-            Transform targetTransform = target != null ? target.transform : null;
-            return new EnemyVisionSense(transform, targetTransform, _sightRange, _loseRange);
+            return target != null ? target.transform : null;
+        }
+
+        private void UpdatePlayerDistance()
+        {
+            Transform target = _stateMachine != null && _stateMachine.Target != null
+                ? _stateMachine.Target
+                : _distanceTarget;
+            PlayerDistance = target != null && target.gameObject.activeInHierarchy
+                ? FlatDistance(transform.position, target.position)
+                : float.PositiveInfinity;
+        }
+
+        private static float FlatDistance(Vector3 a, Vector3 b)
+        {
+            Vector3 difference = b - a;
+            difference.y = 0f;
+            return difference.magnitude;
         }
 
         private void OnValidate()

@@ -306,7 +306,6 @@ namespace PunkGame.Audio
 
         private bool IsNearPlayer =>
             _enemyBrain != null
-            && _enemyBrain.Target != null
-            && _enemyBrain.TargetDistance <= _nearPlayerSoundRange;
+            && _enemyBrain.PlayerDistance <= _nearPlayerSoundRange;
     }
 }
