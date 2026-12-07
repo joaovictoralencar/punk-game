@@ -452,7 +452,7 @@ MonoBehaviour:
   _knockback: {fileID: 290486355941075030}
   _characterController: {fileID: 0}
   _animationEventRelay: {fileID: 0}
-  _lungeDistance: 2
+  _lungeDistance: 2.5
   _lungeDuration: 0.5
   _maxTurnAngle: 60
   _lungeCurve:

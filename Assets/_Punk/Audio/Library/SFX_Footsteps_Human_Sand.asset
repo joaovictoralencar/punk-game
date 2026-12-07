@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BroAudio::Ami.BroAudio.Data.AudioEntity
   <ID>k__BackingField: 0
   MulticlipsPlayMode: 3
-  _group: {fileID: 11400000, guid: 07c1d0f053afdb043bad0380ca06f53e, type: 2}
+  _group: {fileID: 11400000, guid: 8a3597eb538533448a96207d30032ac9, type: 2}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 82fcc4bd69f6d454b8e6d40f442df5df, type: 3}
     Volume: 1

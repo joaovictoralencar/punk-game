@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BroAudio::Ami.BroAudio.Data.AudioEntity
   <ID>k__BackingField: 0
   MulticlipsPlayMode: 0
-  _group: {fileID: 0}
+  _group: {fileID: 11400000, guid: b92fcf4babde51446a31b83d9178f61d, type: 2}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 67dd73a8fb8b99e4d8c8d793c86c4324, type: 3}
     Volume: 1
@@ -26,7 +26,7 @@ MonoBehaviour:
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: 22c50b05b2e348948b31215543c9c910, type: 2}
   <AudioType>k__BackingField: 8
-  <MasterVolume>k__BackingField: 0.238269
+  <MasterVolume>k__BackingField: 0.2383
   <Loop>k__BackingField: 0
   <SeamlessLoop>k__BackingField: 0
   <TransitionTime>k__BackingField: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
   <Priority>k__BackingField: 128
   <Pitch>k__BackingField: 1.013
   <PitchRandomRange>k__BackingField: 0.28579998
-  <VolumeRandomRange>k__BackingField: 0.15201755
+  <VolumeRandomRange>k__BackingField: 0.15200005
   <RandomFlags>k__BackingField: 3
   <Flags>k__BackingField: 0
   SeamlessTransitionType: 0

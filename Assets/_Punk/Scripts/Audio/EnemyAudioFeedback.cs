@@ -97,6 +97,10 @@ namespace PunkGame.Audio
         private Vector2 _idleSoundInterval = new Vector2(8f, 14f);
 
         [FoldoutGroup("Enemy Sounds")]
+        [SerializeField, MinValue(0f)]
+        private float _nearPlayerSoundRange = 12f;
+
+        [FoldoutGroup("Enemy Sounds")]
         [SerializeField]
         private SoundID _enemyAttackSound;
 
@@ -203,7 +207,7 @@ namespace PunkGame.Audio
 
             if (Time.time < _nextIdleSoundTime) return;
 
-            PlayFollowingTransform(_idleSound, _idlePlayer);
+            if (IsNearPlayer) PlayFollowingTransform(_idleSound, _idlePlayer);
             ScheduleNextIdleSound();
         }
 
@@ -225,6 +229,7 @@ namespace PunkGame.Audio
 
         private void OnFootstepEmitted(Vector3 position, SurfaceDefinition surface)
         {
+            if (!IsNearPlayer) return;
             if (_footstepAudioProfile == null || _footstepPlayer == null) return;
             if (!_footstepAudioProfile.TryGetSound(surface, out SoundID sound)) return;
 
@@ -247,11 +252,13 @@ namespace PunkGame.Audio
 
         private void OnChompEmitted()
         {
+            if (!IsNearPlayer) return;
             PlayFollowingTransform(_enemyWalkExtraSound, _enemyWalkExtraPlayer);
         }
 
         private void OnEnemyAttackSound()
         {
+            if (!IsNearPlayer) return;
             PlayFollowingTransform(_enemyAttackSound, _enemyAttackPlayer);
         }
 
@@ -296,5 +303,10 @@ namespace PunkGame.Audio
         {
             if (sound.IsValid() && player != null) player.Play(transform);
         }
+
+        private bool IsNearPlayer =>
+            _enemyBrain != null
+            && _enemyBrain.Target != null
+            && _enemyBrain.TargetDistance <= _nearPlayerSoundRange;
     }
 }

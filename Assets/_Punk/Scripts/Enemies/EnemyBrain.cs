@@ -77,6 +77,12 @@ namespace PunkGame.Enemies
         [ShowInInspector, ReadOnly]
         public Transform Target => _stateMachine != null ? _stateMachine.Target : null;
 
+        [FoldoutGroup("Runtime")]
+        [ShowInInspector, ReadOnly]
+        public float TargetDistance => _stateMachine != null
+            ? _stateMachine.TargetDistance
+            : float.PositiveInfinity;
+
         private EnemyStateMachine _stateMachine;
         private IEnemyTargetSense _targetSense;
         private IEnemyAttackCondition[] _attackConditions = Array.Empty<IEnemyAttackCondition>();

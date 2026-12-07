@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: SFX_ChompIdle
   m_EditorClassIdentifier: BroAudio::Ami.BroAudio.Data.AudioEntity
   <ID>k__BackingField: 0
-  MulticlipsPlayMode: 2
-  _group: {fileID: 0}
+  MulticlipsPlayMode: 3
+  _group: {fileID: 11400000, guid: b92fcf4babde51446a31b83d9178f61d, type: 2}
   Clips:
-  - AudioClip: {fileID: 8300000, guid: 84b036255e2df9344b485cc43619418d, type: 3}
+  - AudioClip: {fileID: 8300000, guid: 93592dc0db621464284a7d54d3294f99, type: 3}
     Volume: 1
     Delay: 0
     StartPosition: 0
@@ -24,7 +24,7 @@ MonoBehaviour:
     FadeIn: 0
     FadeOut: 0
     Weight: 0
-  - AudioClip: {fileID: 8300000, guid: d09bcd60f6e9cc4479cbe1a3ba60c40d, type: 3}
+  - AudioClip: {fileID: 8300000, guid: 44aba1fbdacdc9542bba7a568e0a3efb, type: 3}
     Volume: 1
     Delay: 0
     StartPosition: 0

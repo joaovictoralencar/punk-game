@@ -46,6 +46,7 @@ namespace PunkGame.Enemies
 
         public EnemyState State { get; private set; } = EnemyState.Patrol;
         public Transform Target { get; private set; }
+        public float TargetDistance { get; private set; } = float.PositiveInfinity;
 
         public EnemyStateMachine(
             Transform owner,
@@ -83,11 +84,16 @@ namespace PunkGame.Enemies
         {
             if (_health != null && !_health.IsAlive)
             {
+                Target = null;
+                TargetDistance = float.PositiveInfinity;
                 Stop();
                 return;
             }
 
             Target = ResolveTarget();
+            TargetDistance = Target != null
+                ? FlatDistance(_owner.position, Target.position)
+                : float.PositiveInfinity;
 
             switch (State)
             {
@@ -182,10 +188,9 @@ namespace PunkGame.Enemies
             if (_movement == null || _attack == null) return;
 
             Vector3 toTarget = FlatVector(Target.position - _owner.position);
-            float distance = toTarget.magnitude;
             _movement.TickChase(Target);
 
-            if (distance <= _attackRange
+            if (TargetDistance <= _attackRange
                 && Time.time >= _nextAttackTime
                 && !_attack.IsAttacking
                 && _movement.IsFacing(toTarget, _facingAngle)
@@ -210,7 +215,7 @@ namespace PunkGame.Enemies
                 return;
             }
 
-            if (_attack != null && FlatDistance(_owner.position, Target.position) > _leashRange)
+            if (_attack != null && TargetDistance > _leashRange)
             {
                 _attack.StopChaining();
             }
