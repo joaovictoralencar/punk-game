@@ -267,8 +267,7 @@ namespace PunkGame.Enemies
             if (!isActiveAndEnabled || _characterController == null) return false;
 
             Vector3 direction = GetLungeDirection(target);
-            return direction.sqrMagnitude >= MinDirectionSqrMagnitude
-                   && HasClearLandingSpot(direction);
+            return direction.sqrMagnitude >= MinDirectionSqrMagnitude;
         }
 
         private static AnimationCurve CreateDefaultVerticalCurve()
@@ -309,42 +308,6 @@ namespace PunkGame.Enemies
             }
 
             return forward;
-        }
-
-        private bool HasClearLandingSpot(Vector3 direction)
-        {
-            Transform controllerTransform = _characterController.transform;
-            Vector3 scale = controllerTransform.lossyScale;
-            float horizontalScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
-            float radius = (_characterController.radius + _characterController.skinWidth) * horizontalScale
-                           + LandingClearance;
-            float height = Mathf.Max(_characterController.height * Mathf.Abs(scale.y), radius * 2f);
-            float halfSegment = Mathf.Max(0f, height * 0.5f - radius);
-            Vector3 center = controllerTransform.TransformPoint(_characterController.center)
-                             + direction * _lungeDistance;
-            Vector3 bottom = center - Vector3.up * halfSegment;
-            Vector3 top = center + Vector3.up * halfSegment;
-
-            int overlapCount = Physics.OverlapCapsuleNonAlloc(
-                bottom,
-                top,
-                radius,
-                _landingOverlapBuffer,
-                ~0,
-                QueryTriggerInteraction.Ignore);
-
-            if (overlapCount == _landingOverlapBuffer.Length) return false;
-
-            for (int i = 0; i < overlapCount; i++)
-            {
-                Collider collider = _landingOverlapBuffer[i];
-                if (collider == null) continue;
-
-                EnemyBrain otherBrain = collider.GetComponentInParent<EnemyBrain>();
-                if (otherBrain != null && otherBrain != _brain) return false;
-            }
-
-            return true;
         }
 
         private void CheckBlocked()

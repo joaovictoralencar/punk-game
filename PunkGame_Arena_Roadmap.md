@@ -284,16 +284,16 @@ Start with Overdrive. It matches the requested "build from dealing or taking dam
 
 Eight visual archetype candidates already exist in the Robot Sentries pack. Their proposed roles remain provisional until the supplied ShowScenes and animation rigs are inspected in Unity.
 
-| Tier | Pack prefab | Proposed combat role |
-|---|---|---|
-| Standard | P_ChompBot | Existing baseline close-range pursuer |
-| Standard | P_HumanoidBot | Weapon-based melee |
-| Standard | P_PeekABot | Pop-up or ranged ambusher |
-| Standard | P_MortarBot | Mobile ranged or area-pressure enemy |
-| Standard | P_SpinBot | Spinning melee with a recovery window |
-| Miniboss candidate | P_TeslaBot | Ranged specialist; confirm role and silhouette |
-| Miniboss candidate | P_WallBot | Heavy melee / space-control enemy |
-| Final-boss candidate | P_TrainerBot | Large close-range boss with multi-hit and smash patterns |
+| Tier | Pack prefab | Proposed combat role                                                    |
+|---|---|-------------------------------------------------------------------------|
+| Standard | P_ChompBot | Existing baseline close-range pursuer                                   |
+| Standard | P_HumanoidBot | Weapon-based melee. Holds an axe. More powerful than chomp, but slower  |
+| Standard | P_PeekABot | Pop-up and ranged ambusher.                                             |
+| Standard | P_MortarBot | Mobile ranged, chibby like chomp.                                       |
+| Standard | P_TeslaBot | Ranged specialist; Stays idle, shoots powerful tesla thunders to player |
+| Miniboss candidate | P_SpinBot | Spinning melee with a recovery window                                   |
+| Miniboss candidate | P_WallBot | Heavy melee / space-control enemy                                       |
+| Final-boss candidate | P_TrainerBot | Large close-range boss with multi-hit and smash patterns                |
 
 Important asset facts:
 

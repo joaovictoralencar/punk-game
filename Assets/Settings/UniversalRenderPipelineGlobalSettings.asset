@@ -79,29 +79,9 @@ MonoBehaviour:
       - rid: 5029281862420267011
       - rid: 1200276837030952962
       - rid: 1200276837030952963
+      - rid: 1593549913229885440
     m_RuntimeSettings:
-      m_List:
-      - rid: 6852985685364965378
-      - rid: 6852985685364965380
-      - rid: 6852985685364965381
-      - rid: 6852985685364965384
-      - rid: 6852985685364965392
-      - rid: 6852985685364965394
-      - rid: 8712630790384254976
-      - rid: 4284062438471237637
-      - rid: 5747374308340793346
-      - rid: 5747374308340793347
-      - rid: 5747374308340793348
-      - rid: 6588237625532874753
-      - rid: 6588237625532874757
-      - rid: 6588237625532874759
-      - rid: 6588237625532874761
-      - rid: 8712630790384254977
-      - rid: 8712630790384254978
-      - rid: 5029281862420267008
-      - rid: 5029281862420267010
-      - rid: 1200276837030952962
-      - rid: 1200276837030952963
+      m_List: []
   m_AssetVersion: 14
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -141,6 +121,11 @@ MonoBehaviour:
       type: {class: AlphaUpscaler/RuntimeResources, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Core.Runtime}
       data:
         m_AlphaUpscaleCS: {fileID: 7200000, guid: f10c23179af641eea368ee165b2e97cf, type: 3}
+    - rid: 1593549913229885440
+      type: {class: URPLightFalloffSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 1
+        m_LightFalloffMode: 0
     - rid: 4284062438471237637
       type: {class: URPReflectionProbeSettings, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
