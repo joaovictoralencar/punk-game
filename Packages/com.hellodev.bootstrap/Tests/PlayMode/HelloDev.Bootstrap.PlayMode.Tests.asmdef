@@ -1,0 +1,22 @@
+{
+  "name": "HelloDev.Bootstrap.PlayMode.Tests",
+  "rootNamespace": "HelloDev.Bootstrap.Tests",
+  "references": [
+    "HelloDev.Bootstrap",
+    "HelloDev.Bootstrap.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

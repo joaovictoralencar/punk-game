@@ -1,0 +1,14 @@
+{
+  "name": "HelloDev.Bootstrap.Core",
+  "rootNamespace": "HelloDev.Bootstrap",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

@@ -1,5 +1,30 @@
 {
   "dependencies": {
+    "com.cysharp.unitask": {
+      "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a77a1b4a89824fb6df293099de3060daf2a432c1"
+    },
+    "com.hellodev.bootstrap": {
+      "version": "file:com.hellodev.bootstrap",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.hellodev.utils": "https://github.com/joaovictoralencar/hellodev-utils.git"
+      }
+    },
+    "com.hellodev.utils": {
+      "version": "https://github.com/joaovictoralencar/hellodev-utils.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.cysharp.unitask": "2.5.11"
+      },
+      "hash": "b0721c5c7ac328eb7c0d09bd6fe39355102b22eb"
+    },
     "com.kyrylokuzyk.primetween": {
       "version": "file:../Packages/com.kyrylokuzyk.primetween.tgz",
       "depth": 0,

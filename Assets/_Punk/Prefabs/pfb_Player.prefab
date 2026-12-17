@@ -297,7 +297,7 @@ MonoBehaviour:
   _preventStandingOnCharacters: 0
   _groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 192
   _groundedTransform: {fileID: 6335947620239555830}
   _groundedRadius: 0.3
   _landingEffectsFallHeightThreshold: 0.5
@@ -383,7 +383,7 @@ MonoBehaviour:
   _dodge: {fileID: 5991235508368241172}
   _steps:
   - Name: 1
-    Strength: 0
+    Strength: 1
     Damage: 10
     Knockback: 10
     Clip: {fileID: 7400000, guid: 3558db8e6c045c3418d8e7593f8a88de, type: 3}
@@ -391,7 +391,7 @@ MonoBehaviour:
     StateNameOverride: 
     SafetyDuration: 1.5
   - Name: 2
-    Strength: 0
+    Strength: 1
     Damage: 15
     Knockback: 10
     Clip: {fileID: 7400000, guid: f5aa16e8d7347d14ba16d52fe4b7921c, type: 3}
@@ -1284,7 +1284,7 @@ MonoBehaviour:
   _animator: {fileID: 9067346247354164935}
   _attack: {fileID: 8665305152561954165}
   _movement: {fileID: 7737184754329570638}
-  _debugLogs: 1
+  _debugLogs: 0
 --- !u!95 &9067346247354164935 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5065289798338331692, guid: fed352fefc7333b42ae6ad70d34839f0, type: 3}

@@ -1275,18 +1275,6 @@ PrefabInstance:
       propertyPath: _cameraTransform
       value: 
       objectReference: {fileID: 884923714}
-    - target: {fileID: 7737184754329570638, guid: dc524b9913ac5e1419afd679f6bab623, type: 3}
-      propertyPath: _groundLayer.m_Bits
-      value: 192
-      objectReference: {fileID: 0}
-    - target: {fileID: 8665305152561954165, guid: dc524b9913ac5e1419afd679f6bab623, type: 3}
-      propertyPath: _steps.Array.data[0].Strength
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8665305152561954165, guid: dc524b9913ac5e1419afd679f6bab623, type: 3}
-      propertyPath: _steps.Array.data[1].Strength
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1433,7 +1421,7 @@ MonoBehaviour:
   _spawnRadius: 50
   _spawnCount: 20
   _navMeshSampleDistance: 10
-  _spawnBatchOnStart: 1
+  _spawnBatchOnStart: 0
 --- !u!1001 &2271529766440082048
 PrefabInstance:
   m_ObjectHideFlags: 0

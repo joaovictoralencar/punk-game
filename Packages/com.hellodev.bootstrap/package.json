@@ -1,0 +1,26 @@
+{
+  "name": "com.hellodev.bootstrap",
+  "version": "0.1.0",
+  "displayName": "HelloDev Bootstrap",
+  "description": "Small explicit async startup pipeline and scoped service context for Unity.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "author": {
+    "name": "HelloDev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joaovictoralencar/hellodev-bootstrap.git"
+  },
+  "dependencies": {
+    "com.unity.ugui": "1.0.0",
+    "com.hellodev.utils": "https://github.com/joaovictoralencar/hellodev-utils.git"
+  },
+  "samples": [
+    {
+      "displayName": "Player and Inventory",
+      "description": "A small ordered startup flow with audio/save adapters, a spawned player service, inventory, and a consumer.",
+      "path": "Samples~/PlayerInventory"
+    }
+  ]
+}
