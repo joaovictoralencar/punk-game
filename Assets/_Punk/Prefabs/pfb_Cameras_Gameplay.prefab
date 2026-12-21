@@ -179,6 +179,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9136941373213876602}
+  - component: {fileID: 3129319469789668817}
   m_Layer: 0
   m_Name: pfb_Cameras_Gameplay
   m_TagString: Untagged
@@ -203,6 +204,18 @@ Transform:
   - {fileID: 2683151012506866891}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3129319469789668817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5278026823712110566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3dd9476a5f345046a072728d27bc080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.GameplayCameraService
 --- !u!1 &6558716341676344629
 GameObject:
   m_ObjectHideFlags: 0
@@ -214,6 +227,7 @@ GameObject:
   - component: {fileID: 2683151012506866891}
   - component: {fileID: 3542734541255928822}
   - component: {fileID: 5753071490264024311}
+  - component: {fileID: 5639547488275161250}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -310,3 +324,16 @@ MonoBehaviour:
     Time: 0.25
     Smoothing: 15
     IgnoreY: 1
+--- !u!114 &5639547488275161250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6558716341676344629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 058c23dba5129f141bb1cd3eaefdfec9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.CameraShakeBootstrapService
+  _impulseDuration: 0.2

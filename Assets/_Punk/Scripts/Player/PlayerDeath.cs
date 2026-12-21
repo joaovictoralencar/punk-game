@@ -39,5 +39,11 @@ namespace PunkGame.Player
             Physics.SyncTransforms();
             Revive();
         }
+        
+        public void SetRespawnPose(Vector3 position, Quaternion rotation)
+        {
+            _initialPosition = position;
+            _initialRotation = rotation;
+        }
     }
 }

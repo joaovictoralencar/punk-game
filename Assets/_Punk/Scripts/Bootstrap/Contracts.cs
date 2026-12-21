@@ -6,17 +6,23 @@ using HelloDev.Bootstrap;
 using PunkGame.Core.Combat;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 
 namespace PunkGame.Bootstrap
 {
-    public interface IGameplayContext
+    public interface IGameplayCameraService
     {
-        CinemachineBrain CameraBrain { get; }
-        CinemachineCamera GameplayCamera { get; }
-        Camera OutputCamera { get; }
-        Transform ActivePlayer { get; }
-        void SetActivePlayer(Transform player);
+        void Follow(Transform target, bool snapImmediately = true);
+        void ClearTarget();
+    }
+
+    public interface ILevelManager
+    {
+        bool IsLoading { get; }
+
+        /// <summary>Unloads the current level, loads the given one and moves the same player into it.</summary>
+        UniTask TravelToAsync(AssetReference level, CancellationToken cancellationToken = default);
     }
 
     public interface ICameraShakeService
@@ -43,13 +49,18 @@ namespace PunkGame.Bootstrap
 
         Health SpawnEnemy(GameObject prefab, Vector3 position, Quaternion rotation);
         int SpawnEnemiesInRange(int count);
+        int SpawnEnemiesInRange(int count, Vector3 center);
         void DespawnEnemy(Health enemy);
+        void DespawnAllEnemies();
         bool RegisterEnemy(Health enemy);
     }
 
     public interface IWorldReadinessService
     {
         Transform PlayerSpawnPoint { get; }
+        Transform EnemySpawnCenter { get; }
+        int InitialEnemyCount { get; }
+        IReadOnlyList<Health> PlacedEnemies { get; }
         bool IsNavMeshReady { get; }
     }
 

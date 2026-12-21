@@ -239974,6 +239974,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7030909085155073036, guid: 3262da84c1664da7b1fee590d10fa651, type: 3}
   m_PrefabInstance: {fileID: 1123797152}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1123801627
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1123801628}
+  m_Layer: 3
+  m_Name: EnemySpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1123801628
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123801627}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -24, y: -1.46, z: 71.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1124322628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -242340,7 +242371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1135602722}
   m_Layer: 3
-  m_Name: SpawnPoint
+  m_Name: PlayerSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -441639,6 +441670,72 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1 &2000000050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000000051}
+  - component: {fileID: 2000000052}
+  - component: {fileID: 2000000053}
+  m_Layer: 0
+  m_Name: IslandsScope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000000051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000050}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2000000052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c28c54ee8ddd934aa1e9497d56ce6ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HelloDev.Bootstrap::HelloDev.Bootstrap.BootstrapScope
+  _startAutomatically: 0
+  _systems:
+  - {fileID: 2000000053}
+  _systemTimeoutSeconds: 15
+--- !u!114 &2000000053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e5879839549d7c4ab725f6b3b16debb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.IslandReadinessService
+  _navMeshSurface: {fileID: 1363624331}
+  _playerSpawnPoint: {fileID: 1135602722}
+  _enemySpawnCenter: {fileID: 1123801628}
+  _initialEnemyCount: 15
+  _placedEnemies: []
 --- !u!1001 &2000135691
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -476622,69 +476719,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7646099444602945271, guid: 5fdd00f75a4248caaac6a299c30ce358, type: 3}
   m_PrefabInstance: {fileID: 2379864071414606537}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2000000050
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000051}
-  - component: {fileID: 2000000052}
-  - component: {fileID: 2000000053}
-  m_Layer: 0
-  m_Name: IslandsScope
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000051
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c28c54ee8ddd934aa1e9497d56ce6ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HelloDev.Bootstrap::HelloDev.Bootstrap.BootstrapScope
-  _startAutomatically: 0
-  _systems:
-  - {fileID: 2000000053}
-  _systemTimeoutSeconds: 15
---- !u!114 &2000000053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e5879839549d7c4ab725f6b3b16debb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.IslandReadinessService
-  _navMeshSurface: {fileID: 1363624331}
-  _playerSpawnPoint: {fileID: 1135602722}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -476693,6 +476727,7 @@ SceneRoots:
   - {fileID: 1947828997}
   - {fileID: 148712688}
   - {fileID: 1135602722}
+  - {fileID: 1123801628}
   - {fileID: 1649168808}
   - {fileID: 1390759444}
   - {fileID: 571488013}

@@ -149,6 +149,13 @@ namespace PunkGame.Enemies
 
             _lastObservedTarget = target;
         }
+        
+        /// <summary>Injects the player after it spawns and rebuilds the default sense.</summary>
+        public void SetDefaultTarget(Transform target)
+        {
+            _distanceTarget = target;
+            if (_targetSense == null) _stateMachine?.SetSense(CreateDefaultSense());
+        }
 
         public void SetBehaviorPaused(bool paused) => _behaviorPaused = paused;
 

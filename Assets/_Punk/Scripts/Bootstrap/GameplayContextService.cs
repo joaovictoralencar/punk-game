@@ -8,14 +8,14 @@ using UnityEngine;
 namespace PunkGame.Bootstrap
 {
     [DisallowMultipleComponent]
-    public sealed class GameplayContextService : BootstrapServiceBehaviour<IGameplayContext>, IGameplayContext
+    public sealed class GameplayContextService : BootstrapServiceBehaviour<GameplayContextService>
     {
         [SerializeField] private CinemachineBrain _cameraBrain;
         [SerializeField] private CinemachineCamera _gameplayCamera;
 
         private Transform _activePlayer;
 
-        protected override IGameplayContext Service => this;
+        protected override GameplayContextService Service => this;
 
         public CinemachineBrain CameraBrain => _cameraBrain;
         public CinemachineCamera GameplayCamera => _gameplayCamera;

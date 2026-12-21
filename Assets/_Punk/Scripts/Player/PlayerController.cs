@@ -122,6 +122,8 @@ namespace PunkGame.Player
 
         #region Camera Relative Direction
 
+        public void SetCameraTransform(Transform cameraTransform) => _cameraTransform = cameraTransform;
+
         private Vector3 GetCameraRelativeDirection(Vector2 input)
         {
             if (input.sqrMagnitude < MinInputSqrMagnitude) return Vector3.zero;

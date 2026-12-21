@@ -17,14 +17,14 @@ namespace PunkGame.Bootstrap
         private float _impulseDuration = 0.2f;
 
         private CinemachineImpulseSource _impulseSource;
-        private IGameplayContext _gameplayContext;
+        private GameplayContextService _gameplayContext;
         private bool _warnedNoCamera;
 
         protected override ICameraShakeService Service => this;
 
         protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
         {
-            _gameplayContext = Context.Get<IGameplayContext>();
+            _gameplayContext = Context.Get<GameplayContextService>();
 
             _impulseSource = GetComponent<CinemachineImpulseSource>();
             if (_impulseSource == null)

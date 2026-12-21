@@ -16,33 +16,27 @@ namespace PunkGame.Bootstrap
         private const int SpawnPositionAttempts = 20;
         private const int GizmoCircleSegments = 48;
 
-        [SerializeField]
-        private List<Health> _placedEnemies = new List<Health>();
+        [SerializeField] private List<Health> _placedEnemies = new List<Health>();
 
-        [FoldoutGroup("Spawn")]
-        [Required, SerializeField]
+        [FoldoutGroup("Spawn")] [Required, SerializeField]
         private GameObject _enemyPrefab;
 
-        [FoldoutGroup("Spawn")]
-        [SerializeField, MinValue(0f)]
+        [FoldoutGroup("Spawn")] [SerializeField, MinValue(0f)]
         private float _spawnRadius = 8f;
 
-        [FoldoutGroup("Spawn")]
-        [SerializeField, MinValue(1)]
+        [FoldoutGroup("Spawn")] [SerializeField, MinValue(1)]
         private int _spawnCount = 5;
 
-        [FoldoutGroup("Spawn")]
-        [SerializeField, MinValue(0.1f)]
+        [FoldoutGroup("Spawn")] [SerializeField, MinValue(0.1f)]
         private float _navMeshSampleDistance = 2f;
 
-        [FoldoutGroup("Spawn")]
-        [SerializeField]
+        [FoldoutGroup("Spawn")] [SerializeField]
         private bool _spawnBatchOnInitialize;
 
         private readonly HashSet<Health> _aliveEnemies = new HashSet<Health>();
         private readonly HashSet<Health> _runtimeSpawnedEnemies = new HashSet<Health>();
         private readonly Dictionary<Health, Action> _deathHandlers = new Dictionary<Health, Action>();
-        private IGameplayContext _gameplayContext;
+        private GameplayContextService _gameplayContext;
 
         protected override IEnemySpawnService Service => this;
 
@@ -54,7 +48,7 @@ namespace PunkGame.Bootstrap
 
         protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
         {
-            _gameplayContext = Context.Get<IGameplayContext>();
+            _gameplayContext = Context.Get<GameplayContextService>();
             if (_gameplayContext == null || _gameplayContext.OutputCamera == null)
             {
                 throw new InvalidOperationException(
@@ -121,7 +115,9 @@ namespace PunkGame.Bootstrap
             return enemy;
         }
 
-        public int SpawnEnemiesInRange(int count)
+        public int SpawnEnemiesInRange(int count) => SpawnEnemiesInRange(count, transform.position);
+
+        public int SpawnEnemiesInRange(int count, Vector3 center)
         {
             if (count < 0) throw new ArgumentOutOfRangeException(nameof(count));
             if (count == 0) return 0;
@@ -177,6 +173,19 @@ namespace PunkGame.Bootstrap
             UntrackEnemy(enemy);
             _runtimeSpawnedEnemies.Remove(enemy);
             if (enemy != null) Destroy(enemy.gameObject);
+        }
+
+        public void DespawnAllEnemies()
+        {
+            foreach (Health enemy in new List<Health>(_aliveEnemies)) UntrackEnemy(enemy);
+
+            // Includes dead enemies that were only deactivated.
+            foreach (Health spawned in _runtimeSpawnedEnemies)
+            {
+                if (spawned != null) Destroy(spawned.gameObject);
+            }
+
+            _runtimeSpawnedEnemies.Clear();
         }
 
         public bool RegisterEnemy(Health enemy)

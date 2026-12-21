@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using HelloDev.Bootstrap;
+using PunkGame.Core.Combat;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -9,8 +11,7 @@ using UnityEngine.AI;
 namespace PunkGame.Bootstrap
 {
     /// <summary>
-    /// Validates that the world scene's baked NavMesh and player spawn point are ready
-    /// before gameplay systems spawn enemies or the future level manager spawns the player.
+    /// Passive level description: validates the baked NavMesh and exposes spawn data.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class IslandReadinessService : BootstrapServiceBehaviour<IWorldReadinessService>, IWorldReadinessService
@@ -18,11 +19,23 @@ namespace PunkGame.Bootstrap
         [SerializeField] private NavMeshSurface _navMeshSurface;
         [SerializeField] private Transform _playerSpawnPoint;
 
+        [Tooltip("Center of the initial enemy batch. Required when Initial Enemy Count is above zero.")]
+        [SerializeField] private Transform _enemySpawnCenter;
+
+        [Tooltip("Number of enemies spawned when the level is entered.")]
+        [SerializeField, Min(0)] private int _initialEnemyCount;
+
+        [Tooltip("Enemies already placed in this scene.")]
+        [SerializeField] private List<Health> _placedEnemies = new List<Health>();
+
         private bool _isNavMeshReady;
 
         protected override IWorldReadinessService Service => this;
 
         public Transform PlayerSpawnPoint => _playerSpawnPoint;
+        public Transform EnemySpawnCenter => _enemySpawnCenter;
+        public int InitialEnemyCount => _initialEnemyCount;
+        public IReadOnlyList<Health> PlacedEnemies => _placedEnemies;
         public bool IsNavMeshReady => _isNavMeshReady;
 
         protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
@@ -31,6 +44,12 @@ namespace PunkGame.Bootstrap
             {
                 throw new InvalidOperationException(
                     $"[{nameof(IslandReadinessService)}] Assign the player SpawnPoint transform in the world scene.");
+            }
+
+            if (_initialEnemyCount > 0 && _enemySpawnCenter == null)
+            {
+                throw new InvalidOperationException(
+                    $"[{nameof(IslandReadinessService)}] Assign the Enemy Spawn Center transform.");
             }
 
             if (_navMeshSurface != null && _navMeshSurface.navMeshData == null)
