@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ffe0ca2da7b5c5449e46c47afc5c8d3, type: 3}
+  m_Name: SO_UIDatabase
+  m_EditorClassIdentifier: HelloDev.UI::HelloDev.UI.Default.UIDatabase_SO
+  colourSlots:
+  - {fileID: 11400000, guid: c89e8e8906efdc044bf2bcf78a5bc840, type: 2}
+  - {fileID: 11400000, guid: fe2dd6df062241d489a1cc0de25ac312, type: 2}
+  - {fileID: 11400000, guid: a956fa60ede764b48b5ed68007db765f, type: 2}
+  - {fileID: 11400000, guid: ac8c090797f1fcf4bbc2ddb094a6fb7e, type: 2}
+  - {fileID: 11400000, guid: 575a4a40840979546b201f0f27f5f08f, type: 2}
+  - {fileID: 11400000, guid: c89e8e8906efdc044bf2bcf78a5bc840, type: 2}
+  fontSlots:
+  - {fileID: 11400000, guid: bc8cc79f9aec8b648a77ab5fbbc1eff8, type: 2}
+  - {fileID: 11400000, guid: 2bfca1de77da3e9458df3cc6fb79fd28, type: 2}
+  themes:
+  - {fileID: 11400000, guid: 1a09568189d56d142949e5a6d0b86ecd, type: 2}
+  - {fileID: 11400000, guid: d4a93930071ef5e48b3aaa9eaabc606c, type: 2}
+  activeTheme: {fileID: 11400000, guid: 1a09568189d56d142949e5a6d0b86ecd, type: 2}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88e871410ccca2b49b250a3e8444dcf0, type: 3}
+  m_Name: SO_ColourSlot_Surface
+  m_EditorClassIdentifier: HelloDev.UI::HelloDev.UI.Default.ColourSlot_SO
+  id: 04df30de9ef949d3b91e1e1f4df5a123
+  displayName: Surface
+  role: neutral
+  tag: neutral
+  description: 
+  defaultColour: {fileID: 11400000, guid: 500c2594a81f61f4790d5388f1ae1c34, type: 2}

@@ -67,4 +67,10 @@ MonoBehaviour:
     - rid: 1593550176905068892
       type: {class: AddressablesProvider, ns: UnityEngine.Localization.Addressables, asm: Unity.Localization}
       data:
-        m_Tables: []
+        m_Tables:
+        - NameAddress: UI_en
+          GuidAddress: 2db1d3316fa12f14f94ec89ad01fedc1_en
+          AssetGuid: fc96e51b7fab28647a20288a89dd15f2
+        - NameAddress: UI_pt-BR
+          GuidAddress: 2db1d3316fa12f14f94ec89ad01fedc1_pt-BR
+          AssetGuid: 5a799de3ab52b8e47adb7f46ff43828b

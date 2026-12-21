@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88e871410ccca2b49b250a3e8444dcf0, type: 3}
+  m_Name: SO_ColourSlot_Secondary
+  m_EditorClassIdentifier: HelloDev.UI::HelloDev.UI.Default.ColourSlot_SO
+  id: 913ef30a013147e5b23a36a6f83152c9
+  displayName: Secondary
+  role: brand
+  tag: brand
+  description: 
+  defaultColour: {fileID: 11400000, guid: 5581aae8fd11ea445b029f50b5d80e0f, type: 2}

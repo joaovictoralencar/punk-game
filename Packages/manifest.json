@@ -5,6 +5,7 @@
   "dependencies": {
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
     "com.hellodev.loaders": "https://github.com/joaovictoralencar/hellodev-loaders.git",
+    "com.hellodev.ui": "https://github.com/joaovictoralencar/hellodev-ui.git",
     "com.hellodev.utils": "https://github.com/joaovictoralencar/hellodev-utils.git",
     "com.kyrylokuzyk.primetween": "file:../Packages/com.kyrylokuzyk.primetween.tgz",
     "com.unity.ai.navigation": "2.0.17",

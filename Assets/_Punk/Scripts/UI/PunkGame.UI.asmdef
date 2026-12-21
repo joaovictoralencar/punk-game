@@ -4,8 +4,9 @@
     "references": [
         "GUID:621fdbdd1cdaa594bbfddb1dfd7197d3",
         "GUID:63edbfac7f0a4fdcae875e3cfbda0a1c",
-        "DamageNumbersPro",
-        "Unity.Cinemachine"
+        "GUID:8d9e84799a3968d4ba38c55892d14093",
+        "GUID:4307f53044263cf4b835bd812fc161a4",
+        "GUID:550c19359c3a128419a59bf2fdd80c0e"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

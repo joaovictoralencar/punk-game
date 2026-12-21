@@ -27,6 +27,18 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 497c61d3fd85bf24684b84310d6a74b1
+    m_Address: Assets/_Punk/Prefabs/UI/pfb_UI_Text_Base.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 69ca0c81b15cc374e8163e2323e157e2
+    m_Address: Assets/_Punk/Prefabs/UI/pfb_UI_LoadingScreen.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ebc38908ddd10934c8e58c01c13304d0
     m_Address: Assets/_Punk/Scenes/Scene_UI_Game.unity
     m_ReadOnly: 0
