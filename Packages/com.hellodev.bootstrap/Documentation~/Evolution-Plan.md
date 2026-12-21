@@ -17,9 +17,9 @@ game flow needs them, and prove each addition with a small sample and tests befo
 ## Completed baseline — package 0.1.0
 
 - The portable core provides `BootstrapContext`, `IBootstrapSystem`, and `BootstrapRunner`.
-- Unity adapters provide `BootstrapScope`, `BootstrapSystemBehaviour`, and
-  `RegisteredBootstrapServiceBehaviour<T>` and `RegisteredServiceBehaviour<T>` for scope-owned
-  and dynamically created services.
+- Unity adapters provide `BootstrapScope`, `BootstrapSystemBehaviour`,
+  `BootstrapServiceBehaviour<T>` for scope-owned services, and
+  `RuntimeServiceBehaviour<T>` for dynamically created services.
 - The player/inventory sample includes a scene, prefab, scripts, and UI font dependency.
 - Unity 6.7 verification: Edit Mode 6/6 and Play Mode 6/6 passed. The sample was exercised
   through player spawn, service registration, and one damage event.

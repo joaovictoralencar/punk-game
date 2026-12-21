@@ -7,7 +7,7 @@ namespace HelloDev.Bootstrap
     /// A service owned by a BootstrapScope's ordered startup list. The base registers its
     /// contract after initialization succeeds and removes it when the scope shuts down.
     /// </summary>
-    public abstract class RegisteredBootstrapServiceBehaviour<TContract> : BootstrapSystemBehaviour
+    public abstract class BootstrapServiceBehaviour<TContract> : BootstrapSystemBehaviour
         where TContract : class
     {
         private bool _registered;

@@ -17,6 +17,7 @@ namespace HelloDev.Bootstrap
 
         [SerializeField, Tooltip("Disable for additive scenes initialized with an existing context.")]
         private bool _startAutomatically = true;
+
         [SerializeField] private List<MonoBehaviour> _systems = new List<MonoBehaviour>();
         [SerializeField, Min(0f)] private float _systemTimeoutSeconds = 15f;
 
@@ -27,8 +28,10 @@ namespace HelloDev.Bootstrap
 
         public BootstrapContext Context => _runner?.Context;
         public bool IsReady => _runner != null && _runner.IsReady;
+
         /// <summary>Cancelled when this scope is disabled or its scene unloads.</summary>
         public CancellationToken LifetimeToken => _enabledLifetime?.Token ?? CancellationToken.None;
+
         public event Action<IBootstrapSystem> SystemStarted;
         public event Action<IBootstrapSystem> SystemCompleted;
         public event Action<IBootstrapSystem> SystemShutdown;
@@ -38,9 +41,7 @@ namespace HelloDev.Bootstrap
         private void OnEnable()
         {
             _enabledLifetime = new CancellationTokenSource();
-            LogLifecycle(_startAutomatically
-                ? "Enabled; starting automatically."
-                : "Enabled; waiting for an explicit context.");
+            LogLifecycle(_startAutomatically ? "Enabled; starting automatically." : "Enabled; waiting for an explicit context.");
             if (_startAutomatically)
                 _ = StartAutomaticallyAsync();
         }
@@ -66,10 +67,10 @@ namespace HelloDev.Bootstrap
                         $"{component?.GetType().Name ?? "Missing component"} does not implement {nameof(IBootstrapSystem)}.");
                 systems.Add(system);
             }
+
             _systemNames = systems.ConvertAll(system => system.GetType().Name).ToArray();
 
-            var runner = new BootstrapRunner(systems, context,
-                TimeSpan.FromSeconds(_systemTimeoutSeconds));
+            var runner = new BootstrapRunner(systems, context, TimeSpan.FromSeconds(_systemTimeoutSeconds));
             var lifetime = CancellationTokenSource.CreateLinkedTokenSource(_enabledLifetime.Token, cancellationToken);
             _initializationLifetime = lifetime;
             _runner = runner;
@@ -81,9 +82,11 @@ namespace HelloDev.Bootstrap
         {
             try
             {
-                await InitializeAsync(new BootstrapContext());
+                await InitializeAsync(new BootstrapContext(), LifetimeToken);
             }
-            catch (OperationCanceledException) when (_enabledLifetime == null || _enabledLifetime.IsCancellationRequested) { }
+            catch (OperationCanceledException) when (_enabledLifetime == null || _enabledLifetime.IsCancellationRequested)
+            {
+            }
             catch (Exception exception)
             {
                 Debug.LogException(exception, this);

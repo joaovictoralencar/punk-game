@@ -10,7 +10,7 @@ namespace HelloDev.Bootstrap.Tests
 
     public sealed class RuntimeDependency : IRuntimeDependency { }
 
-    public sealed class FakeDependentRegisteredService : RegisteredServiceBehaviour<IDependentTestService>, IDependentTestService
+    public sealed class FakeDependentRegisteredService : RuntimeServiceBehaviour<IDependentTestService>, IDependentTestService
     {
         public IRuntimeDependency ResolvedDependency { get; private set; }
         public int ShutdownCount { get; private set; }
@@ -31,7 +31,7 @@ namespace HelloDev.Bootstrap.Tests
         }
     }
 
-    public sealed class FakeRegisteredService : RegisteredServiceBehaviour<IBootstrapTestService>, IBootstrapTestService
+    public sealed class FakeRegisteredService : RuntimeServiceBehaviour<IBootstrapTestService>, IBootstrapTestService
     {
         public bool FailInitialization { get; set; }
         public bool WaitForCancellation { get; set; }

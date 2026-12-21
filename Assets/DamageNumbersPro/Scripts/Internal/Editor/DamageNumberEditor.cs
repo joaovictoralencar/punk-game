@@ -210,11 +210,17 @@ namespace DamageNumbersPro
             }
         }
 
+        /*
         [MenuItem("CONTEXT/DamageNumberMesh/Switch to GUI (experimental)")]
         public static void SwitchToGUI(MenuCommand menuCommand)
         {
             foreach(GameObject selected in Selection.gameObjects)
             {
+                if (DNPEditorInternal.EditingPrefabPreview(selected))
+                {
+                    continue;
+                }
+
                 DamageNumberMesh oldComponent = selected.GetComponent<DamageNumberMesh>();
                 Undo.RecordObject(oldComponent.gameObject, "Switched " + oldComponent.name);
 
@@ -274,6 +280,11 @@ namespace DamageNumbersPro
         {
             foreach (GameObject selected in Selection.gameObjects)
             {
+                if (DNPEditorInternal.EditingPrefabPreview(selected))
+                {
+                    continue;
+                }
+
                 DamageNumberGUI previousComponent = selected.GetComponent<DamageNumberGUI>();
                 Undo.RecordObject(previousComponent.gameObject, "Switched " + previousComponent.name);
 
@@ -333,6 +344,7 @@ namespace DamageNumbersPro
                 }
             }
         }
+        */
         #endregion
 
         #region Fixing Variables

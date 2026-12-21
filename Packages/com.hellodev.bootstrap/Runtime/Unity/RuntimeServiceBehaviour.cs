@@ -10,7 +10,7 @@ namespace HelloDev.Bootstrap
     /// scene actor. The owner injects the context; this class owns initialization
     /// and contract registration for the component's enabled lifetime.
     /// </summary>
-    public abstract class RegisteredServiceBehaviour<TContract> : MonoBehaviour
+    public abstract class RuntimeServiceBehaviour<TContract> : MonoBehaviour
         where TContract : class
     {
         private BootstrapContext _context;

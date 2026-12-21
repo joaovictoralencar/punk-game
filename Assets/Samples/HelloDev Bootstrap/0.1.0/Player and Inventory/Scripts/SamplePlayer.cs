@@ -7,7 +7,7 @@ using Logger = HelloDev.Logging.Logger;
 namespace HelloDev.Bootstrap.Samples.PlayerInventory
 {
     /// <summary>Dynamic gameplay service: the base owns readiness and IExamplePlayer registration.</summary>
-    public sealed class SamplePlayer : RegisteredServiceBehaviour<IExamplePlayer>, IExamplePlayer
+    public sealed class SamplePlayer : RuntimeServiceBehaviour<IExamplePlayer>, IExamplePlayer
     {
         [SerializeField, Min(0f)] private float _profileLoadSeconds = 0.5f;
         [SerializeField, Min(0)] private int _startingPotions = 2;

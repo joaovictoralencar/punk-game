@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace HelloDev.Bootstrap.Tests
 {
-    public sealed class RegisteredServiceBehaviourTests
+    public sealed class RuntimeServiceBehaviourTests
     {
         [UnityTest]
         public IEnumerator SpawnedServiceResolvesDependencyBeforeItIsRegistered()

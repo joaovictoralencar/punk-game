@@ -7,7 +7,7 @@ namespace HelloDev.Bootstrap.Tests
 {
     public interface IBootstrapTestService { }
 
-    public sealed class BootstrapTestSystem : RegisteredBootstrapServiceBehaviour<IBootstrapTestService>
+    public sealed class BootstrapTestSystem : BootstrapServiceBehaviour<IBootstrapTestService>
     {
         public bool ShutdownCalled => ShutdownCount > 0;
         public int InitializationCount { get; private set; }

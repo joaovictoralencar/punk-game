@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Localization Settings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 1593550176905068882
+  - rid: 1593550176905068883
+  m_ProjectLocaleCode: en
+  m_ResourceDatabase:
+    rid: 1593550176905068879
+  m_StartupSelectors:
+  - rid: 1593550176905068880
+  - rid: 1593550176905068881
+  m_PreferredLoading: 0
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 1593550176905068879
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 1593550176905068884
+          - rid: 1593550176905068892
+          m_Selected:
+            rid: 1593550176905068892
+    - rid: 1593550176905068880
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 1593550176905068881
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 1593550176905068882
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 1593550176905068883
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: pt-BR
+        m_LocaleName: Portuguese (Brazil)
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 1593550176905068884
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress: []
+        m_OwnedAddresses: []
+    - rid: 1593550176905068892
+      type: {class: AddressablesProvider, ns: UnityEngine.Localization.Addressables, asm: Unity.Localization}
+      data:
+        m_Tables: []

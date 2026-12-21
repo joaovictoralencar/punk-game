@@ -13,16 +13,16 @@ components and adapters.
 
 ## System implementation
 
-Use `RegisteredBootstrapServiceBehaviour<T>` for a service in a scope's ordered list,
-`RegisteredServiceBehaviour<T>` for a service created later, or `BootstrapSystemBehaviour` for a
-system that publishes no service. The registered bases own contract registration and cleanup:
+Use `BootstrapServiceBehaviour<T>` for a service in a scope's ordered list,
+`RuntimeServiceBehaviour<T>` for a service created later, or `BootstrapSystemBehaviour` for a
+system that publishes no service. The service bases own contract registration and cleanup:
 
 ```csharp
 using System.Threading;
 using System.Threading.Tasks;
 using HelloDev.Bootstrap;
 
-public sealed class SaveSystem : RegisteredBootstrapServiceBehaviour<ISaveService>, ISaveService
+public sealed class SaveSystem : BootstrapServiceBehaviour<ISaveService>, ISaveService
 {
     protected override ISaveService Service => this;
 
@@ -50,9 +50,9 @@ down completed systems in reverse order.
 - Use `BootstrapSystemBehaviour` for a scene component in the scope's ordered startup list. The
   base stores the injected context and pairs initialization with shutdown; implement only the
   system-specific work.
-- Use `RegisteredBootstrapServiceBehaviour<T>` for a session or scene service in that list. The
+- Use `BootstrapServiceBehaviour<T>` for a session or scene service in that list. The
   base publishes its contract after successful initialization and unregisters it on shutdown.
-- Use `RegisteredServiceBehaviour<T>` for an object created later, such as a spawned player.
+- Use `RuntimeServiceBehaviour<T>` for an object created later, such as a spawned player.
   Its owner supplies the scope context, and the base publishes the contract after initialization
   and removes it when the component is disabled.
 - Implement `IBootstrapSystem` directly for a plain C# system, a non-Unity host, or when the system
@@ -169,8 +169,8 @@ systems, or define game-specific service contracts. Those choices remain with th
 
 - `IBootstrapSystem`: async initialization and shutdown contract.
 - `BootstrapSystemBehaviour`: optional template base for initialization and shutdown.
-- `RegisteredBootstrapServiceBehaviour<T>`: ordered scope service with automatic registration.
-- `RegisteredServiceBehaviour<T>`: template base that registers a contract only after setup succeeds.
+- `BootstrapServiceBehaviour<T>`: ordered scope service with automatic registration.
+- `RuntimeServiceBehaviour<T>`: template base that registers a contract only after setup succeeds.
 - `BootstrapContext`: instance-scoped typed service registration and lookup.
 - `BootstrapScope`: ordered startup orchestration, timeout, progress events, cancellation,
   reverse shutdown, and explicit initialization with a shared context.

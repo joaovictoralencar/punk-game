@@ -42,9 +42,8 @@ namespace HelloDev.Bootstrap
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     IBootstrapSystem system = _systems[i];
-                    if (system == null) throw new InvalidOperationException($"Bootstrap system at index {i} is null.");
 
-                    current = system;
+                    current = system ?? throw new InvalidOperationException($"Bootstrap system at index {i} is null.");
                     Notify(SystemStarted, system);
                     using (var systemLifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
                     {

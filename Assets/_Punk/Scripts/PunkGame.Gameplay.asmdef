@@ -5,7 +5,12 @@
         "PunkGame.Core",
         "Unity.Cinemachine",
         "Unity.InputSystem",
-        "PunkGame.UI"
+        "PunkGame.UI",
+        "HelloDev.Bootstrap",
+        "HelloDev.Bootstrap.Core",
+        "Unity.Addressables",
+        "HelloDev.Loader",
+        "UniTask"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
