@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb6db97c01ef08d4caa3500ea6b78d8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.LoadingScreen
-  _camera: {fileID: 5800742742030226841}
+  _fallbackCamera: {fileID: 5800742742030226841}
 --- !u!222 &458922336427840387
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@
         "PunkGame.Core",
         "Unity.Cinemachine",
         "Unity.InputSystem",
+        "Unity.AI.Navigation",
         "PunkGame.UI",
         "HelloDev.Bootstrap",
         "HelloDev.Bootstrap.Core",

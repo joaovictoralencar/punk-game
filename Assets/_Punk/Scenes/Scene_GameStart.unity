@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 586911670}
   - component: {fileID: 586911669}
   m_Layer: 0
-  m_Name: EssentialBootstrapScope
+  m_Name: AppRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -151,6 +151,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1901844701}
+  - {fileID: 2000000002}
+  - {fileID: 1689998851}
+  - {fileID: 1270567662}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &586911669
@@ -180,8 +183,9 @@ MonoBehaviour:
   _startAutomatically: 1
   _systems:
   - {fileID: 1901844703}
+  - {fileID: 2000000003}
   - {fileID: 1689998853}
-  _systemTimeoutSeconds: 15
+  _systemTimeoutSeconds: 60
 --- !u!1 &1270567661
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,7 +216,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 586911668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1270567663
 MonoBehaviour:
@@ -326,7 +330,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 586911668}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1689998853
 MonoBehaviour:
@@ -340,22 +344,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c21cdb9f2fb433249972dba8b58c152b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.AppStartSystem
-  _essentialScenes:
-  - m_AssetGUID: 0f15dc77bc517114ea7f3e208f35e0e1
+  _essentialScene:
+    m_AssetGUID: 0f15dc77bc517114ea7f3e208f35e0e1
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
-    m_EditorAssetChanged: 1
-  - m_AssetGUID: 1e4132fe062016842bb381bae21d641c
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_SubObjectGUID: 
-    m_EditorAssetChanged: 1
-  - m_AssetGUID: ebc38908ddd10934c8e58c01c13304d0
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_SubObjectGUID: 
-    m_EditorAssetChanged: 1
+    m_EditorAssetChanged: 0
 --- !u!1 &1901844700
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,11 +415,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.SceneLoaderServiceBinding
   _sceneLoader: {fileID: 1901844702}
+--- !u!1 &2000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000000002}
+  - component: {fileID: 2000000003}
+  m_Layer: 0
+  m_Name: LoadingScreenService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 586911668}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a3a8e4c5843d2b4985d656a448a1020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.LoadingScreenService
+  _loadingScreenPrefab:
+    m_AssetGUID: 69ca0c81b15cc374e8163e2323e157e2
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  _minDisplaySeconds: 0.25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1689998851}
-  - {fileID: 1270567662}
   - {fileID: 1515505108}
   - {fileID: 586911668}

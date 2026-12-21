@@ -1,5 +1,6 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PunkGame.Bootstrap;
 using PunkGame.Characters;
 using PunkGame.Combat;
 using PunkGame.Core.Combat;
@@ -32,6 +33,15 @@ namespace PunkGame.Player
         [FoldoutGroup("Hit Response")]
         [SerializeField, MinValue(0f)]
         private float _heavyCameraShakeStrength = 0.5f;
+
+        private ICameraShakeService _cameraShakeService;
+        private bool _warnedMissingCameraShake;
+
+        public void Configure(ICameraShakeService cameraShakeService)
+        {
+            _cameraShakeService = cameraShakeService;
+            _warnedMissingCameraShake = false;
+        }
 
         private void Reset()
         {
@@ -96,7 +106,17 @@ namespace PunkGame.Player
                 if (targetAnimations != null) targetAnimations.FreezeFor(hitStopDuration);
             }
 
-            CameraShakeService.RequestShake(cameraShakeStrength, damageInfo.HitPoint);
+            if (_cameraShakeService != null)
+            {
+                _cameraShakeService.RequestShake(cameraShakeStrength, damageInfo.HitPoint);
+            }
+            else if (!_warnedMissingCameraShake)
+            {
+                Debug.LogWarning(
+                    $"[{nameof(PlayerHitResponse)}] ICameraShakeService is not configured. Call Configure(...) when spawning the player.",
+                    this);
+                _warnedMissingCameraShake = true;
+            }
         }
     }
 }
