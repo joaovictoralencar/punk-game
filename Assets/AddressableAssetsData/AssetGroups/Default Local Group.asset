@@ -39,6 +39,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: dc524b9913ac5e1419afd679f6bab623
+    m_Address: Assets/_Punk/Prefabs/pfb_Player.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ebc38908ddd10934c8e58c01c13304d0
     m_Address: Assets/_Punk/Scenes/Scene_UI_Game.unity
     m_ReadOnly: 0
