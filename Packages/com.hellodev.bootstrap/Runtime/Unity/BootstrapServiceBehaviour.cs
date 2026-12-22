@@ -19,7 +19,7 @@ namespace HelloDev.Bootstrap
             await InitializeServiceAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
 
-            Context.Register<TContract>(Service);
+            Context.Register(Service);
             _registered = true;
             OnRegistered();
         }
@@ -38,7 +38,7 @@ namespace HelloDev.Bootstrap
                 if (_registered)
                 {
                     _registered = false;
-                    Context?.Unregister<TContract>(Service);
+                    Context?.Unregister(Service);
                     OnUnregistered();
                 }
             }

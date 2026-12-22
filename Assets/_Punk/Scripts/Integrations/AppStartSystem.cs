@@ -50,8 +50,8 @@ namespace PunkGame
                 await _sceneLoader.LoadSceneAsync(
                     _essentialScene,
                     LoadSceneMode.Additive,
-                    showLoadingScreen: false,
-                    unloadAll: false,
+                    showLoadingScreen: true,
+                    unloadAll: true,
                     useMinLoadingTime: false,
                     token: cancellationToken);
 

@@ -150,6 +150,10 @@ PrefabInstance:
       value: pfb_UI_LoadingScreen
       objectReference: {fileID: 0}
     - target: {fileID: 4233905650456076377, guid: 935485015bcab124b9324dda653739f4, type: 3}
+      propertyPath: m_SortingOrder
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4233905650456076377, guid: 935485015bcab124b9324dda653739f4, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
@@ -276,6 +280,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.LoadingScreen
   _fallbackCamera: {fileID: 5800742742030226841}
+  _progressSlider: {fileID: 0}
+  _progressFillImage: {fileID: 0}
+  _statusText: {fileID: 0}
+  _onProgressChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _smoothSpeed: 5
 --- !u!222 &458922336427840387
 CanvasRenderer:
   m_ObjectHideFlags: 0

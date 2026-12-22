@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 2000000011}
   - component: {fileID: 2000000012}
   m_Layer: 0
-  m_Name: PlayerSpawner
+  m_Name: PlayerSpawnerService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -251,7 +251,7 @@ GameObject:
   - component: {fileID: 2000000021}
   - component: {fileID: 2000000022}
   m_Layer: 0
-  m_Name: WorldLoader
+  m_Name: LevelManagerService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -386,7 +386,7 @@ GameObject:
   - component: {fileID: 1987654321012345679}
   - component: {fileID: 1987654321012345680}
   m_Layer: 0
-  m_Name: EnemySpawnManager
+  m_Name: EnemySpawnService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

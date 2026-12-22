@@ -311,7 +311,7 @@ GameObject:
   - component: {fileID: 1689998851}
   - component: {fileID: 1689998853}
   m_Layer: 0
-  m_Name: AppStart
+  m_Name: AppStartSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
