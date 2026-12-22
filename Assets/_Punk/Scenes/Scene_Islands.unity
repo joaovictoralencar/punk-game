@@ -441715,7 +441715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c28c54ee8ddd934aa1e9497d56ce6ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HelloDev.Bootstrap::HelloDev.Bootstrap.BootstrapScope
-  _startAutomatically: 0
+  _startAutomatically: 1
   _systems:
   - {fileID: 2000000053}
   _systemTimeoutSeconds: 15

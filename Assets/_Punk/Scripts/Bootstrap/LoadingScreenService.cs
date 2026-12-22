@@ -33,7 +33,7 @@ namespace PunkGame.Bootstrap
         public bool IsVisible => _instance != null && _instance.activeSelf;
         public float Progress => _progress;
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
             if (_loadingScreenPrefab == null || !_loadingScreenPrefab.RuntimeKeyIsValid())
             {
@@ -42,7 +42,7 @@ namespace PunkGame.Bootstrap
             }
 
             _sceneLoader = Context.Get<ISceneLoader>();
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void ShutdownService()

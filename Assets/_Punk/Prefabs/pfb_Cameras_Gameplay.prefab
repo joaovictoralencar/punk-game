@@ -216,6 +216,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3dd9476a5f345046a072728d27bc080, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.GameplayCameraService
+  _gameplayCamera: {fileID: 3542734541255928822}
+  _camera: {fileID: 9207518973238761753}
 --- !u!1 &6558716341676344629
 GameObject:
   m_ObjectHideFlags: 0

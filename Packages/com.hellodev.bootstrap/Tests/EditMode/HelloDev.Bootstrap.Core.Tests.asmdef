@@ -1,23 +1,26 @@
 {
-  "name": "HelloDev.Bootstrap.Core.Tests",
-  "rootNamespace": "HelloDev.Bootstrap.Tests",
-  "references": [
-    "HelloDev.Bootstrap.Core"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": false,
-  "precompiledReferences": [],
-  "autoReferenced": false,
-  "defineConstraints": [
-    "UNITY_INCLUDE_TESTS"
-  ],
-  "versionDefines": [],
-  "noEngineReferences": true,
-  "optionalUnityReferences": [
-    "TestAssemblies"
-  ]
+    "name": "HelloDev.Bootstrap.Core.Tests",
+    "rootNamespace": "HelloDev.Bootstrap.Tests",
+    "references": [
+        "HelloDev.Bootstrap.Core",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "UniTask"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

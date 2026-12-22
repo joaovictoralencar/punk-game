@@ -1,6 +1,6 @@
 using System;
 using System.Threading;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Loader;
 using UnityEngine;
@@ -13,12 +13,12 @@ namespace PunkGame
 
         protected override ISceneLoader Service => _sceneLoader;
 
-        protected override Task InitializeServiceAsync(CancellationToken token)
+        protected override UniTask InitializeServiceAsync(CancellationToken token)
         {
             if (_sceneLoader == null)
                 throw new InvalidOperationException("Assign the HelloDev SceneLoader.");
 
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
     }
 }

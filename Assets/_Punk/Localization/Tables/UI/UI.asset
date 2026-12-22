@@ -16,7 +16,7 @@ MonoBehaviour:
   m_Tables:
   - {fileID: 11400000, guid: fc96e51b7fab28647a20288a89dd15f2, type: 2}
   - {fileID: 11400000, guid: 5a799de3ab52b8e47adb7f46ff43828b, type: 2}
-  m_ProviderId: UnityEngine.Localization.Addressables.AddressablesProvider
+  m_ProviderId: Unity.Localization.Providers.ReferencedAssetProvider
   m_Extensions: []
   references:
     version: 2

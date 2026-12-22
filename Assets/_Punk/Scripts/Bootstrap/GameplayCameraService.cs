@@ -1,6 +1,6 @@
 using System;
 using System.Threading;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -11,40 +11,41 @@ namespace PunkGame.Bootstrap
     [DisallowMultipleComponent]
     public sealed class GameplayCameraService : BootstrapServiceBehaviour<IGameplayCameraService>, IGameplayCameraService
     {
-        private CinemachineCamera _camera;
+        [SerializeField] private CinemachineCamera _gameplayCamera;
+        [SerializeField] private Camera _camera;
 
         protected override IGameplayCameraService Service => this;
+        public CinemachineCamera GameplayCamera => _gameplayCamera;
+        public Camera Camera => _camera;
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
-            _camera = Context.Get<GameplayContextService>().GameplayCamera;
-            if (_camera == null)
+            if (_gameplayCamera == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(GameplayCameraService)}] Assign the CinemachineCamera on GameplayContextService.");
+                throw new InvalidOperationException($"[{nameof(GameplayCameraService)}] Assign the CinemachineCamera on GameplayContextService.");
             }
 
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         public void Follow(Transform target, bool snapImmediately = true)
         {
-            if (_camera == null) return;
+            if (_gameplayCamera == null) return;
 
-            _camera.Follow = target;
+            _gameplayCamera.Follow = target;
             // Skips damping on the next update so the camera does not pan across the map.
-            if (snapImmediately) _camera.PreviousStateIsValid = false;
+            if (snapImmediately) _gameplayCamera.PreviousStateIsValid = false;
         }
 
         public void ClearTarget()
         {
-            if (_camera != null) _camera.Follow = null;
+            if (_gameplayCamera != null) _gameplayCamera.Follow = null;
         }
 
         protected override void ShutdownService()
         {
             ClearTarget();
-            _camera = null;
+            _gameplayCamera = null;
         }
     }
 }

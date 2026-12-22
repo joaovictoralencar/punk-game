@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Loader;
@@ -23,7 +22,6 @@ namespace PunkGame.Bootstrap
     [DisallowMultipleComponent]
     public sealed class LevelManagerSystem : BootstrapServiceBehaviour<ILevelManager>, ILevelManager
     {
-        [FormerlySerializedAs("_islandsScene")]
         [SerializeField] private AssetReference _firstLevel;
         [SerializeField] private AssetReference _uiScene;
 
@@ -31,39 +29,37 @@ namespace PunkGame.Bootstrap
         private ILoadingScreenService _loadingScreen;
         private IPlayerSpawner _playerSpawner;
         private IEnemySpawnService _enemies;
-        private GameplayContextService _gameplayContext;
         private IGameplayCameraService _camera;
         private ICameraShakeService _cameraShake;
 
-        private Scene _levelSceneHandle;
-        private Scene _uiSceneHandle;
-        private BootstrapScope _levelScope;
-        private BootstrapScope _uiScope;
         private GameObject _player;
+        private Scene _uiSceneHandle;
+        private Scene _currentLevel;
 
         protected override ILevelManager Service => this;
 
         public bool IsLoading { get; private set; }
 
-        protected override async Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override async UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
             ValidateReference(_firstLevel, nameof(_firstLevel));
             ValidateReference(_uiScene, nameof(_uiScene));
 
-            _sceneLoader = Context.Get<ISceneLoader>();
-            _playerSpawner = Context.Get<IPlayerSpawner>();
-            _enemies = Context.Get<IEnemySpawnService>();
-            _gameplayContext = Context.Get<GameplayContextService>();
-            _camera = Context.Get<IGameplayCameraService>();
-            _cameraShake = Context.Get<ICameraShakeService>();
+            _sceneLoader = await Context.WaitForAsync<ISceneLoader>(cancellationToken);
+            _playerSpawner = await Context.WaitForAsync<IPlayerSpawner>(cancellationToken);
+            _enemies = await Context.WaitForAsync<IEnemySpawnService>(cancellationToken);
+            _camera = await Context.WaitForAsync<IGameplayCameraService>(cancellationToken);
+            _cameraShake = await Context.WaitForAsync<ICameraShakeService>(cancellationToken);
             Context.TryGet(out _loadingScreen);
 
             IsLoading = true;
             try
             {
                 _loadingScreen?.ReportProgress(0.3f, "Loading interface...");
-                (_uiSceneHandle, _uiScope) = await LoadSceneWithScopeAsync(_uiScene, false, cancellationToken);
-                Context.Get<IUIContext>().SetOutputCamera(_gameplayContext.OutputCamera);
+                _uiSceneHandle = await LoadSceneAsync(_uiScene, cancellationToken);
+
+                IUIContext uiContext = await Context.WaitForAsync<IUIContext>(cancellationToken);
+                uiContext.SetOutputCamera(_camera.Camera);
 
                 // AppStartSystem owns the loading screen during the first load.
                 await EnterLevelAsync(_firstLevel, cancellationToken);
@@ -102,14 +98,15 @@ namespace PunkGame.Bootstrap
             }
         }
 
-        private async Task EnterLevelAsync(AssetReference level, CancellationToken cancellationToken)
+        private async UniTask EnterLevelAsync(AssetReference level, CancellationToken cancellationToken)
         {
             _loadingScreen?.ReportProgress(0.5f, "Loading world...");
-            (_levelSceneHandle, _levelScope) = await LoadSceneWithScopeAsync(level, true, cancellationToken);
-            IWorldReadinessService world = Context.Get<IWorldReadinessService>();
+            _currentLevel = await LoadSceneAsync(level, cancellationToken);
+
+            IWorldReadinessService world = await Context.WaitForAsync<IWorldReadinessService>(cancellationToken);
 
             _loadingScreen?.ReportProgress(0.7f, "Spawning player...");
-            await PlacePlayerAsync(world.PlayerSpawnPoint);
+            await PlacePlayerAsync(world.PlayerSpawnPoint, cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
 
             _loadingScreen?.ReportProgress(0.85f, "Spawning enemies...");
@@ -120,20 +117,17 @@ namespace PunkGame.Bootstrap
         {
             _camera.ClearTarget();
             _enemies.DespawnAllEnemies();
-            _gameplayContext.SetActivePlayer(null);
+
             // Deactivated so it does not fall while there is no ground.
             if (_player != null) _player.SetActive(false);
 
-            if (_levelScope != null) _levelScope.gameObject.SetActive(false);
-            _levelScope = null;
-
-            Scene level = _levelSceneHandle;
-            _levelSceneHandle = default;
+            Scene level = _currentLevel;
+            _currentLevel = default;
             if (level.IsValid() && level.isLoaded)
                 await _sceneLoader.UnloadSceneAsync(level, showLoadingScreen: false, token: CancellationToken.None);
         }
 
-        private async UniTask PlacePlayerAsync(Transform spawn)
+        private async UniTask PlacePlayerAsync(Transform spawn, CancellationToken cancellationToken)
         {
             _player = await _playerSpawner.SpawnPlayer(spawn.position, spawn.rotation);
 
@@ -142,15 +136,17 @@ namespace PunkGame.Bootstrap
             _player.SetActive(true);
             Physics.SyncTransforms();
 
-            _gameplayContext.SetActivePlayer(_player.transform);
             if (_player.TryGetComponent(out PlayerController controller))
-                controller.SetCameraTransform(_gameplayContext.OutputCamera.transform);
+                controller.SetCameraTransform(_camera.GameplayCamera.transform);
             if (_player.TryGetComponent(out PlayerHitResponse hitResponse))
                 hitResponse.Configure(_cameraShake);
             if (_player.TryGetComponent(out PlayerDeath death))
                 death.SetRespawnPose(spawn.position, spawn.rotation);
             if (_player.TryGetComponent(out Health health))
-                Context.Get<IUIContext>().BindPlayer(health);
+            {
+                IUIContext uiContext = await Context.WaitForAsync<IUIContext>(cancellationToken);
+                uiContext.BindPlayer(health);
+            }
 
             _camera.Follow(_player.transform);
         }
@@ -174,49 +170,15 @@ namespace PunkGame.Bootstrap
             }
         }
 
-        private async Task<(Scene scene, BootstrapScope scope)> LoadSceneWithScopeAsync(
-            AssetReference reference,
-            bool makeActive,
-            CancellationToken cancellationToken)
+        private UniTask<Scene> LoadSceneAsync(AssetReference reference, CancellationToken cancellationToken)
         {
-            HashSet<Scene> previousScenes = SceneScopeLocator.CaptureLoadedScenes();
-
-            await _sceneLoader.LoadSceneAsync(
+            return _sceneLoader.LoadSceneAsync(
                 reference,
                 LoadSceneMode.Additive,
                 showLoadingScreen: false,
                 unloadAll: false,
                 useMinLoadingTime: false,
                 token: cancellationToken);
-
-            Scene scene = SceneScopeLocator.FindNewlyLoadedScene(previousScenes);
-            if (!scene.IsValid() || !scene.isLoaded)
-            {
-                throw new InvalidOperationException(
-                    $"[{nameof(LevelManagerSystem)}] Failed to locate loaded scene for '{reference.RuntimeKey}'.");
-            }
-
-            if (makeActive) SceneManager.SetActiveScene(scene);
-
-            BootstrapScope scope = SceneScopeLocator.FindScopeInScene(scene);
-            try
-            {
-                if (scope == null)
-                {
-                    throw new InvalidOperationException(
-                        $"[{nameof(LevelManagerSystem)}] Scene '{scene.name}' has no BootstrapScope.");
-                }
-
-                await scope.InitializeAsync(Context, cancellationToken);
-            }
-            catch
-            {
-                if (scope != null) scope.gameObject.SetActive(false);
-                await _sceneLoader.UnloadSceneAsync(scene, showLoadingScreen: false, token: CancellationToken.None);
-                throw;
-            }
-
-            return (scene, scope);
         }
 
         protected override void ShutdownService()
@@ -228,18 +190,12 @@ namespace PunkGame.Bootstrap
         {
             _camera?.ClearTarget();
             _enemies?.DespawnAllEnemies();
-            _gameplayContext?.SetActivePlayer(null);
             _playerSpawner?.DespawnPlayer();
             _player = null;
 
-            if (_uiScope != null) _uiScope.gameObject.SetActive(false);
-            if (_levelScope != null) _levelScope.gameObject.SetActive(false);
-            _uiScope = null;
-            _levelScope = null;
-
-            UnloadAsync(_sceneLoader, _uiSceneHandle, _levelSceneHandle).Forget();
+            UnloadAsync(_sceneLoader, _uiSceneHandle, _currentLevel).Forget();
             _uiSceneHandle = default;
-            _levelSceneHandle = default;
+            _currentLevel = default;
         }
 
         private static async UniTaskVoid UnloadAsync(ISceneLoader loader, Scene ui, Scene level)
@@ -256,8 +212,7 @@ namespace PunkGame.Bootstrap
         {
             if (reference == null || !reference.RuntimeKeyIsValid())
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(LevelManagerSystem)}] Assign a valid Addressable scene reference for '{fieldName}'.");
+                throw new InvalidOperationException($"[{nameof(LevelManagerSystem)}] Assign a valid Addressable scene reference for '{fieldName}'.");
             }
         }
     }

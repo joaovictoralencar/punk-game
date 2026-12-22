@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using PunkGame.Core.Combat;
 using Unity.AI.Navigation;
@@ -38,7 +39,7 @@ namespace PunkGame.Bootstrap
         public IReadOnlyList<Health> PlacedEnemies => _placedEnemies;
         public bool IsNavMeshReady => _isNavMeshReady;
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
             if (_playerSpawnPoint == null)
             {
@@ -66,7 +67,7 @@ namespace PunkGame.Bootstrap
             }
 
             _isNavMeshReady = true;
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void ShutdownService()

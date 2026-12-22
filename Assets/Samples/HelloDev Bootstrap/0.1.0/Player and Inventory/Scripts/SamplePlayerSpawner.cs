@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Logging;
 using UnityEngine;
@@ -16,7 +17,7 @@ namespace HelloDev.Bootstrap.Samples.PlayerInventory
         [SerializeField] private Transform _spawnPoint;
         private SamplePlayer _player;
 
-        protected override async Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             if (_playerPrefab == null) throw new InvalidOperationException("Assign the SamplePlayer prefab.");
             if (_spawnDelaySeconds > 0f)

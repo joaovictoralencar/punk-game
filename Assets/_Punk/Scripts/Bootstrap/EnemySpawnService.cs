@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using PunkGame.Core.Combat;
 using Sirenix.OdinInspector;
@@ -36,7 +37,6 @@ namespace PunkGame.Bootstrap
         private readonly HashSet<Health> _aliveEnemies = new HashSet<Health>();
         private readonly HashSet<Health> _runtimeSpawnedEnemies = new HashSet<Health>();
         private readonly Dictionary<Health, Action> _deathHandlers = new Dictionary<Health, Action>();
-        private GameplayContextService _gameplayContext;
 
         protected override IEnemySpawnService Service => this;
 
@@ -46,15 +46,8 @@ namespace PunkGame.Bootstrap
         public event Action<Health> EnemyRegistered;
         public event Action<Health> EnemyUnregistered;
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
-            _gameplayContext = Context.Get<GameplayContextService>();
-            if (_gameplayContext == null || _gameplayContext.OutputCamera == null)
-            {
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemySpawnService)}] A valid IGameplayContext with an OutputCamera is required.");
-            }
-
             NavMesh.avoidancePredictionTime = 0.5f;
 
             for (int i = 0; i < _placedEnemies.Count; i++)
@@ -68,7 +61,7 @@ namespace PunkGame.Bootstrap
                 SpawnEnemiesInRange(_spawnCount);
             }
 
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void ShutdownService()
@@ -87,28 +80,24 @@ namespace PunkGame.Bootstrap
             }
 
             _runtimeSpawnedEnemies.Clear();
-            _gameplayContext = null;
         }
 
         public Health SpawnEnemy(GameObject prefab, Vector3 position, Quaternion rotation)
         {
             if (prefab == null) throw new ArgumentNullException(nameof(prefab));
-            EnsureInitialized();
 
             GameObject instance = Instantiate(prefab, position, rotation, transform);
             Health enemy = instance.GetComponent<Health>();
             if (enemy == null || enemy.Team != Team.Enemy)
             {
                 Destroy(instance);
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemySpawnService)}] Spawned prefab '{prefab.name}' must have an enemy Health component on its root.");
+                throw new InvalidOperationException($"[{nameof(EnemySpawnService)}] Spawned prefab '{prefab.name}' must have an enemy Health component on its root.");
             }
 
             if (!RegisterEnemy(enemy))
             {
                 Destroy(instance);
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemySpawnService)}] Failed to register spawned enemy '{instance.name}'.");
+                throw new InvalidOperationException($"[{nameof(EnemySpawnService)}] Failed to register spawned enemy '{instance.name}'.");
             }
 
             _runtimeSpawnedEnemies.Add(enemy);
@@ -120,22 +109,22 @@ namespace PunkGame.Bootstrap
         public int SpawnEnemiesInRange(int count, Vector3 center)
         {
             if (count < 0) throw new ArgumentOutOfRangeException(nameof(count));
+            
             if (count == 0) return 0;
+            
             if (_enemyPrefab == null)
                 throw new InvalidOperationException($"[{nameof(EnemySpawnService)}] Assign an enemy prefab.");
             if (_spawnRadius < 0f)
                 throw new InvalidOperationException($"[{nameof(EnemySpawnService)}] Spawn radius cannot be negative.");
             if (_navMeshSampleDistance <= 0f)
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemySpawnService)}] NavMesh sample distance must be greater than zero.");
+                throw new InvalidOperationException($"[{nameof(EnemySpawnService)}] NavMesh sample distance must be greater than zero.");
+            
             if (!Application.isPlaying)
             {
                 Debug.LogWarning($"[{nameof(EnemySpawnService)}] Enemies can only be spawned in Play Mode.", this);
                 return 0;
             }
-
-            EnsureInitialized();
-
+            
             int spawnedCount = 0;
             for (int i = 0; i < count; i++)
             {
@@ -191,7 +180,6 @@ namespace PunkGame.Bootstrap
         public bool RegisterEnemy(Health enemy)
         {
             if (enemy == null) return false;
-            EnsureInitialized();
 
             if (enemy.Team != Team.Enemy)
             {
@@ -227,16 +215,7 @@ namespace PunkGame.Bootstrap
             _deathHandlers.Remove(enemy);
             EnemyUnregistered?.Invoke(enemy);
         }
-
-        private void EnsureInitialized()
-        {
-            if (_gameplayContext == null || _gameplayContext.OutputCamera == null)
-            {
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemySpawnService)}] Service is not initialized with a valid IGameplayContext.");
-            }
-        }
-
+        
         private bool TryGetSpawnPosition(out Vector3 position)
         {
             float radius = Mathf.Max(0f, _spawnRadius);

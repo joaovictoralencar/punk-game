@@ -39,6 +39,14 @@ MonoBehaviour:
       isAsset: 1
       _id: 1027708770
     - globalId:
+        globalObjectIdString: GlobalObjectId_V1-1-0f15dc77bc517114ea7f3e208f35e0e1-102900000-0
+      _typeString: UnityEditor.SceneAsset, UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      _obj: {fileID: 102900000, guid: 0f15dc77bc517114ea7f3e208f35e0e1, type: 3}
+      isSceneGameObject: 0
+      isFolder: 0
+      isAsset: 1
+      _id: 1056430490
+    - globalId:
         globalObjectIdString: GlobalObjectId_V1-1-3e298bcd279f34643891066133cc250a-924322122637260905-0
       _typeString: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       _obj: {fileID: 924322122637260905, guid: 3e298bcd279f34643891066133cc250a, type: 3}

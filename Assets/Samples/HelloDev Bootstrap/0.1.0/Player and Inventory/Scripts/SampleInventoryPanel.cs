@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Logging;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace HelloDev.Bootstrap.Samples.PlayerInventory
     {
         private IExamplePlayer _player;
 
-        protected override Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected override UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             _player = Context.Get<IExamplePlayer>();
             _player.HealthChanged += Refresh;
@@ -20,7 +21,7 @@ namespace HelloDev.Bootstrap.Samples.PlayerInventory
             Refresh(_player.Health);
             Logger.LogVerbose("Bootstrap.UI",
                 $"Inventory panel initialized | player={_player.Id}.", this);
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void OnShutdown()

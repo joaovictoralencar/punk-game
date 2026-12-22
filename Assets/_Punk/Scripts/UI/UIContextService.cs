@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using PunkGame.Core.Combat;
 using UnityEngine;
@@ -40,7 +41,7 @@ namespace PunkGame.UI
             if (_playerHealthBar != null) _playerHealthBar.Bind(player);
         }
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
             if (_screenSpaceRoot == null)
             {
@@ -48,7 +49,7 @@ namespace PunkGame.UI
                     $"[{nameof(UIContextService)}] Assign a valid ScreenSpaceRoot RectTransform in the UI scene.");
             }
 
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void ShutdownService()

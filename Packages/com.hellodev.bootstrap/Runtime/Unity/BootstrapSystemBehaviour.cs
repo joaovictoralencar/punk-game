@@ -1,18 +1,15 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace HelloDev.Bootstrap
 {
-    /// <summary>
-    /// Optional template for Unity systems: the scope owns when initialization and
-    /// shutdown run; subclasses implement only their system-specific work.
-    /// </summary>
     public abstract class BootstrapSystemBehaviour : MonoBehaviour, IBootstrapSystem
     {
         protected BootstrapContext Context { get; private set; }
 
-        public async Task InitializeAsync(BootstrapContext context, CancellationToken cancellationToken)
+        public async UniTask InitializeAsync(BootstrapContext context, CancellationToken cancellationToken)
         {
             Context = context;
             try
@@ -21,7 +18,11 @@ namespace HelloDev.Bootstrap
             }
             catch
             {
-                try { OnShutdown(); }
+                try
+                {
+                    Context?.ClearWaiters();
+                    OnShutdown();
+                }
                 finally { Context = null; }
                 throw;
             }
@@ -29,11 +30,15 @@ namespace HelloDev.Bootstrap
 
         public void Shutdown()
         {
-            try { OnShutdown(); }
+            try
+            {
+                Context?.ClearWaiters();
+                OnShutdown();
+            }
             finally { Context = null; }
         }
 
-        protected abstract Task OnInitializeAsync(CancellationToken cancellationToken);
+        protected abstract UniTask OnInitializeAsync(CancellationToken cancellationToken);
         protected virtual void OnShutdown() { }
     }
 }

@@ -344,12 +344,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c21cdb9f2fb433249972dba8b58c152b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.AppStartSystem
-  _essentialScene:
+  _firstScene:
     m_AssetGUID: 0f15dc77bc517114ea7f3e208f35e0e1
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
-    m_EditorAssetChanged: 0
+    m_EditorAssetChanged: 1
 --- !u!1 &1901844700
 GameObject:
   m_ObjectHideFlags: 0

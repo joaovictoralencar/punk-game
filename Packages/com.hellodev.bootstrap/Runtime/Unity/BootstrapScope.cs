@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Logger = HelloDev.Logging.Logger;
 
@@ -15,8 +15,7 @@ namespace HelloDev.Bootstrap
     {
         private const string LogSystemId = "Bootstrap";
 
-        [SerializeField, Tooltip("Disable for additive scenes initialized with an existing context.")]
-        private bool _startAutomatically = true;
+        [SerializeField] private bool _startAutomatically = true;
 
         [SerializeField] private List<MonoBehaviour> _systems = new List<MonoBehaviour>();
         [SerializeField, Min(0f)] private float _systemTimeoutSeconds = 15f;
@@ -38,20 +37,18 @@ namespace HelloDev.Bootstrap
         public event Action<IBootstrapSystem, Exception> SystemFailed;
         public event Action Ready;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetGlobalContext() => BootstrapContext.ResetGlobal();
+
         private void OnEnable()
         {
             _enabledLifetime = new CancellationTokenSource();
             LogLifecycle(_startAutomatically ? "Enabled; starting automatically." : "Enabled; waiting for an explicit context.");
             if (_startAutomatically)
-                _ = StartAutomaticallyAsync();
+                StartAutomaticallyAsync().Forget();
         }
 
-        /// <summary>
-        /// Initializes this scope with an explicit context. Use this for a separately loaded
-        /// scene that participates in an existing session. The scope owns only its listed systems;
-        /// it never owns or clears the supplied context.
-        /// </summary>
-        public Task InitializeAsync(BootstrapContext context, CancellationToken cancellationToken = default)
+        public UniTask InitializeAsync(BootstrapContext context, CancellationToken cancellationToken = default)
         {
             if (context == null) throw new ArgumentNullException(nameof(context));
             if (!isActiveAndEnabled || _enabledLifetime == null)
@@ -78,11 +75,11 @@ namespace HelloDev.Bootstrap
             return InitializeRunnerAsync(runner, lifetime);
         }
 
-        private async Task StartAutomaticallyAsync()
+        private async UniTaskVoid StartAutomaticallyAsync()
         {
             try
             {
-                await InitializeAsync(new BootstrapContext(), LifetimeToken);
+                await InitializeAsync(BootstrapContext.Global, LifetimeToken);
             }
             catch (OperationCanceledException) when (_enabledLifetime == null || _enabledLifetime.IsCancellationRequested)
             {
@@ -93,7 +90,7 @@ namespace HelloDev.Bootstrap
             }
         }
 
-        private async Task InitializeRunnerAsync(BootstrapRunner runner, CancellationTokenSource lifetime)
+        private async UniTask InitializeRunnerAsync(BootstrapRunner runner, CancellationTokenSource lifetime)
         {
             try
             {

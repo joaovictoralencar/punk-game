@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 
 namespace HelloDev.Bootstrap.Tests
@@ -9,7 +10,7 @@ namespace HelloDev.Bootstrap.Tests
     public sealed class BootstrapRunnerTests
     {
         [Test]
-        public async Task InitializesInListOrder_AndShutsDownInReverseOrder()
+        public async UniTask InitializesInListOrder_AndShutsDownInReverseOrder()
         {
             var order = new List<string>();
             var runner = new BootstrapRunner(new IBootstrapSystem[]
@@ -45,7 +46,7 @@ namespace HelloDev.Bootstrap.Tests
         }
 
         [Test]
-        public async Task Timeout_CancelsSystemAndRollsBack()
+        public async UniTask Timeout_CancelsSystemAndRollsBack()
         {
             var order = new List<string>();
             var slow = new FakeSystem("slow", order, waitForCancellation: true);
@@ -79,7 +80,7 @@ namespace HelloDev.Bootstrap.Tests
                 _waitForCancellation = waitForCancellation;
             }
 
-            public async Task InitializeAsync(BootstrapContext context, CancellationToken cancellationToken)
+            public async UniTask InitializeAsync(BootstrapContext context, CancellationToken cancellationToken)
             {
                 _order.Add("init-" + _name);
                 if (_waitForCancellation)

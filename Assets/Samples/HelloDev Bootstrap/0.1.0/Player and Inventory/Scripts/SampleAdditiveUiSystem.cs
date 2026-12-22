@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Logging;
 using UnityEngine;
@@ -17,7 +18,7 @@ namespace HelloDev.Bootstrap.Samples.PlayerInventory
         private Scene _uiScene;
         private BootstrapScope _uiScope;
 
-        protected override async Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             if (string.IsNullOrWhiteSpace(_uiSceneName))
                 throw new InvalidOperationException("Assign the additive UI scene name.");

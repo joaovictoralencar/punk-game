@@ -13,6 +13,8 @@ namespace PunkGame.Bootstrap
 {
     public interface IGameplayCameraService
     {
+        public CinemachineCamera GameplayCamera { get; }
+        public Camera Camera { get; }
         void Follow(Transform target, bool snapImmediately = true);
         void ClearTarget();
     }
@@ -71,52 +73,5 @@ namespace PunkGame.Bootstrap
         UniTask ShowAsync(CancellationToken cancellationToken = default);
         void ReportProgress(float normalizedProgress, string status = null);
         UniTask HideAsync(CancellationToken cancellationToken = default);
-    }
-
-    /// <summary>
-    /// Stateless helpers for locating loaded additive scenes and their root BootstrapScope.
-    /// </summary>
-    public static class SceneScopeLocator
-    {
-        public static HashSet<Scene> CaptureLoadedScenes()
-        {
-            var scenes = new HashSet<Scene>();
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Scene scene = SceneManager.GetSceneAt(i);
-                if (scene.IsValid() && scene.isLoaded)
-                    scenes.Add(scene);
-            }
-
-            return scenes;
-        }
-
-        public static Scene FindNewlyLoadedScene(HashSet<Scene> previousScenes)
-        {
-            if (previousScenes == null) return default;
-
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Scene scene = SceneManager.GetSceneAt(i);
-                if (scene.IsValid() && scene.isLoaded && !previousScenes.Contains(scene))
-                    return scene;
-            }
-
-            return default;
-        }
-
-        public static BootstrapScope FindScopeInScene(Scene scene)
-        {
-            if (!scene.IsValid() || !scene.isLoaded) return null;
-
-            GameObject[] roots = scene.GetRootGameObjects();
-            for (int i = 0; i < roots.Length; i++)
-            {
-                BootstrapScope scope = roots[i].GetComponentInChildren<BootstrapScope>(true);
-                if (scope != null) return scope;
-            }
-
-            return null;
-        }
     }
 }

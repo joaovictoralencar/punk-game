@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Loader;
@@ -13,25 +11,22 @@ using UnityEngine.SceneManagement;
 namespace PunkGame
 {
     /// <summary>
-    /// Loads Scene_Essential additively (keeping the persistent GameStart app root alive),
-    /// initializes Essential's BootstrapScope with the shared context, and keeps the loading
-    /// screen visible until Essential (and its child world, UI, and spawn systems) completes.
+    /// Loads First Scene additively (keeping the persistent GameStart app root alive)
+    /// and keeps the loading screen visible during startup.
     /// </summary>
     public sealed class AppStartSystem : BootstrapSystemBehaviour
     {
-        [SerializeField] private AssetReference _essentialScene;
+        [SerializeField] private AssetReference _firstScene;
 
         private ISceneLoader _sceneLoader;
         private ILoadingScreenService _loadingScreen;
-        private Scene _essentialSceneHandle;
-        private BootstrapScope _essentialScope;
+        private Scene _firstSceneHandle;
 
-        protected override async Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
-            if (_essentialScene == null || !_essentialScene.RuntimeKeyIsValid())
+            if (_firstScene == null || !_firstScene.RuntimeKeyIsValid())
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(AppStartSystem)}] Assign a valid Addressable reference for Scene_Essential.");
+                throw new InvalidOperationException($"[{nameof(AppStartSystem)}] Assign a valid Addressable reference for First Scene.");
             }
 
             _sceneLoader = Context.Get<ISceneLoader>();
@@ -44,36 +39,15 @@ namespace PunkGame
                     await _loadingScreen.ShowAsync(cancellationToken);
                     _loadingScreen.ReportProgress(0.1f, "Loading session...");
                 }
-
-                HashSet<Scene> previousScenes = SceneScopeLocator.CaptureLoadedScenes();
-
-                await _sceneLoader.LoadSceneAsync(
-                    _essentialScene,
+                
+                _firstSceneHandle = await _sceneLoader.LoadSceneAsync(
+                    _firstScene,
                     LoadSceneMode.Additive,
                     showLoadingScreen: true,
                     unloadAll: true,
                     useMinLoadingTime: false,
                     token: cancellationToken);
 
-                _essentialSceneHandle = SceneScopeLocator.FindNewlyLoadedScene(previousScenes);
-                if (!_essentialSceneHandle.IsValid() || !_essentialSceneHandle.isLoaded)
-                {
-                    throw new InvalidOperationException(
-                        $"[{nameof(AppStartSystem)}] Failed to locate loaded Scene_Essential.");
-                }
-
-                _essentialScope = SceneScopeLocator.FindScopeInScene(_essentialSceneHandle);
-                if (_essentialScope == null)
-                {
-                    throw new InvalidOperationException(
-                        $"[{nameof(AppStartSystem)}] Scene_Essential has no BootstrapScope.");
-                }
-
-                _loadingScreen?.ReportProgress(0.2f, "Starting session...");
-                await _essentialScope.InitializeAsync(Context, cancellationToken);
-
-                // Keep loading screen visible until the full startup chain (including world load,
-                // UI init, enemy spawning, and future level/player spawning) completes.
                 _loadingScreen?.ReportProgress(1f, "Ready");
                 if (_loadingScreen != null)
                 {
@@ -87,26 +61,22 @@ namespace PunkGame
                     await _loadingScreen.HideAsync(CancellationToken.None);
                 }
 
-                CleanupEssential();
+                CleanupScene();
                 throw;
             }
         }
 
         protected override void OnShutdown()
         {
-            CleanupEssential();
+            CleanupScene();
             _sceneLoader = null;
             _loadingScreen = null;
         }
 
-        private void CleanupEssential()
+        private void CleanupScene()
         {
-            if (_essentialScope != null && _essentialScope.gameObject != null)
-                _essentialScope.gameObject.SetActive(false);
-            _essentialScope = null;
-
-            Scene sceneToUnload = _essentialSceneHandle;
-            _essentialSceneHandle = default;
+            Scene sceneToUnload = _firstSceneHandle;
+            _firstSceneHandle = default;
 
             if (_sceneLoader != null && sceneToUnload.IsValid() && sceneToUnload.isLoaded)
             {

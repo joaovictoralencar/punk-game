@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -17,15 +18,14 @@ namespace PunkGame.Bootstrap
         private float _impulseDuration = 0.2f;
 
         private CinemachineImpulseSource _impulseSource;
-        private GameplayContextService _gameplayContext;
+        private IGameplayCameraService _cameraContext;
         private bool _warnedNoCamera;
 
         protected override ICameraShakeService Service => this;
 
-        protected override Task InitializeServiceAsync(CancellationToken cancellationToken)
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
-            _gameplayContext = Context.Get<GameplayContextService>();
-
+            _cameraContext = Context.Get<IGameplayCameraService>();
             _impulseSource = GetComponent<CinemachineImpulseSource>();
             if (_impulseSource == null)
             {
@@ -34,12 +34,12 @@ namespace PunkGame.Bootstrap
 
             ConfigureImpulseSource();
             EnsureCameraListeners();
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void ShutdownService()
         {
-            _gameplayContext = null;
+            _cameraContext = null;
             _warnedNoCamera = false;
         }
 
@@ -63,8 +63,7 @@ namespace PunkGame.Bootstrap
             CinemachineImpulseDefinition definition = _impulseSource.ImpulseDefinition;
             if (definition == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(CameraShakeBootstrapService)}] The CinemachineImpulseSource has no ImpulseDefinition.");
+                throw new InvalidOperationException($"[{nameof(IGameplayCameraService)}] The CinemachineImpulseSource has no ImpulseDefinition.");
             }
 
             definition.ImpulseChannel = ImpulseChannel;
@@ -75,21 +74,20 @@ namespace PunkGame.Bootstrap
 
         private void EnsureCameraListeners()
         {
-            if (_gameplayContext != null && _gameplayContext.GameplayCamera != null)
+            if (_cameraContext != null && _cameraContext.GameplayCamera != null)
             {
-                AttachListener(_gameplayContext.GameplayCamera);
+                AttachListener(_cameraContext.GameplayCamera);
                 _warnedNoCamera = false;
                 return;
             }
 
-            CinemachineVirtualCameraBase[] cameras =
-                FindObjectsByType<CinemachineVirtualCameraBase>(FindObjectsInactive.Include);
+            CinemachineVirtualCameraBase[] cameras = FindObjectsByType<CinemachineVirtualCameraBase>(FindObjectsInactive.Include);
 
             if (cameras.Length == 0)
             {
                 if (!_warnedNoCamera)
                 {
-                    Debug.LogWarning($"[{nameof(CameraShakeBootstrapService)}] No Cinemachine camera found for shake.", this);
+                    Debug.LogWarning($"[{nameof(IGameplayCameraService)}] No Cinemachine camera found for shake.", this);
                     _warnedNoCamera = true;
                 }
 

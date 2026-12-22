@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using PunkGame.Core.Combat;
 using PunkGame.UI;
@@ -18,7 +18,7 @@ namespace PunkGame.Bootstrap
         private IEnemySpawnService _enemySpawnService;
         private IUIContext _uiContext;
 
-        protected override Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected override UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             if (_healthBarPrefab == null)
             {
@@ -39,7 +39,7 @@ namespace PunkGame.Bootstrap
             _enemySpawnService.EnemyUnregistered += HandleEnemyUnregistered;
 
             SynchronizeAliveEnemies();
-            return Task.CompletedTask;
+            return UniTask.CompletedTask;
         }
 
         protected override void OnShutdown()

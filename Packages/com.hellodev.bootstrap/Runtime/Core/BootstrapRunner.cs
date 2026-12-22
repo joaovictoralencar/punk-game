@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 namespace HelloDev.Bootstrap
 {
@@ -21,8 +21,7 @@ namespace HelloDev.Bootstrap
         public event Action<IBootstrapSystem, Exception> SystemFailed;
         public event Action Ready;
 
-        public BootstrapRunner(IReadOnlyList<IBootstrapSystem> systems, BootstrapContext context = null,
-            TimeSpan? systemTimeout = null)
+        public BootstrapRunner(IReadOnlyList<IBootstrapSystem> systems, BootstrapContext context = null, TimeSpan? systemTimeout = null)
         {
             _systems = systems ?? throw new ArgumentNullException(nameof(systems));
             Context = context ?? new BootstrapContext();
@@ -30,7 +29,7 @@ namespace HelloDev.Bootstrap
             if (_systemTimeout < TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(systemTimeout));
         }
 
-        public async Task InitializeAsync(CancellationToken cancellationToken = default)
+        public async UniTask InitializeAsync(CancellationToken cancellationToken = default)
         {
             if (_running) throw new InvalidOperationException("Initialization is already running.");
             if (IsReady) return;
@@ -45,22 +44,27 @@ namespace HelloDev.Bootstrap
 
                     current = system ?? throw new InvalidOperationException($"Bootstrap system at index {i} is null.");
                     Notify(SystemStarted, system);
+
                     using (var systemLifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
                     {
-                        Task initialization = system.InitializeAsync(Context, systemLifetime.Token);
+                        UniTask initialization = system.InitializeAsync(Context, systemLifetime.Token);
                         if (_systemTimeout > TimeSpan.Zero)
                         {
-                            Task timeout = Task.Delay(_systemTimeout, cancellationToken);
-                            Task completed = await Task.WhenAny(initialization, timeout);
-                            if (completed != initialization)
+                            UniTask timeout = UniTask.Delay(_systemTimeout, cancellationToken: cancellationToken);
+                            int completedIndex = await UniTask.WhenAny(initialization, timeout);
+                            if (completedIndex != 0)
                             {
                                 systemLifetime.Cancel();
-                                _ = Observe(initialization);
+                                Observe(initialization).Forget();
                                 cancellationToken.ThrowIfCancellationRequested();
                                 throw new TimeoutException($"{system.GetType().Name} exceeded {_systemTimeout}.");
                             }
                         }
-                        await initialization;
+
+                        else
+                        {
+                            await initialization;
+                        }
                     }
 
                     _initialized.Add(system);
@@ -79,6 +83,7 @@ namespace HelloDev.Bootstrap
                 {
                     if (current != null) Notify(SystemFailed, current, exception);
                 }
+
                 Shutdown();
                 throw;
             }
@@ -95,16 +100,29 @@ namespace HelloDev.Bootstrap
             {
                 IBootstrapSystem system = _initialized[i];
                 Notify(SystemShutdown, system);
-                try { system.Shutdown(); }
-                catch { /* Shutdown continues so every initialized system gets cleanup. */ }
+                try
+                {
+                    system.Shutdown();
+                }
+                catch
+                {
+                    /* Shutdown continues so every initialized system gets cleanup. */
+                }
             }
+
             _initialized.Clear();
         }
 
-        private static async Task Observe(Task task)
+        private static async UniTask Observe(UniTask task)
         {
-            try { await task; }
-            catch { /* Observe late faults after timeout cancellation. */ }
+            try
+            {
+                await task;
+            }
+            catch
+            {
+                /* Observe late faults after timeout cancellation. */
+            }
         }
 
         private static void Notify<T>(Action<T> handlers, T value)
@@ -112,8 +130,14 @@ namespace HelloDev.Bootstrap
             if (handlers == null) return;
             foreach (Action<T> handler in handlers.GetInvocationList())
             {
-                try { handler(value); }
-                catch { /* Observers must not change initialization outcome. */ }
+                try
+                {
+                    handler(value);
+                }
+                catch
+                {
+                    /* Observers must not change initialization outcome. */
+                }
             }
         }
 
@@ -122,8 +146,14 @@ namespace HelloDev.Bootstrap
             if (handlers == null) return;
             foreach (Action handler in handlers.GetInvocationList())
             {
-                try { handler(); }
-                catch { /* Observers must not change initialization outcome. */ }
+                try
+                {
+                    handler();
+                }
+                catch
+                {
+                    /* Observers must not change initialization outcome. */
+                }
             }
         }
 
@@ -132,8 +162,14 @@ namespace HelloDev.Bootstrap
             if (handlers == null) return;
             foreach (Action<T1, T2> handler in handlers.GetInvocationList())
             {
-                try { handler(first, second); }
-                catch { /* Observers must not change initialization outcome. */ }
+                try
+                {
+                    handler(first, second);
+                }
+                catch
+                {
+                    /* Observers must not change initialization outcome. */
+                }
             }
         }
     }

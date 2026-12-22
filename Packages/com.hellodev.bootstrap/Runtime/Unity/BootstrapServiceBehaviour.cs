@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 
 namespace HelloDev.Bootstrap
 {
@@ -14,7 +15,7 @@ namespace HelloDev.Bootstrap
 
         protected abstract TContract Service { get; }
 
-        protected sealed override async Task OnInitializeAsync(CancellationToken cancellationToken)
+        protected sealed override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             await InitializeServiceAsync(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
@@ -24,8 +25,8 @@ namespace HelloDev.Bootstrap
             OnRegistered();
         }
 
-        protected virtual Task InitializeServiceAsync(CancellationToken cancellationToken)
-            => Task.CompletedTask;
+        protected virtual UniTask InitializeServiceAsync(CancellationToken cancellationToken)
+            => UniTask.CompletedTask;
 
         protected virtual void OnRegistered() { }
         protected virtual void OnUnregistered() { }

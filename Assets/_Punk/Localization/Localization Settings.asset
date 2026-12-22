@@ -35,9 +35,8 @@ MonoBehaviour:
         m_AssetProvider:
           m_Providers:
           - rid: 1593550176905068884
-          - rid: 1593550176905068892
           m_Selected:
-            rid: 1593550176905068892
+            rid: 1593550176905068884
     - rid: 1593550176905068880
       type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -62,15 +61,17 @@ MonoBehaviour:
     - rid: 1593550176905068884
       type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
       data:
-        m_ByAddress: []
-        m_OwnedAddresses: []
-    - rid: 1593550176905068892
-      type: {class: AddressablesProvider, ns: UnityEngine.Localization.Addressables, asm: Unity.Localization}
-      data:
-        m_Tables:
-        - NameAddress: UI_en
-          GuidAddress: 2db1d3316fa12f14f94ec89ad01fedc1_en
-          AssetGuid: fc96e51b7fab28647a20288a89dd15f2
-        - NameAddress: UI_pt-BR
-          GuidAddress: 2db1d3316fa12f14f94ec89ad01fedc1_pt-BR
-          AssetGuid: 5a799de3ab52b8e47adb7f46ff43828b
+        m_ByAddress:
+        - key: 2db1d3316fa12f14f94ec89ad01fedc1_en
+          value: {fileID: 11400000, guid: fc96e51b7fab28647a20288a89dd15f2, type: 2}
+        - key: 2db1d3316fa12f14f94ec89ad01fedc1_pt-BR
+          value: {fileID: 11400000, guid: 5a799de3ab52b8e47adb7f46ff43828b, type: 2}
+        - key: UI_en
+          value: {fileID: 11400000, guid: fc96e51b7fab28647a20288a89dd15f2, type: 2}
+        - key: UI_pt-BR
+          value: {fileID: 11400000, guid: 5a799de3ab52b8e47adb7f46ff43828b, type: 2}
+        m_OwnedAddresses:
+        - 2db1d3316fa12f14f94ec89ad01fedc1_en
+        - 2db1d3316fa12f14f94ec89ad01fedc1_pt-BR
+        - UI_en
+        - UI_pt-BR
