@@ -22,8 +22,7 @@ namespace PunkGame.Bootstrap
         {
             if (_healthBarPrefab == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemyHealthBarSystem)}] Assign an enemy HealthBar prefab.");
+                throw new InvalidOperationException($"[{nameof(EnemyHealthBarSystem)}] Assign an enemy HealthBar prefab.");
             }
 
             _enemySpawnService = Context.Get<IEnemySpawnService>();
@@ -31,8 +30,7 @@ namespace PunkGame.Bootstrap
 
             if (_uiContext.ScreenSpaceRoot == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(EnemyHealthBarSystem)}] IUIContext.ScreenSpaceRoot is null.");
+                throw new InvalidOperationException($"[{nameof(EnemyHealthBarSystem)}] IUIContext.ScreenSpaceRoot is null.");
             }
 
             _enemySpawnService.EnemyRegistered += HandleEnemyRegistered;

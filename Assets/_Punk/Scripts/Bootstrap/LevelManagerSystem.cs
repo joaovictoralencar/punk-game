@@ -175,7 +175,7 @@ namespace PunkGame.Bootstrap
             return _sceneLoader.LoadSceneAsync(
                 reference,
                 LoadSceneMode.Additive,
-                showLoadingScreen: false,
+                showLoadingScreen: true,
                 unloadAll: false,
                 useMinLoadingTime: false,
                 token: cancellationToken);

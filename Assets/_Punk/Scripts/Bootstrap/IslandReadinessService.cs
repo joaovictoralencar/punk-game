@@ -43,27 +43,23 @@ namespace PunkGame.Bootstrap
         {
             if (_playerSpawnPoint == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(IslandReadinessService)}] Assign the player SpawnPoint transform in the world scene.");
+                throw new InvalidOperationException($"[{nameof(IslandReadinessService)}] Assign the player SpawnPoint transform in the world scene.");
             }
 
             if (_initialEnemyCount > 0 && _enemySpawnCenter == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(IslandReadinessService)}] Assign the Enemy Spawn Center transform.");
+                throw new InvalidOperationException($"[{nameof(IslandReadinessService)}] Assign the Enemy Spawn Center transform.");
             }
 
             if (_navMeshSurface != null && _navMeshSurface.navMeshData == null)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(IslandReadinessService)}] The assigned NavMeshSurface '{_navMeshSurface.name}' has no baked NavMeshData.");
+                throw new InvalidOperationException($"[{nameof(IslandReadinessService)}] The assigned NavMeshSurface '{_navMeshSurface.name}' has no baked NavMeshData.");
             }
 
             NavMeshTriangulation triangulation = NavMesh.CalculateTriangulation();
             if (triangulation.vertices == null || triangulation.vertices.Length == 0)
             {
-                throw new InvalidOperationException(
-                    $"[{nameof(IslandReadinessService)}] No active NavMesh triangulation was found after loading '{gameObject.scene.name}'.");
+                throw new InvalidOperationException($"[{nameof(IslandReadinessService)}] No active NavMesh triangulation was found after loading '{gameObject.scene.name}'.");
             }
 
             _isNavMeshReady = true;

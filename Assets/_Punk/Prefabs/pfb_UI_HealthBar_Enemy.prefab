@@ -100,6 +100,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5290552434134040829}
   m_SourcePrefab: {fileID: 100100000, guid: 0fac089ebab46394f848dbc966dd02b1, type: 3}
+--- !u!1 &5241278658542096344 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3754133263424709438, guid: 0fac089ebab46394f848dbc966dd02b1, type: 3}
+  m_PrefabInstance: {fileID: 8981760385557507302}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6880065511869224628 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2584917039960635986, guid: 0fac089ebab46394f848dbc966dd02b1, type: 3}
@@ -124,5 +129,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.WorldToScreenFollower
   _rectTransform: {fileID: 6880065511869224628}
   _canvas: {fileID: 0}
+  _content: {fileID: 5241278658542096344}
   _target: {fileID: 0}
   _worldOffset: {x: 0, y: 1.75, z: 0}

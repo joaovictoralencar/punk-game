@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace PunkGame.UI
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(ProceduralProgressBar), typeof(CanvasGroup))]
+    [RequireComponent(typeof(CanvasGroup))]
     public sealed class HealthBar : MonoBehaviour
     {
         [SerializeField] private Health _owner;
@@ -41,7 +41,7 @@ namespace PunkGame.UI
         private void Start()
         {
             if (_owner != null) Refresh();
-            var image = GetComponent<Image>();
+            var image = GetComponentInChildren<Image>();
             if (image)
             {
                 _progressBar.progressBarMaterial = Instantiate(_progressBar.progressBarMaterial);
@@ -141,7 +141,7 @@ namespace PunkGame.UI
 
         private void CacheReferences()
         {
-            if (_progressBar == null) _progressBar = GetComponent<ProceduralProgressBar>();
+            if (_progressBar == null) _progressBar = GetComponentInChildren<ProceduralProgressBar>();
             if (_canvasGroup == null) _canvasGroup = GetComponent<CanvasGroup>();
         }
     }

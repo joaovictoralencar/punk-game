@@ -14,6 +14,9 @@ namespace PunkGame.UI
         private Canvas _canvas;
 
         [SerializeField]
+        private GameObject _content;
+
+        [SerializeField]
         private Transform _target;
 
         [SerializeField]
@@ -37,6 +40,17 @@ namespace PunkGame.UI
             {
                 Debug.LogError($"[{nameof(WorldToScreenFollower)}] The UI element must be parented under a RectTransform.", this);
             }
+
+            if (_content == null)
+            {
+                Debug.LogError($"[{nameof(WorldToScreenFollower)}] Assign a child GameObject to {nameof(_content)}.", this);
+            }
+            else if (transform.IsChildOf(_content.transform))
+            {
+                Debug.LogError($"[{nameof(WorldToScreenFollower)}] {nameof(_content)} cannot be this GameObject or one of its parents.", this);
+            }
+
+            SetVisible(false);
         }
 
         private void OnEnable()
@@ -52,29 +66,31 @@ namespace PunkGame.UI
         public void SetTarget(Transform target)
         {
             _target = target;
-            if (_target == null) MoveOffScreen();
+            if (_target == null)
+            {
+                SetVisible(false);
+            }
         }
 
         private void OnCameraUpdated(CinemachineBrain brain)
         {
-            if (brain == null || brain.OutputCamera == null || _target == null ||
-                _canvas == null || _rectTransform == null)
+            if (brain == null || brain.OutputCamera == null || _target == null || _canvas == null || _rectTransform == null)
             {
-                MoveOffScreen();
+                SetVisible(false);
                 return;
             }
 
             Vector3 screenPosition = brain.OutputCamera.WorldToScreenPoint(_target.position + _worldOffset);
             if (screenPosition.z <= 0f)
             {
-                MoveOffScreen();
+                SetVisible(false);
                 return;
             }
 
             RectTransform parentRect = _rectTransform.parent as RectTransform;
             if (parentRect == null)
             {
-                MoveOffScreen();
+                SetVisible(false);
                 return;
             }
 
@@ -88,7 +104,7 @@ namespace PunkGame.UI
                     canvasCamera,
                     out Vector2 localPosition))
             {
-                MoveOffScreen();
+                SetVisible(false);
                 return;
             }
 
@@ -96,6 +112,8 @@ namespace PunkGame.UI
             position.x = localPosition.x;
             position.y = localPosition.y;
             _rectTransform.localPosition = position;
+
+            SetVisible(true);
         }
 
         private void CacheReferences()
@@ -104,9 +122,17 @@ namespace PunkGame.UI
             if (_canvas == null) _canvas = GetComponentInParent<Canvas>();
         }
 
-        private void MoveOffScreen()
+        private void SetVisible(bool isVisible)
         {
-            //if (_rectTransform != null) _rectTransform.anchoredPosition = new Vector2(-100000f, -100000f);
+            if (_content == null || transform.IsChildOf(_content.transform))
+            {
+                return;
+            }
+
+            if (_content.activeSelf != isVisible)
+            {
+                _content.SetActive(isVisible);
+            }
         }
     }
 }
