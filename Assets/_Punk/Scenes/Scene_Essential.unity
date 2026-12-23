@@ -119,146 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &130923343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198765432109876503}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeba0c2562244a041860d7f747c18a51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.EnemyHealthBarSystem
-  _healthBarPrefab: {fileID: 3131370436983243866, guid: f7adde28b2d71df478b304e335c96955, type: 3}
---- !u!114 &130923346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198765432109876501}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c28c54ee8ddd934aa1e9497d56ce6ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HelloDev.Bootstrap::HelloDev.Bootstrap.BootstrapScope
-  _startAutomatically: 1
-  _systems:
-  - {fileID: 2000000012}
-  - {fileID: 1987654321012345680}
-  - {fileID: 1729366390183697310}
-  - {fileID: 1729366390183697311}
-  - {fileID: 2000000022}
-  - {fileID: 130923343}
-  _systemTimeoutSeconds: 60
---- !u!1 &2000000010
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000011}
-  - component: {fileID: 2000000012}
-  m_Layer: 0
-  m_Name: PlayerSpawnerService
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000011
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000010}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7198765432109876502}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e1101d6ee29f304faf7ba725c7fe8e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.PlayerSpawnerService
-  _playerPrefabRef:
-    m_AssetGUID: dc524b9913ac5e1419afd679f6bab623
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_SubObjectGUID: 
-    m_EditorAssetChanged: 0
---- !u!1 &2000000020
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000021}
-  - component: {fileID: 2000000022}
-  m_Layer: 0
-  m_Name: LevelManagerService
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000021
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000020}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7198765432109876502}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000020}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a586a25261d7d648a93a8f9950ab126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.GameplayWorldLoaderSystem
-  _firstLevel:
-    m_AssetGUID: 1e4132fe062016842bb381bae21d641c
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_SubObjectGUID: 
-    m_EditorAssetChanged: 0
-  _uiScene:
-    m_AssetGUID: ebc38908ddd10934c8e58c01c13304d0
-    m_SubObjectName: 
-    m_SubObjectType: 
-    m_SubObjectGUID: 
-    m_EditorAssetChanged: 0
 --- !u!1001 &1729366390183697308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -338,127 +198,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 058c23dba5129f141bb1cd3eaefdfec9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.CameraShakeBootstrapService
---- !u!1 &1987654321012345678
-GameObject:
+--- !u!1001 &6197615200318989991
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1987654321012345679}
-  - component: {fileID: 1987654321012345680}
-  m_Layer: 0
-  m_Name: EnemySpawnService
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1987654321012345679
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987654321012345678}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7198765432109876504}
-  m_Father: {fileID: 7198765432109876502}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1987654321012345680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987654321012345678}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d13c67a0afb7e634699eb1263345f4eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.EnemySpawnService
-  _placedEnemies: []
-  _enemyPrefab: {fileID: 8319285156977381397, guid: adcaaa094180db445a08ecdd42ee04d7, type: 3}
-  _spawnRadius: 50
-  _spawnCount: 20
-  _navMeshSampleDistance: 10
-  _spawnBatchOnInitialize: 0
---- !u!1 &7198765432109876501
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7198765432109876502}
-  - component: {fileID: 130923346}
-  m_Layer: 0
-  m_Name: EssentialScope
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7198765432109876502
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198765432109876501}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.75, y: 0, z: 79.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2000000011}
-  - {fileID: 2000000021}
-  - {fileID: 1987654321012345679}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7198765432109876503
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7198765432109876504}
-  - component: {fileID: 130923343}
-  m_Layer: 0
-  m_Name: HealthBarManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7198765432109876504
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7198765432109876503}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1987654321012345679}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1393907629854325102, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: '_systems.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1729366390183697310}
+    - target: {fileID: 1393907629854325102, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: '_systems.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1729366390183697311}
+    - target: {fileID: 4483935717075748704, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: _firstLevel.m_AssetGUID
+      value: 9af4b0054809660449bf4ab17d7961be
+      objectReference: {fileID: 0}
+    - target: {fileID: 4483935717075748704, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: _firstLevel.m_EditorAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8257137885805839363, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_Name
+      value: pfb_GameplayEssentialScope
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 79.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1729366390183697308}
-  - {fileID: 7198765432109876502}
+  - {fileID: 6197615200318989991}

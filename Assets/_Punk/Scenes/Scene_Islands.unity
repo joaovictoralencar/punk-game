@@ -441670,72 +441670,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
---- !u!1 &2000000050
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000051}
-  - component: {fileID: 2000000052}
-  - component: {fileID: 2000000053}
-  m_Layer: 0
-  m_Name: IslandsScope
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000051
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2000000052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c28c54ee8ddd934aa1e9497d56ce6ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HelloDev.Bootstrap::HelloDev.Bootstrap.BootstrapScope
-  _startAutomatically: 1
-  _systems:
-  - {fileID: 2000000053}
-  _systemTimeoutSeconds: 15
---- !u!114 &2000000053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000050}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e5879839549d7c4ab725f6b3b16debb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.IslandReadinessService
-  _navMeshSurface: {fileID: 1363624331}
-  _playerSpawnPoint: {fileID: 1135602722}
-  _enemySpawnCenter: {fileID: 1123801628}
-  _initialEnemyCount: 15
-  _placedEnemies: []
 --- !u!1001 &2000135691
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -476719,6 +476653,75 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7646099444602945271, guid: 5fdd00f75a4248caaac6a299c30ce358, type: 3}
   m_PrefabInstance: {fileID: 2379864071414606537}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3537512645314319741
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133571118147581186, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5021417444064522531, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: m_Name
+      value: pfb_IslandsScope
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468114531925339642, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: _navMeshSurface
+      value: 
+      objectReference: {fileID: 1363624331}
+    - target: {fileID: 6468114531925339642, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: _enemySpawnCenter
+      value: 
+      objectReference: {fileID: 1123801628}
+    - target: {fileID: 6468114531925339642, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
+      propertyPath: _playerSpawnPoint
+      value: 
+      objectReference: {fileID: 1135602722}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -476731,4 +476734,4 @@ SceneRoots:
   - {fileID: 1649168808}
   - {fileID: 1390759444}
   - {fileID: 571488013}
-  - {fileID: 2000000051}
+  - {fileID: 3537512645314319741}
