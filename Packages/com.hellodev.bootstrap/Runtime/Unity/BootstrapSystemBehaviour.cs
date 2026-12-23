@@ -7,6 +7,7 @@ namespace HelloDev.Bootstrap
 {
     public abstract class BootstrapSystemBehaviour : MonoBehaviour, IBootstrapSystem
     {
+        protected bool Initialized { get; private set; }
         protected BootstrapContext Context { get; private set; }
 
         public async UniTask InitializeAsync(BootstrapContext context, CancellationToken cancellationToken)
@@ -15,6 +16,7 @@ namespace HelloDev.Bootstrap
             try
             {
                 await OnInitializeAsync(cancellationToken);
+                Initialized = true;
             }
             catch
             {
@@ -22,6 +24,7 @@ namespace HelloDev.Bootstrap
                 {
                     Context?.ClearWaiters();
                     OnShutdown();
+                    Initialized = false;
                 }
                 finally { Context = null; }
                 throw;
@@ -34,6 +37,7 @@ namespace HelloDev.Bootstrap
             {
                 Context?.ClearWaiters();
                 OnShutdown();
+                Initialized = false;
             }
             finally { Context = null; }
         }
