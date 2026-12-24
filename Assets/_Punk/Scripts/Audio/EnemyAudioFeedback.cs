@@ -4,8 +4,8 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Characters;
 using PunkGame.Core.Combat;
+using PunkGame.Data;
 using PunkGame.Enemies;
-using PunkGame.VFX;
 
 namespace PunkGame.Audio
 {

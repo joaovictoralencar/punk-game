@@ -417,6 +417,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6740145714532195993, guid: 497c61d3fd85bf24684b84310d6a74b1, type: 3}
+      propertyPath: m_String.m_TableEntryReference.m_KeyId
+      value: 60569083904
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740145714532195993, guid: 497c61d3fd85bf24684b84310d6a74b1, type: 3}
+      propertyPath: 'm_String.m_TableReference.m_TableCollectionNameGuid.data[0]'
+      value: 322771922
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740145714532195993, guid: 497c61d3fd85bf24684b84310d6a74b1, type: 3}
+      propertyPath: 'm_String.m_TableReference.m_TableCollectionNameGuid.data[1]'
+      value: 1106385654
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740145714532195993, guid: 497c61d3fd85bf24684b84310d6a74b1, type: 3}
+      propertyPath: 'm_String.m_TableReference.m_TableCollectionNameGuid.data[2]'
+      value: 2844583071
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740145714532195993, guid: 497c61d3fd85bf24684b84310d6a74b1, type: 3}
+      propertyPath: 'm_String.m_TableReference.m_TableCollectionNameGuid.data[3]'
+      value: 484372749
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

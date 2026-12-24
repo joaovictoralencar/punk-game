@@ -1,7 +1,7 @@
 using System;
+using PunkGame.Combat;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using PunkGame.Combat;
 
 namespace PunkGame.Characters
 {

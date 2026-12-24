@@ -156,12 +156,12 @@ MonoBehaviour:
   m_String:
     m_TableReference:
       m_TableCollectionName: 
-      m_TableCollectionNameGuid: 2db1d3316fa12f14f94ec89ad01fedc1
+      m_TableCollectionNameGuid: 00000000000000000000000000000000
     m_LocaleOverride:
       m_Code: 
     m_EnableFallback: 1
     m_TableEntryReference:
-      m_KeyId: 60569083904
+      m_KeyId: 0
       m_Key: 
     m_LocalVariables:
       m_Variables: []

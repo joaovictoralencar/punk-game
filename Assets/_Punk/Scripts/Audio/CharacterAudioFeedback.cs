@@ -3,7 +3,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using PunkGame.Characters;
 using PunkGame.Core.Combat;
-using PunkGame.VFX;
+using PunkGame.Data;
 
 namespace PunkGame.Audio
 {

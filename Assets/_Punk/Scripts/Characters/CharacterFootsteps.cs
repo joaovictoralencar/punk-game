@@ -1,7 +1,7 @@
 using System;
+using PunkGame.Data;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using PunkGame.VFX;
 
 namespace PunkGame.Characters
 {

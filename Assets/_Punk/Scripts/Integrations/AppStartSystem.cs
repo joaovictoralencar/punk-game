@@ -3,7 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.Loader;
-using PunkGame.Bootstrap;
+using PunkGame.GlobalServices;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;

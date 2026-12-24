@@ -355,7 +355,7 @@ Material:
     - _Second_Bar_Color_Lerp_Amount: 1
     - _Second_Bar_Fill_Amount: 1
     - _Second_Bar_Fill_Amount_percent_of_main_bar: 0.471
-    - _Second_Bar_Invisible_Blend: 1
+    - _Second_Bar_Invisible_Blend: 0
     - _Second_Bar_Main_Blend: 0
     - _Second_Bar_Visibility: 0
     - _Shadow_Enable: 1

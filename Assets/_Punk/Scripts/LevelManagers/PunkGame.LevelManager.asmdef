@@ -1,0 +1,24 @@
+{
+    "name": "PunkGame.LevelManager",
+    "rootNamespace": "PunkGame.LevelManager",
+    "references": [
+        "GUID:381c8b99fe132ec4282bebd1d62bde80",
+        "GUID:2c211d8c842261948bc8b74bf4bd2e26",
+        "GUID:fc9f2c347deb7ae4b9f22471cd79a2cf",
+        "GUID:550c19359c3a128419a59bf2fdd80c0e",
+        "GUID:9e24947de15b9834991c9d8411ea37cf",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:f2f40d70ca4bbfe45965539504876d62",
+        "GUID:621fdbdd1cdaa594bbfddb1dfd7197d3",
+        "GUID:4307f53044263cf4b835bd812fc161a4"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

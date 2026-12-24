@@ -4,7 +4,8 @@
     "references": [
         "BroAudio",
         "PunkGame.Core",
-        "PunkGame.Gameplay"
+        "PunkGame.Character",
+        "PunkGame.Data"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

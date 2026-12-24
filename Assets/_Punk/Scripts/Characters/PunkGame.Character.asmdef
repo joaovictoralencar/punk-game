@@ -1,0 +1,19 @@
+{
+    "name": "PunkGame.Character",
+    "rootNamespace": "PunkGame.Character",
+    "references": [
+        "GUID:621fdbdd1cdaa594bbfddb1dfd7197d3",
+        "GUID:880e650004a534347a27ef93ca0de686",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:381c8b99fe132ec4282bebd1d62bde80"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

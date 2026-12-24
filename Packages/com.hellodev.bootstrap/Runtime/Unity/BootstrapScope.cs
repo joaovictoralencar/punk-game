@@ -17,7 +17,7 @@ namespace HelloDev.Bootstrap
 
         [SerializeField] private bool _startAutomatically = true;
 
-        [SerializeField] private List<MonoBehaviour> _systems = new List<MonoBehaviour>();
+        [SerializeField] private List<BootstrapSystemBehaviour> _systems = new();
         [SerializeField, Min(0f)] private float _systemTimeoutSeconds = 15f;
 
         private CancellationTokenSource _enabledLifetime;
@@ -57,7 +57,7 @@ namespace HelloDev.Bootstrap
                 throw new InvalidOperationException("This scope has already started or is starting.");
 
             var systems = new List<IBootstrapSystem>();
-            foreach (MonoBehaviour component in _systems ?? new List<MonoBehaviour>())
+            foreach (BootstrapSystemBehaviour component in _systems ?? new List<BootstrapSystemBehaviour>())
             {
                 if (!(component is IBootstrapSystem system))
                     throw new InvalidOperationException(
