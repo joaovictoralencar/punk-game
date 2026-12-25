@@ -2,16 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
 
 namespace HelloDev.Bootstrap
 {
     /// <summary>Typed services owned by one bootstrap run.</summary>
-    public sealed class BootstrapContext
+    public partial class BootstrapContext
     {
         private readonly Dictionary<Type, object> _services = new();
         private readonly Dictionary<Type, List<UniTaskCompletionSource<object>>> _waiters = new();
+
+        [AutoStaticsCleanup]
         public static BootstrapContext Global { get; private set; } = new BootstrapContext();
 
+        [OnExitingPlayMode]
         public static void ResetGlobal()
         {
             Global?.ClearWaiters();
@@ -96,13 +101,13 @@ namespace HelloDev.Bootstrap
         /// <summary>Cancels and removes all pending WaitForAsync subscriptions.</summary>
         public void ClearWaiters()
         {
-            foreach (var list in _waiters.Values)
-            {
-                foreach (var tcs in list)
-                    tcs.TrySetCanceled();
-            }
-
+            // Snapshot and clear first, because continuations may add new waiters
+            var pending = new List<List<UniTaskCompletionSource<object>>>(_waiters.Values);
             _waiters.Clear();
+
+            foreach (var list in pending)
+            foreach (var tcs in list)
+                tcs.TrySetCanceled();
         }
     }
 }

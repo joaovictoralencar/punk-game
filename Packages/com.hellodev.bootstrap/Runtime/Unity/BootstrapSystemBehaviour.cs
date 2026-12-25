@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
@@ -40,6 +41,11 @@ namespace HelloDev.Bootstrap
                 Initialized = false;
             }
             finally { Context = null; }
+        }
+
+        private void OnDestroy()
+        {
+            Shutdown();
         }
 
         protected abstract UniTask OnInitializeAsync(CancellationToken cancellationToken);

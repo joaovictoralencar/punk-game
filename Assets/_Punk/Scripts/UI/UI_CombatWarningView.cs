@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
@@ -28,6 +27,7 @@ namespace PunkGame.UI
             
             _encounterAreaService.PlayerEnteredCombatArea += OnPlayerEnterCombatArea;
             _encounterAreaService.PlayerEnteredCombatArea += OnPlayerExitedCombatArea;
+            ResetCountdown();
         }
 
         private void OnPlayerExitedCombatArea(GameObject arg1, EncounterAreaData arg2)

@@ -56,7 +56,6 @@ namespace PunkGame.GlobalServices
             _playerSpawner = await Context.WaitForAsync<IPlayerSpawner>(cancellationToken);
             _enemies = await Context.WaitForAsync<IEnemySpawnService>(cancellationToken);
             _camera = await Context.WaitForAsync<IGameplayCameraService>(cancellationToken);
-            _cameraShake = await Context.WaitForAsync<ICameraShakeService>(cancellationToken);
             Context.TryGet(out _loadingScreen);
 
             IsLoading = true;
@@ -66,6 +65,7 @@ namespace PunkGame.GlobalServices
                 _uiSceneHandle = await LoadSceneAsync(_uiScene, cancellationToken);
                 // AppStartSystem owns the loading screen during the first load.
                 await EnterLevelAsync(_firstLevel, cancellationToken);
+                _cameraShake = await Context.WaitForAsync<ICameraShakeService>(cancellationToken);
             }
             catch
             {

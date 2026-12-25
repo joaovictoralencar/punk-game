@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Logger = HelloDev.Logging.Logger;
 
@@ -23,7 +24,7 @@ namespace HelloDev.Bootstrap
         private CancellationTokenSource _enabledLifetime;
         private CancellationTokenSource _initializationLifetime;
         private BootstrapRunner _runner;
-        private string[] _systemNames = Array.Empty<string>();
+        [SerializeField, ReadOnly] private string[] _systemNames = Array.Empty<string>();
 
         public BootstrapContext Context => _runner?.Context;
         public bool IsReady => _runner != null && _runner.IsReady;

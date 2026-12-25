@@ -1,36 +1,45 @@
-using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
+using PunkGame.Data;
 using UnityEngine;
 
 namespace PunkGame
 {
-    public class EncounterArea : MonoBehaviour
+    public class EncounterArea : BootstrapSystemBehaviour
     {
-        [SerializeField] private TriggerCollider trigger;
+        [SerializeField] private TriggerCollider _trigger;
+        [SerializeField] private EncounterAreaData _data;
+
+        private IEncounterAreaService _service;
 
         private void OnEnable()
         {
-            trigger.AgentEntered.AddListener(OnAgentEntered);
-            trigger.AgentExited.AddListener(OnAgentExited);
+            _trigger.AgentEntered.AddListener(OnAgentEntered);
+            _trigger.AgentExited.AddListener(OnAgentExited);
         }
 
         private void OnDisable()
         {
-            trigger.AgentEntered.RemoveListener(OnAgentEntered);
-            trigger.AgentExited.RemoveListener(OnAgentExited);
+            _trigger.AgentEntered.RemoveListener(OnAgentEntered);
+            _trigger.AgentExited.RemoveListener(OnAgentExited);
         }
-        
 
-        private void OnAgentExited(GameObject player)
+        protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
-            HelloDev.Logging.Logger.Log("Encounters", $"Player {player.name} left encounter area {gameObject.name}", this);
+            _service = await Context.WaitForAsync<IEncounterAreaService>(cancellationToken);
         }
 
         private void OnAgentEntered(GameObject player)
         {
             HelloDev.Logging.Logger.Log("Encounters", $"Player {player.name} entered encounter area {gameObject.name}", this);
+            _service.RaisePlayerEnteredCombatArea(player, _data);
+        }
+
+        private void OnAgentExited(GameObject player)
+        {
+            HelloDev.Logging.Logger.Log("Encounters", $"Player {player.name} left encounter area {gameObject.name}", this);
+            _service.RaisePlayerExitedCombatArea(player, _data);
         }
     }
 }

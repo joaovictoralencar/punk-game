@@ -873,7 +873,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5882549333091255053, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
       propertyPath: _systems.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5882549333091255053, guid: f3fdff5c3eb82a14ea149c3feb5b7939, type: 3}
       propertyPath: '_systems.Array.data[1]'
@@ -2115,7 +2115,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc0c6a4df19f66c4e8a2e0588e1e170c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.EncounterSystem
-  trigger: {fileID: 1772537439}
+  _trigger: {fileID: 1772537439}
+  _data:
+    id: 1
 --- !u!1 &1772537436
 GameObject:
   m_ObjectHideFlags: 0
