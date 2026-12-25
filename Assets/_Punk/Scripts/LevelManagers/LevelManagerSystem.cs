@@ -13,7 +13,6 @@ using UnityEngine.SceneManagement;
 
 namespace PunkGame.GlobalServices
 {
-    
     public interface ILevelManager
     {
         bool IsLoading { get; }
@@ -21,7 +20,7 @@ namespace PunkGame.GlobalServices
         /// <summary>Unloads the current level, loads the given one and moves the same player into it.</summary>
         UniTask TravelToAsync(AssetReference level, CancellationToken cancellationToken = default);
     }
-    
+
     /// <summary>
     /// Owns gameplay sequencing: UI (once per session), level scene, player, camera, enemies.
     /// The player lives in the essential scene, so it keeps its state between levels.
@@ -56,6 +55,8 @@ namespace PunkGame.GlobalServices
             _playerSpawner = await Context.WaitForAsync<IPlayerSpawner>(cancellationToken);
             _enemies = await Context.WaitForAsync<IEnemySpawnService>(cancellationToken);
             _camera = await Context.WaitForAsync<IGameplayCameraService>(cancellationToken);
+            _cameraShake = await Context.WaitForAsync<ICameraShakeService>(cancellationToken);
+
             Context.TryGet(out _loadingScreen);
 
             IsLoading = true;
@@ -65,7 +66,6 @@ namespace PunkGame.GlobalServices
                 _uiSceneHandle = await LoadSceneAsync(_uiScene, cancellationToken);
                 // AppStartSystem owns the loading screen during the first load.
                 await EnterLevelAsync(_firstLevel, cancellationToken);
-                _cameraShake = await Context.WaitForAsync<ICameraShakeService>(cancellationToken);
             }
             catch
             {

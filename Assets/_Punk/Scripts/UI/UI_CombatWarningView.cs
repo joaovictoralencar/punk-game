@@ -24,10 +24,21 @@ namespace PunkGame.UI
         protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
             _encounterAreaService = await Context.WaitForAsync<IEncounterAreaService>(cancellationToken);
-            
+
             _encounterAreaService.PlayerEnteredCombatArea += OnPlayerEnterCombatArea;
-            _encounterAreaService.PlayerEnteredCombatArea += OnPlayerExitedCombatArea;
+            _encounterAreaService.PlayerExitedCombatArea += OnPlayerExitedCombatArea;
             ResetCountdown();
+        }
+
+        protected override void OnShutdown()
+        {
+            countdownTween.Stop();
+
+            if (_encounterAreaService == null) return;
+
+            _encounterAreaService.PlayerEnteredCombatArea -= OnPlayerEnterCombatArea;
+            _encounterAreaService.PlayerExitedCombatArea -= OnPlayerExitedCombatArea;
+            _encounterAreaService = null;
         }
 
         private void OnPlayerExitedCombatArea(GameObject arg1, EncounterAreaData arg2)
@@ -37,7 +48,7 @@ namespace PunkGame.UI
 
         void OnPlayerEnterCombatArea(GameObject player, EncounterAreaData encounterArea)
         {
-            _countDownText.text = _countdownTime.ToString("F1");
+            _countDownText.text = _countdownTime.ToString("F0");
             _warningCanvas.Show(false, true, StartCountDownTween);
         }
 
@@ -49,18 +60,17 @@ namespace PunkGame.UI
                     _countdownTime,
                     0f,
                     _countdownTime,
-                    value => _countDownText.text = value.ToString("F1"),
+                    value => _countDownText.text = value.ToString("F0"),
                     Ease.Linear)
                 .OnComplete(() =>
                 {
-                    _countDownText.text = "0.0";
+                    _countDownText.text = "0";
                     _warningCanvas.Hide(false, true);
                 });
         }
 
         private void ResetCountdown()
         {
-            _countDownText.text = _countdownTime.ToString("F1");
             countdownTween.Stop();
             _warningCanvas.Hide();
         }

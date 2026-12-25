@@ -204,9 +204,11 @@ MonoBehaviour:
   - {fileID: 4651615727762344476}
   - {fileID: 3415905932041779172}
   - {fileID: 4587334553778682609}
-  - {fileID: 4483935717075748704}
   - {fileID: 681108971038666409}
+  - {fileID: 6523285445622300546}
+  - {fileID: 4483935717075748704}
   _systemTimeoutSeconds: 60
+  _systemNames: []
 --- !u!1 &8805132302010382440
 GameObject:
   m_ObjectHideFlags: 0
@@ -271,15 +273,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8076780802383864401, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.75
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8076780802383864401, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.145281
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8076780802383864401, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -16.235283
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9136941373213876602, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -337,6 +339,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3dd9476a5f345046a072728d27bc080, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.GameplayCameraService
+--- !u!114 &6523285445622300546 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5639547488275161250, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}
+  m_PrefabInstance: {fileID: 1496583770585472800}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 058c23dba5129f141bb1cd3eaefdfec9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.Bootstrap.CameraShakeBootstrapService
 --- !u!4 &7640357619943030362 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9136941373213876602, guid: e18e9693552559c44be6e4607e4a2ac3, type: 3}

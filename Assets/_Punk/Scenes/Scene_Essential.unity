@@ -127,25 +127,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7265030065364434289, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265030065364434289, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265030065364434289, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8257137885805839363, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
       propertyPath: m_Name
       value: pfb_GameplayEssentialScope
       objectReference: {fileID: 0}
     - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.75
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -153,7 +141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 79.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8392347908682104258, guid: 3f47e47c901fe604c990dccdc0f2455b, type: 3}
       propertyPath: m_LocalRotation.w
