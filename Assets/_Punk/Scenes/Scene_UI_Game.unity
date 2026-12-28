@@ -235,6 +235,7 @@ MonoBehaviour:
   _systems:
   - {fileID: 130923342}
   - {fileID: 1356132323}
+  - {fileID: 7304182617519775779}
   - {fileID: 1778718044}
   _systemTimeoutSeconds: 15
   _systemNames: []
@@ -305,6 +306,10 @@ PrefabInstance:
     - target: {fileID: 5514046070299918215, guid: 7b74f8bb70747024488eeb7fe764a69d, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5701761196707413941, guid: 7b74f8bb70747024488eeb7fe764a69d, type: 3}
+      propertyPath: m_Name
+      value: pfb_UI_PlayerVitals
       objectReference: {fileID: 0}
     - target: {fileID: 8831449667627596717, guid: 7b74f8bb70747024488eeb7fe764a69d, type: 3}
       propertyPath: m_Pivot.x
@@ -391,6 +396,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7b74f8bb70747024488eeb7fe764a69d, type: 3}
+--- !u!114 &7304182617519775779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7576736067495219795, guid: 7b74f8bb70747024488eeb7fe764a69d, type: 3}
+  m_PrefabInstance: {fileID: 7304182617519775778}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0f7dce879c77f428a0ed1baf900cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.UI_PlayerVitalsSystem
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

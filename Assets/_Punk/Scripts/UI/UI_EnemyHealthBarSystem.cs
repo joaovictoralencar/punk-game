@@ -12,10 +12,11 @@ namespace PunkGame.UI
     [DisallowMultipleComponent]
     public sealed class UI_EnemyHealthBarSystem : BootstrapSystemBehaviour
     {
-        [SerializeField] private HealthBar _healthBarPrefab;
+        [SerializeField] private UI_HealthBar _healthBarPrefab;
 
-        private readonly Dictionary<Health, HealthBar> _healthBars = new();
+        private readonly Dictionary<Health, UI_HealthBar> _healthBars = new();
         private IEnemySpawnService _enemySpawnService;
+        private IHUDContext _hudContext;
 
         protected override UniTask OnInitializeAsync(CancellationToken cancellationToken)
         {
@@ -25,7 +26,7 @@ namespace PunkGame.UI
             }
 
             _enemySpawnService = Context.Get<IEnemySpawnService>();
-            _enemySpawnService = Context.Get<IEnemySpawnService>();
+            _hudContext = Context.Get<IHUDContext>();
             
             _enemySpawnService.EnemyRegistered += HandleEnemyRegistered;
             _enemySpawnService.EnemyUnregistered += HandleEnemyUnregistered;
@@ -42,7 +43,7 @@ namespace PunkGame.UI
                 _enemySpawnService.EnemyUnregistered -= HandleEnemyUnregistered;
             }
 
-            foreach (KeyValuePair<Health, HealthBar> entry in _healthBars)
+            foreach (KeyValuePair<Health, UI_HealthBar> entry in _healthBars)
             {
                 if (entry.Value != null) Destroy(entry.Value.gameObject);
             }
@@ -51,17 +52,17 @@ namespace PunkGame.UI
             _enemySpawnService = null;
         }
 
-        public HealthBar RegisterEnemy(Health enemy)
+        public UI_HealthBar RegisterEnemy(Health enemy)
         {
             if (enemy == null)
                 return null;
 
-            if (_healthBars.TryGetValue(enemy, out HealthBar registeredBar) && registeredBar != null)
+            if (_healthBars.TryGetValue(enemy, out UI_HealthBar registeredBar) && registeredBar != null)
                 return registeredBar;
 
-            HealthBar healthBar = FindHealthBar(enemy);
+            UI_HealthBar healthBar = FindHealthBar(enemy);
             if (healthBar == null)
-                healthBar = Instantiate(_healthBarPrefab, transform, false);
+                healthBar = Instantiate(_healthBarPrefab, _hudContext.ScreenSpaceRoot, false);
 
             healthBar.Bind(enemy);
             if (healthBar.TryGetComponent(out WorldToScreenFollower follower))
@@ -73,10 +74,9 @@ namespace PunkGame.UI
 
         public void UnregisterEnemy(Health enemy)
         {
-            if (ReferenceEquals(enemy, null) || !_healthBars.TryGetValue(enemy, out HealthBar healthBar))
+            if (ReferenceEquals(enemy, null) || !_healthBars.Remove(enemy, out UI_HealthBar healthBar))
                 return;
 
-            _healthBars.Remove(enemy);
             if (healthBar != null) Destroy(healthBar.gameObject);
         }
 
@@ -91,9 +91,9 @@ namespace PunkGame.UI
                 RegisterEnemy(enemy);
         }
 
-        private HealthBar FindHealthBar(Health owner)
+        private UI_HealthBar FindHealthBar(Health owner)
         {
-            HealthBar[] bars = transform.GetComponentsInChildren<HealthBar>(true);
+            UI_HealthBar[] bars = transform.GetComponentsInChildren<UI_HealthBar>(true);
             for (int i = 0; i < bars.Length; i++)
             {
                 if (bars[i].Owner == owner) return bars[i];

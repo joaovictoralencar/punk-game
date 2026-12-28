@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6504719720585656238}
   - component: {fileID: 6209011573861810400}
+  - component: {fileID: 6277786873947205595}
   m_Layer: 5
-  m_Name: Vitals
+  m_Name: pfb_UI_PlayerVitals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62,6 +63,19 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &6277786873947205595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8149946531107242557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0f7dce879c77f428a0ed1baf900cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.UI_PlayerVitalsSystem
+  _playerHealthBar: {fileID: 2503943862920820209}
 --- !u!1001 &125687734118839694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -164,3 +178,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2056525609512088042, guid: 6e35237e65dedac4890fa1cc0eede7c6, type: 3}
   m_PrefabInstance: {fileID: 125687734118839694}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2503943862920820209 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2522372004341661823, guid: 6e35237e65dedac4890fa1cc0eede7c6, type: 3}
+  m_PrefabInstance: {fileID: 125687734118839694}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e2124597cd76c94ebf99caf17fd0717, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.HealthBar

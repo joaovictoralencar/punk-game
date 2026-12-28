@@ -98,6 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.UI::PunkGame.UI.HealthBar
   _owner: {fileID: 0}
+  _barImage: {fileID: 7804579645274780160}
   _progressBar: {fileID: 153284562368240730}
   _canvasGroup: {fileID: 1645380829572299517}
   _barAnimationTime: 0.15

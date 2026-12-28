@@ -52,6 +52,7 @@ GameObject:
   - component: {fileID: 589340913110755052}
   - component: {fileID: 2071899733374736954}
   - component: {fileID: 7232629579604199785}
+  - component: {fileID: 7016111762589775677}
   - component: {fileID: 5692215992949855590}
   - component: {fileID: 7737184754329570638}
   - component: {fileID: 5991235508368241172}
@@ -259,6 +260,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   _input: {fileID: 2071899733374736954}
+--- !u!114 &7016111762589775677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4058713905609368519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f935b59c435b8534c835611c255da517, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.GlobalServices::PunkGame.GlobalServices.PlayerService
+  _playerHealth: {fileID: 6553248669521378652}
 --- !u!114 &5692215992949855590
 MonoBehaviour:
   m_ObjectHideFlags: 0

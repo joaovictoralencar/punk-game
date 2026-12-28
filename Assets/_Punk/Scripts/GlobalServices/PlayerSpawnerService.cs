@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using UnityEngine;
@@ -12,6 +14,7 @@ namespace PunkGame.GlobalServices
         UniTask<GameObject> SpawnPlayer(Vector3 position, Quaternion rotation, Transform parent, int id = 0);
         UniTask<GameObject> SpawnPlayer(Transform parent, int id = 0);
         void DespawnPlayer(int id = 0);
+        event Action<GameObject> PlayerSpawned;
     }
 
     /// <summary>
@@ -33,7 +36,26 @@ namespace PunkGame.GlobalServices
                 if (entry.Value != null) Destroy(entry.Value);
             }
 
+            PlayerSpawned -= RegisterPlayer;
             _spawnedPlayers.Clear();
+        }
+
+        protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
+        {
+            PlayerSpawned += RegisterPlayer;
+            return base.InitializeServiceAsync(cancellationToken);
+        }
+
+        private void RegisterPlayer(GameObject obj)
+        {
+            IPlayer player = obj.GetComponent<IPlayer>();
+            if (Context.TryGet(out IPlayer existingPlayer) && existingPlayer != null)
+            {
+                HelloDev.Logging.Logger.LogWarning("PlayerSpawnService", $"[{nameof(PlayerSpawnerService)}] Player already registered in context.");
+                return;
+            }
+
+            Context.Register(player);
         }
 
         public async UniTask<GameObject> SpawnPlayer(Vector3 position, Quaternion rotation, int id = 0)
@@ -49,6 +71,7 @@ namespace PunkGame.GlobalServices
             }
 
             existing.transform.SetPositionAndRotation(position, rotation);
+            PlayerSpawned?.Invoke(existing);
             return existing;
         }
 
@@ -65,6 +88,7 @@ namespace PunkGame.GlobalServices
             }
 
             existing.transform.SetPositionAndRotation(position, rotation);
+            PlayerSpawned?.Invoke(existing);
             return existing;
         }
 
@@ -78,6 +102,7 @@ namespace PunkGame.GlobalServices
                 _spawnedPlayers[id] = existing;
             }
 
+            PlayerSpawned?.Invoke(existing);
             return existing;
         }
 
@@ -87,5 +112,7 @@ namespace PunkGame.GlobalServices
             if (spawnedPlayer != null) Destroy(spawnedPlayer);
             _spawnedPlayers.Remove(id);
         }
+
+        public event Action<GameObject> PlayerSpawned;
     }
 }

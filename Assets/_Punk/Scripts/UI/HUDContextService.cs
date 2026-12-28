@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
-using PunkGame.Core.Combat;
 using UnityEngine;
 
 namespace PunkGame.UI
@@ -12,17 +11,17 @@ namespace PunkGame.UI
         Camera OutputCamera { get; }
         RectTransform ScreenSpaceRoot { get; }
         void SetOutputCamera(Camera outputCamera);
-        void BindPlayer(Health player);
     }
 
     [DisallowMultipleComponent]
     public sealed class HUDContextService : BootstrapServiceBehaviour<IHUDContext>, IHUDContext
     {
-        [SerializeField] private RectTransform _screenSpaceRoot;
+        [SerializeField]
+        private RectTransform _screenSpaceRoot;
 
         [Tooltip("Optional HUD health bar bound to the player after it spawns.")]
-        [SerializeField] private HealthBar _playerHealthBar;
-
+        [SerializeField]
+        private UI_HealthBar _playerHealthBar;
         private Camera _outputCamera;
 
         protected override IHUDContext Service => this;
@@ -33,11 +32,6 @@ namespace PunkGame.UI
         public void SetOutputCamera(Camera outputCamera)
         {
             _outputCamera = outputCamera;
-        }
-
-        public void BindPlayer(Health player)
-        {
-            if (_playerHealthBar != null) _playerHealthBar.Bind(player);
         }
 
         protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)

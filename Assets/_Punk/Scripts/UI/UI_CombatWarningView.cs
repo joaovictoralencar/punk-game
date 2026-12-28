@@ -2,8 +2,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using HelloDev.UI.Default;
-using PrimeTween;
-using PunkGame.Data;
 using TMPro;
 using UnityEngine;
 
@@ -12,64 +10,54 @@ namespace PunkGame.UI
     public class UI_CombatWarningView : BootstrapSystemBehaviour
     {
         [SerializeField] private UIContainer _warningCanvas;
-        [SerializeField] private int _countdownTime = 5;
         [SerializeField] private TextMeshProUGUI _countDownText;
-
-        private Tween countdownTween;
 
         private IEncounterAreaService _encounterAreaService;
 
-        protected override async UniTask OnInitializeAsync(CancellationToken cancellationToken)
+        protected override async UniTask OnInitializeAsync(
+            CancellationToken cancellationToken)
         {
             _encounterAreaService = await Context.WaitForAsync<IEncounterAreaService>(cancellationToken);
 
-            _encounterAreaService.PlayerEnteredCombatArea += OnPlayerEnterCombatArea;
+            _encounterAreaService.PlayerEnteredCombatArea += OnPlayerEnteredCombatArea;
             _encounterAreaService.PlayerExitedCombatArea += OnPlayerExitedCombatArea;
-            ResetCountdown();
+            _encounterAreaService.CountdownTicked += OnCountdownTicked;
+            _encounterAreaService.CountdownCompleted += OnCountdownCompleted;
+
+            _warningCanvas.Hide();
         }
 
         protected override void OnShutdown()
         {
-            countdownTween.Stop();
+            if (_encounterAreaService == null)
+                return;
 
-            if (_encounterAreaService == null) return;
-
-            _encounterAreaService.PlayerEnteredCombatArea -= OnPlayerEnterCombatArea;
+            _encounterAreaService.PlayerEnteredCombatArea -= OnPlayerEnteredCombatArea;
             _encounterAreaService.PlayerExitedCombatArea -= OnPlayerExitedCombatArea;
+            _encounterAreaService.CountdownTicked -= OnCountdownTicked;
+            _encounterAreaService.CountdownCompleted -= OnCountdownCompleted;
+
             _encounterAreaService = null;
         }
 
-        private void OnPlayerExitedCombatArea(GameObject arg1, EncounterAreaData arg2)
+        private void OnPlayerEnteredCombatArea(GameObject player, Data.EncounterAreaData data)
         {
-            ResetCountdown();
+            _warningCanvas.Show();
         }
 
-        void OnPlayerEnterCombatArea(GameObject player, EncounterAreaData encounterArea)
+        private void OnPlayerExitedCombatArea(GameObject player, Data.EncounterAreaData data)
         {
-            _countDownText.text = _countdownTime.ToString("F0");
-            _warningCanvas.Show(false, true, StartCountDownTween);
+            _warningCanvas.Hide();
         }
 
-        private void StartCountDownTween()
+        private void OnCountdownTicked(float remaining)
         {
-            countdownTween.Stop(); // safe even if the tween isn't alive
-
-            countdownTween = Tween.Custom(
-                    _countdownTime,
-                    0f,
-                    _countdownTime,
-                    value => _countDownText.text = value.ToString("F0"),
-                    Ease.Linear)
-                .OnComplete(() =>
-                {
-                    _countDownText.text = "0";
-                    _warningCanvas.Hide(false, true);
-                });
+            _countDownText.text = Mathf.CeilToInt(remaining).ToString();
         }
 
-        private void ResetCountdown()
+        private void OnCountdownCompleted(Data.EncounterAreaData data)
         {
-            countdownTween.Stop();
+            _countDownText.text = "0";
             _warningCanvas.Hide();
         }
     }

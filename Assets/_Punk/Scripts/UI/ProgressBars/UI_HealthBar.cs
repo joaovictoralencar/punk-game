@@ -1,18 +1,17 @@
 using INab.UI;
 using PunkGame.Core.Combat;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace PunkGame.UI
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasGroup))]
-    public sealed class HealthBar : MonoBehaviour
+    public sealed class UI_HealthBar : MonoBehaviour
     {
         [SerializeField] private Health _owner;
-
-        public Health Owner => _owner;
-
+        [SerializeField] private Image _barImage;
         [SerializeField] private ProceduralProgressBar _progressBar;
 
         [SerializeField] private CanvasGroup _canvasGroup;
@@ -21,6 +20,7 @@ namespace PunkGame.UI
 
         [SerializeField] private bool _destroyOnDeath;
 
+        public Health Owner => _owner;
         private bool _isSubscribed;
 
         private void Reset()
@@ -41,11 +41,10 @@ namespace PunkGame.UI
         private void Start()
         {
             if (_owner != null) Refresh();
-            var image = GetComponentInChildren<Image>();
-            if (image)
+            if (_barImage)
             {
                 _progressBar.progressBarMaterial = Instantiate(_progressBar.progressBarMaterial);
-                image.material = _progressBar.progressBarMaterial;
+                _barImage.material = _progressBar.progressBarMaterial;
             }
         }
 
