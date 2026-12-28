@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using HelloDev.Bootstrap;
 using PunkGame.Data;
+using PunkGame.GlobalServices;
 using UnityEngine;
 
 namespace PunkGame
@@ -14,9 +16,19 @@ namespace PunkGame
         public event Action<GameObject, EncounterAreaData> PlayerEnteredCombatArea;
         public event Action<GameObject, EncounterAreaData> PlayerExitedCombatArea;
 
+        private IEnemySpawnService _enemySpawnService;
+        
+        Dictionary<string, EncounterAreaData> _encounterAreaData = new Dictionary<string, EncounterAreaData>();
+
         protected override UniTask InitializeServiceAsync(CancellationToken cancellationToken)
         {
+            _enemySpawnService = Context.Get<IEnemySpawnService>();
             return UniTask.CompletedTask;
+        }
+
+        public void SpawnEnemiesForEncounterArea(EncounterAreaData data)
+        {
+            //_enemySpawnService.SpawnEnemiesInRange(data.GetCurrentWaveCount(), data.SpawnPoint);
         }
 
         public void RaisePlayerEnteredCombatArea(GameObject player, EncounterAreaData data)

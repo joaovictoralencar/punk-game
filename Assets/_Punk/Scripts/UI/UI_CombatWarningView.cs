@@ -12,9 +12,7 @@ namespace PunkGame.UI
     public class UI_CombatWarningView : BootstrapSystemBehaviour
     {
         [SerializeField] private UIContainer _warningCanvas;
-
         [SerializeField] private int _countdownTime = 5;
-
         [SerializeField] private TextMeshProUGUI _countDownText;
 
         private Tween countdownTween;

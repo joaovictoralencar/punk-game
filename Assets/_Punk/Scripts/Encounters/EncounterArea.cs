@@ -10,6 +10,7 @@ namespace PunkGame
     {
         [SerializeField] private TriggerCollider _trigger;
         [SerializeField] private EncounterAreaData _data;
+        [SerializeField] private Transform _spawnPoint;
 
         private IEncounterAreaService _service;
 
