@@ -2244,6 +2244,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1351296262528192691, guid: 76863939e97a2ba419d95c949de15727, type: 3}
+      propertyPath: m_Size.x
+      value: 55
+      objectReference: {fileID: 0}
+    - target: {fileID: 1351296262528192691, guid: 76863939e97a2ba419d95c949de15727, type: 3}
+      propertyPath: m_Size.y
+      value: 55
+      objectReference: {fileID: 0}
     - target: {fileID: 5236417140645517336, guid: 76863939e97a2ba419d95c949de15727, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.491

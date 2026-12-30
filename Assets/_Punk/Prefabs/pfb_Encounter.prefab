@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalProjector
-  m_Material: {fileID: -876546973899608171, guid: 34588c300bef42d46b51a094620a10b0, type: 3}
+  m_Material: {fileID: 2100000, guid: 28f5d113588a437449a112cd9b4b0a3a, type: 2}
   m_DrawDistance: 200
   m_FadeScale: 0.9
   m_StartAngleFade: 180

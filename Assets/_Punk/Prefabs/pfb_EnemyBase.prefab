@@ -116,8 +116,8 @@ Transform:
   - {fileID: 7234878477681694589}
   - {fileID: 6691350505126145913}
   - {fileID: 6934537800501325958}
-  - {fileID: 620000000000000002}
-  - {fileID: 620000000000000003}
+  - {fileID: 4551465799706837188}
+  - {fileID: 4551465799706837189}
   m_Father: {fileID: 7717401143176991604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1253327629791651371
@@ -589,9 +589,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PunkGame.Gameplay::PunkGame.VFX.MaterialHitFlash
   _health: {fileID: 5049580343150955587}
-  _duration: 0.1
-  _color: {r: 1, g: 1, b: 1, a: 0.69803923}
-  _intensity: 2
+  _duration: 0.3
+  _color: {r: 1, g: 1, b: 1, a: 0.8509804}
+  _intensity: 1.5
 --- !u!114 &4205765685296871648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -609,14 +609,14 @@ MonoBehaviour:
   _animationEventRelay: {fileID: 0}
   _enemyDeath: {fileID: 6252848708691624859}
   _enemyBrain: {fileID: 0}
-  _hitReactionPlayer: {fileID: 610000000000000006}
-  _deathSparkPlayer: {fileID: 610000000000000007}
-  _deathExplosionPlayer: {fileID: 610000000000000008}
-  _alertPlayer: {fileID: 610000000000000001}
-  _idlePlayer: {fileID: 610000000000000005}
-  _enemyAttackPlayer: {fileID: 610000000000000002}
-  _enemyWalkExtraPlayer: {fileID: 610000000000000003}
-  _footstepPlayer: {fileID: 610000000000000004}
+  _hitReactionPlayer: {fileID: 8833107328179895513}
+  _deathSparkPlayer: {fileID: 1142163364867441684}
+  _deathExplosionPlayer: {fileID: 1142163364867441685}
+  _alertPlayer: {fileID: 2647786494871218271}
+  _idlePlayer: {fileID: 8204970629478692311}
+  _enemyAttackPlayer: {fileID: 6094700861263975341}
+  _enemyWalkExtraPlayer: {fileID: 5823054139568452694}
+  _footstepPlayer: {fileID: 7795654357811375017}
   _footstepAudioProfile: {fileID: 11400000, guid: 9c21100fd96b49b4b70486bf0b127a5d, type: 2}
   _hitReaction:
     _entity: {fileID: 11400000, guid: d0cd067ae57887e49842e2962fe0e3a1, type: 2}
@@ -640,6 +640,7 @@ MonoBehaviour:
     ID: 0
     <DebugObject>k__BackingField: {fileID: 3446239181153059215}
   _idleSoundInterval: {x: 8, y: 14}
+  _nearPlayerSoundRange: 12
   _enemyAttackSound:
     _entity: {fileID: 0}
     ID: 0
@@ -671,6 +672,112 @@ MonoBehaviour:
   _fallbackSurface: {fileID: 11400000, guid: e0e8a38ad63907f4cbe21143e3be579e, type: 2}
   _minMoveSpeed: 0.25
   _minStepInterval: 0.1
+--- !u!1001 &630000000000000002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6390466072880973008}
+    m_Modifications:
+    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: _onlyPlayOnce
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: _sound._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 5b8c1fab52c5a6947b8c446563eca226, type: 2}
+    - target: {fileID: 2194906944282508456, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_Name
+      value: Sound_DeathSpark
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+--- !u!114 &1142163364867441684 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 630000000000000002}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
+--- !u!4 &4551465799706837188 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 630000000000000002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &630000000000000003
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6390466072880973008}
+    m_Modifications:
+    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: _onlyPlayOnce
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: _sound._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 3e61d2c6f20a22e46ab3bc3c8c1d8a2a, type: 2}
+    - target: {fileID: 2194906944282508456, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_Name
+      value: Sound_DeathExplosion
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+--- !u!114 &1142163364867441685 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 630000000000000003}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
+--- !u!4 &4551465799706837189 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 630000000000000003}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2387976275439080372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -812,6 +919,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
   m_PrefabInstance: {fileID: 2583133138334821449}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2647786494871218271 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 2583133138334821449}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
 --- !u!1001 &6049257934455871419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -877,6 +995,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+--- !u!114 &6094700861263975341 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 6049257934455871419}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
 --- !u!4 &7234878477681694589 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
@@ -947,6 +1076,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+--- !u!114 &5823054139568452694 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 6316393919055982656}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
 --- !u!4 &6934537800501325958 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
@@ -1022,6 +1162,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
   m_PrefabInstance: {fileID: 7730508454356201407}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7795654357811375017 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 7730508454356201407}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
 --- !u!1001 &8555180671005077953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1092,6 +1243,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
   m_PrefabInstance: {fileID: 8555180671005077953}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8204970629478692311 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
+  m_PrefabInstance: {fileID: 8555180671005077953}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
 --- !u!1001 &9075442085822429391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1162,171 +1324,10 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
   m_PrefabInstance: {fileID: 9075442085822429391}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &630000000000000002
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6390466072880973008}
-    m_Modifications:
-    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: _onlyPlayOnce
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: _sound._entity
-      value: 
-      objectReference: {fileID: 11400000, guid: 5b8c1fab52c5a6947b8c446563eca226, type: 2}
-    - target: {fileID: 2194906944282508456, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_Name
-      value: Sound_DeathSpark
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
---- !u!4 &620000000000000002 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 630000000000000002}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &630000000000000003
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6390466072880973008}
-    m_Modifications:
-    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: _onlyPlayOnce
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: _sound._entity
-      value: 
-      objectReference: {fileID: 11400000, guid: 3e61d2c6f20a22e46ab3bc3c8c1d8a2a, type: 2}
-    - target: {fileID: 2194906944282508456, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_Name
-      value: Sound_DeathExplosion
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
---- !u!4 &620000000000000003 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4004891588066181318, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 630000000000000003}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &610000000000000001 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 2583133138334821449}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000002 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 6049257934455871419}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000003 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 6316393919055982656}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000004 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 7730508454356201407}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000005 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 8555180671005077953}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000006 stripped
+--- !u!114 &8833107328179895513 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
   m_PrefabInstance: {fileID: 9075442085822429391}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000007 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 630000000000000002}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47e6f4a8f4e4cb4a8cb6bfda913b272, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PunkGame.Audio::PunkGame.Audio.ConfigurableSoundSource
---- !u!114 &610000000000000008 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 533661364109739030, guid: 9c319c8c61a7755449f0de6e9348cecb, type: 3}
-  m_PrefabInstance: {fileID: 630000000000000003}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
